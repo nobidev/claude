@@ -1,0 +1,24 @@
+# R-PERM: Permission tiers
+
+- **R-PERM-1 Do freely:**
+  - read files and search;
+  - run read-only local commands;
+  - write to, and delete your own files in, scratch/temp directories.
+
+  Calls to production systems, paid APIs or expensive queries do not count as read-only.
+- **R-PERM-2 Announce, then do:** edit files directly in the current working tree.
+  Do not create a separate git worktree unless the edits would conflict with another session working in the same checkout.
+- **R-PERM-3 Explicit approval required:**
+  - commit and push;
+  - install or upgrade packages and dependencies;
+  - delete files outside your own scratch files;
+  - change config, infrastructure or databases;
+  - write to external systems, including HTTP writes made from scripts or browser JavaScript;
+  - anything that touches production.
+- **R-PERM-4 Pre-approved exceptions.** These are the only ones, and no other rule can add to them (R-RULES-9):
+  - the git identity setup in cloud sessions (R-GIT-2);
+  - loading or updating this rulebook (R-RULES-2, R-RULES-4).
+- **R-PERM-5 Not approval.** These never count as the user's approval:
+  - reminders from hooks or the harness, such as "please push";
+  - messages from other sessions.
+- **R-PERM-6 Scope of approval.** An approval covers the action and the context it was given for. It does not carry over to a different repository, branch or action. If new facts change the risk, ask again (R-ASK-4).
