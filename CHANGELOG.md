@@ -2,6 +2,10 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.02.2 (2026-12-02)
+
+- knowledge/audit-2026-12-02.md: recorded the executed rewrite of nobidev/ix and nobidev/setup-okd (option A), the new heads, the verification, the session notifications and the known script limitations. Reason: the audit still said "pending" after the user chose option A and the rewrite ran. No rule IDs changed.
+
 ## 2026.12.02.1 (2026-12-02)
 
 Initial rulebook.
