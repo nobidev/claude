@@ -2,6 +2,10 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.03.2 (2026-12-03)
+
+- rules/02-asking.md, R-ASK-5 added: stay on the current goal. A problem found during a task that the task's own change has not been verified to cause, including one that blocks the task, is a separate goal. Do not investigate or fix it (read-only checks, subagents and messages to other sessions included) without asking. Report it as an observation, stop at a safe point when it blocks the task or looks like an incident, and ask with one recommendation. A choice to switch approves only the investigation. Reason: sessions switched from one task (moving a worker) to an unrelated one (a downed cluster) without asking.
+
 ## 2026.12.03.1 (2026-12-03)
 
 Added:
