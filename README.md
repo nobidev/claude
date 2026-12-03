@@ -29,12 +29,14 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/04-accuracy.md](rules/04-accuracy.md) | R-ACC-* | Sources, verification tags, logs |
 | [rules/05-permissions.md](rules/05-permissions.md) | R-PERM-* | Permission tiers |
 | [rules/06-review.md](rules/06-review.md) | R-REVIEW-* | Independent review |
-| [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, no AI attribution, history rewrites |
+| [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, no AI attribution, no footer on forge posts, history rewrites |
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Linked browser and JavaScript |
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration |
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer |
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
+| [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets |
+| [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools, SSH |
 
 ## Knowledge
 
@@ -46,6 +48,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [knowledge/signatures-and-rewrites.md](knowledge/signatures-and-rewrites.md) | Signatures, rewrites and detecting AI-made commits |
 | [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers |
 | [knowledge/audit-2026-12-02.md](knowledge/audit-2026-12-02.md) | Audit of AI-made commits |
+| [knowledge/shell-differences.md](knowledge/shell-differences.md) | zsh vs. bash vs. dash, GNU vs. BSD tools, SSH quoting |
 
 ## Changing rules
 

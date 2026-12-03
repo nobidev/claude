@@ -1,17 +1,23 @@
 #!/usr/bin/env bash
 # Fail if commits carry AI attribution or an AI identity (rule R-GIT-8).
 # Usage: check-ai-attribution.sh [<git log revision args>...]
-#   default: commits on local branches that are not on any remote
+#   default: commits reachable from HEAD or a local branch that are not on any remote
+#   (HEAD covers a detached HEAD). To check exactly what a push sends, pass a range,
+#   e.g. origin/main..HEAD
 # Flags only real attribution, not prose mentions:
 #   - author/committer email @anthropic.com (or subdomain), or name exactly "Claude"
 #   - message lines: "Co-Authored-By: ...claude|anthropic...", "Claude-Session:",
-#     "Generated with [Claude Code]", "claude.ai/code/session_" links
+#     "Generated with/by [Claude Code]", "claude.ai/code/session_" links
 # Exit 0 and print "OK" when clean; exit 1 and list findings otherwise.
 set -euo pipefail
 export LC_ALL=C
 
 if [ "$#" -eq 0 ]; then
-  set -- --branches --not --remotes
+  if git rev-parse -q --verify HEAD >/dev/null; then
+    set -- HEAD --branches --not --remotes --
+  else
+    set -- --branches --not --remotes --
+  fi
 fi
 
 out="$(git log --format='%x1e%h%x1f%an%x1f%ae%x1f%cn%x1f%ce%x1f%B' "$@" | awk -v RS='\036' -F'\037' '
@@ -23,7 +29,7 @@ out="$(git log --format='%x1e%h%x1f%an%x1f%ae%x1f%cn%x1f%ce%x1f%B' "$@" | awk -v
     for (i = 1; i <= n; i++) {
       l = tolower(L[i])
       if (l ~ /^[ \t]*co-authored-by:.*(claude|anthropic)/ || l ~ /^[ \t]*claude-session:/ ||
-          l ~ /generated with \[?claude code/ || l ~ /claude\.ai\/code\/session_/)
+          l ~ /generated (with|by) \[?claude code/ || l ~ /claude\.ai\/code\/session_/)
         print h ": " L[i]
     }
   }')"
