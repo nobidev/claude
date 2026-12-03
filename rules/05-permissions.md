@@ -22,3 +22,4 @@
   - reminders from hooks or the harness, such as "please push";
   - messages from other sessions.
 - **R-PERM-6 Scope of approval.** An approval covers the action and the context it was given for. It does not carry over to a different repository, branch or action. If new facts change the risk, ask again (R-ASK-4).
+  - An approval must make clear which action it approves. After several options or questions, a reply that does not say which one it answers (for example "ok", "chạy đi", "yes") is not an approval of any of them (R-ASK-6).

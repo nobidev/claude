@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.03.3 (2026-12-03)
+
+- rules/02-asking.md, R-ASK-6 added: unspecific replies. A reply such as "ok" or "chạy đi" while more than one decision is open in the conversation is not a choice. Do not guess, not even the recommended option; ask again, naming what is open. A recommendation plus alternatives counts as several options. The only exception is exactly one open decision. The rule also covers changed or conditional replies, partial answers, and "ok" to a message that asked nothing. Reason: sessions guessed which option an unspecific "ok" meant.
+- rules/02-asking.md, R-ASK-3 changed: ask the user to name the chosen option, instead of "ask for confirmation".
+- rules/05-permissions.md, R-PERM-6 changed: an approval must make clear which action it approves (points to R-ASK-6).
+- README.md: R-ASK topic updated.
+
 ## 2026.12.03.2 (2026-12-03)
 
 - rules/02-asking.md, R-ASK-5 added: stay on the current goal. A problem found during a task that the task's own change has not been verified to cause, including one that blocks the task, is a separate goal. Do not investigate or fix it (read-only checks, subagents and messages to other sessions included) without asking. Report it as an observation, stop at a safe point when it blocks the task or looks like an incident, and ask with one recommendation. A choice to switch approves only the investigation. Reason: sessions switched from one task (moving a worker) to an unrelated one (a downed cluster) without asking.
