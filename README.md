@@ -30,12 +30,12 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/05-permissions.md](rules/05-permissions.md) | R-PERM-* | Permission tiers |
 | [rules/06-review.md](rules/06-review.md) | R-REVIEW-* | Independent review |
 | [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, no AI attribution, no footer on forge posts, history rewrites |
-| [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Linked browser and JavaScript |
+| [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Linked browser, JavaScript, site permissions, passwords |
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration |
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer |
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
-| [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets |
+| [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage |
 | [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools, SSH |
 | [rules/15-runbooks.md](rules/15-runbooks.md) | R-RUNBOOK-* | Finding and following runbooks exactly |
 
@@ -46,6 +46,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | Runbook | Use when |
 |---|---|
 | [runbooks/rollout.md](runbooks/rollout.md) | Installing or re-pasting the system prompt (claude.ai, `~/.claude/CLAUDE.md`), setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
+| [runbooks/browser-generate-password.md](runbooks/browser-generate-password.md) | Creating or changing an account password in the linked browser, generated in the page without the value entering the conversation (R-BROWSER-6). Not for signing in with an existing password |
 | [runbooks/rewrite-ai-commits.md](runbooks/rewrite-ai-commits.md) | Rewriting published history to fix provably AI-made commits by the repository owner or an Anthropic address (R-GIT-10), and re-syncing clones after such a rewrite. Not for unpushed commits or for removing secrets |
 
 ## Knowledge

@@ -2,6 +2,22 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.04.5 (2026-12-04)
+
+Reason for all entries: the user asked for fewer site approval prompts, generated passwords filled on their behalf, and moving saved passwords to their computer without exposure. They chose the option in which password values never enter the conversation.
+
+- rules/08-browser.md:
+  - R-BROWSER-2 changed: JavaScript from this rulebook's runbooks may also be run.
+  - R-BROWSER-3 changed: passwords are covered by R-BROWSER-6..8 and R-SEC-6; their values never enter the conversation unless the user explicitly accepts the exposure.
+  - R-BROWSER-5 added: with `request_access`, request scope `site` for sites a task keeps using and `once` for sensitive sites; never work around approvals.
+  - R-BROWSER-6 added: prefer the browser's suggested password; otherwise generate and fill it in the page without the value being seen, following the new runbook; save before submit.
+  - R-BROWSER-7 added: existing passwords only through browser autofill picked by the user, or the user.
+  - R-BROWSER-8 added: once a password field holds a value, no `read_page`, `find`, `form_input`, value-reading JavaScript or console reads on that page.
+- rules/13-security.md, R-SEC-6 added: moving secrets to local storage through the user's own export, preferably the password manager's own import, or a reviewed script the user runs in their own terminal that never outputs values; never read credential databases directly.
+- runbooks/browser-generate-password.md added, with structure, fill, submit and clear scripts tested in headless Chromium on 2026-12-04 (including React inputs, wrong selectors, revealed fields, short maximum lengths and hostile pages).
+- knowledge/harness-conflicts.md: browser site approvals and password field exposure.
+- README.md: rule index topics and runbook index updated.
+
 ## 2026.12.04.4 (2026-12-04)
 
 - rules/15-runbooks.md, R-RUNBOOK-1..7 added: find the matching runbook (this rulebook's or the working repository's) before a task, with a definition of when a runbook matches; read it in full and follow it exactly, with the rulebook applying on top of every runbook; stop when a step does not fit and propose a runbook fix, a one-off deviation or stopping; correct the runbook after a recurring deviation; report the runbook followed; propose runbooks for recurring tasks; a standard runbook structure. Reason: recurring tasks were done differently each time, and existing runbooks were not followed.

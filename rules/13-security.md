@@ -16,3 +16,14 @@
 - **R-SEC-5 Exposure.** If a secret was printed, committed, pushed or sent somewhere, stop and tell the user at once: which secret, where it went, and that it should be rotated.
   - Rotating it, and removing it from history (R-GIT-9), need the user's approval.
   - Removing it from history does not make it safe again; only rotation does.
+- **R-SEC-6 Moving secrets to local storage.** Secret values never pass through the conversation. Anything you read is sent to and stored by the platform, so "without exposure" is possible only if you never read the values.
+  - The user runs the official export themselves (the browser's password export, or the password manager's export), into a local folder that is not synced to a cloud service.
+  - Prefer the target password manager's own import, which needs no script.
+  - If a script is needed, you may write it; the user runs it in their own terminal, not through your shell.
+    - It imports the export into an encrypted store the user chose.
+    - It never prints, logs or sends a value. It catches every error and reports only a row number and a generic message, because error messages can contain values.
+    - It reads the store's master password only from the terminal, never from arguments, environment variables or files.
+    - It is security code, so it gets an independent review before the user runs it (R-REVIEW-1).
+  - Never copy the export into a cloud session's container.
+  - Removing the plain export needs the user's approval (R-PERM-3). Tell the user that deleting a file does not securely erase it, and that backups may keep a copy.
+  - Never read or decrypt a browser's or a password manager's credential database directly.
