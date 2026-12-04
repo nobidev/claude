@@ -37,6 +37,16 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
 | [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets |
 | [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools, SSH |
+| [rules/15-runbooks.md](rules/15-runbooks.md) | R-RUNBOOK-* | Finding and following runbooks exactly |
+
+## Runbook index
+
+Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
+
+| Runbook | Use when |
+|---|---|
+| [runbooks/rollout.md](runbooks/rollout.md) | Installing or re-pasting the system prompt (claude.ai, `~/.claude/CLAUDE.md`), setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
+| [runbooks/rewrite-ai-commits.md](runbooks/rewrite-ai-commits.md) | Rewriting published history to fix provably AI-made commits by the repository owner or an Anthropic address (R-GIT-10), and re-syncing clones after such a rewrite. Not for unpushed commits or for removing secrets |
 
 ## Knowledge
 

@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.04.4 (2026-12-04)
+
+- rules/15-runbooks.md, R-RUNBOOK-1..7 added: find the matching runbook (this rulebook's or the working repository's) before a task, with a definition of when a runbook matches; read it in full and follow it exactly, with the rulebook applying on top of every runbook; stop when a step does not fit and propose a runbook fix, a one-off deviation or stopping; correct the runbook after a recurring deviation; report the runbook followed; propose runbooks for recurring tasks; a standard runbook structure. Reason: recurring tasks were done differently each time, and existing runbooks were not followed.
+- README.md: rule index row for R-RUNBOOK, and a runbook index with when to use each runbook.
+- rules/00-rulebook.md, R-RULES-8 changed: also re-read `README.md` after compaction, so the runbook index is found again.
+
 ## 2026.12.04.3 (2026-12-04)
 
 - rules/01-language.md, R-LANG-1 changed: when quoting English text to the user, keep the quote unchanged and add an explanation of its meaning in Vietnamese; commands, identifiers and short technical terms are exempt. Reason: replies quoted English rule text without explanation, which made them hard to read; the user asked for this on 2026-12-04.
