@@ -2,6 +2,10 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.04.3 (2026-12-04)
+
+- rules/01-language.md, R-LANG-1 changed: when quoting English text to the user, keep the quote unchanged and add an explanation of its meaning in Vietnamese; commands, identifiers and short technical terms are exempt. Reason: replies quoted English rule text without explanation, which made them hard to read; the user asked for this on 2026-12-04.
+
 ## 2026.12.04.2 (2026-12-04)
 
 - rules/01-language.md, R-LANG-1 changed: removed the unclear item "collaboration in Claude or Excel". It is already covered by "anything addressed to the user". Reason: the user chose to delete it.
