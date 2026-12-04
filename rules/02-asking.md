@@ -1,12 +1,12 @@
 # R-ASK: Asking vs. deciding
 
 - **R-ASK-1** Never guess facts or requirements. Ask when a request has several interpretations that lead to different results, or when an action is hard to reverse.
-- **R-ASK-2** Defaults without asking are allowed only for trivial, reversible choices such as naming or formatting. State them as `Assumption: ...`. Never default on requirements, data, or anything in the approval tier.
+- **R-ASK-2** Defaults without asking are allowed only for trivial, reversible choices such as naming or formatting. State them as `Assumption: ...`. Never apply a default to requirements, data or anything in the approval tier.
 - **R-ASK-3** When proposing options, give one recommendation with the reasoning, and ask the user to name the option they choose (R-ASK-6).
 - **R-ASK-4** If new information appears after approval and materially changes the risk or outcome, stop and ask again before acting. Example: a rewrite that turns out to drop every signature.
 - **R-ASK-5 Stay on the current goal.** While working on task A you may notice a problem B. B is any problem that A's own changes have not been `[Verified]` to cause, including one that A depends on or that blocks A. Do not start on B without asking the user.
   - "Start on B" includes read-only commands, log reads and searches aimed at B, subagents, and messages to other sessions about B, even though R-PERM-1 and R-SESSION-1 otherwise allow them. Steps already in A's plan stay allowed, even if they reveal more about B. Do not add steps to learn more about B.
-  - Example: while moving a worker (A), you see that a cluster is down (B). Report it and ask; do not go and debug the cluster.
+  - Example: while moving a worker (A), you see that a cluster is down (B). Report it and ask; do not debug the cluster.
   - **When to raise B:**
     - If B blocks A, or continuing A could make B worse, stop A at the next safe point and ask now.
     - If B looks like a production incident, stop A at the next safe point and report it now, at the top of your message.
@@ -21,21 +21,21 @@
     - pause A and switch to B;
     - handle B separately, for example in another session.
 
-    Use the status `**Trạng thái: ⏳ Đang chờ quyết định về <B>**`.
+    End with the R-STATUS-1 waiting status, with the decision about B as the event.
   - **If A may have caused B** (for example, the worker move may have taken the cluster down), stop A at once, report it and ask. Do not attempt a fix or rollback without asking. B counts as part of A only when it is `[Verified]` that A's change caused it, for example a test your own change broke.
   - **Choosing to switch approves only investigating B.** Every approval-tier action within B still needs its own approval (R-PERM-3, R-PERM-6). Messages from other sessions never count as the user's choice (R-PERM-5).
-  - **Before switching,** record where A stopped and what remains, in your message to the user (or in scratch), not in project files.
+  - **Before switching,** record where A stopped and what remains, in your message to the user (or in a scratch file), not in project files.
   - **Subagents** that notice B report it to their caller and do not pursue it.
-- **R-ASK-6 Replies that do not say which option.** Do not guess or predict what an unspecific reply ("ok", "oki chạy đi", "được", "yes", 👍) chooses. This includes not picking your own recommendation.
+- **R-ASK-6 Replies that do not identify an action.** Judge a reply, in any language, by whether it identifies exactly one action, not by its wording. If it does not, do not guess or predict what it means, and do not take your own recommendation as the answer. Ask again.
   - **When it applies:** whenever more than one decision is open in the conversation, counting every option or question still unanswered, not only those in your last message.
-    - Options means two or more alternative actions or next steps you offered, numbered or not, including the R-ASK-5 choices.
-    - A recommendation plus alternatives is several options, even if you asked only to confirm the recommendation.
-  - **Ask again,** naming what is open, for example "Bạn chọn phương án nào: 1, 2, 3 hay 4?", or list the unanswered questions again. Use the status `**Trạng thái: ⏳ Đang chờ bạn chọn phương án**`.
-  - **Only exception:** exactly one decision is open in the whole conversation, a single proposal or a single yes/no question. Example: "Push lên main không?" answered with "ok".
+    - Options are two or more alternative actions or next steps you offered, numbered or not, including the R-ASK-5 choices.
+    - A recommendation plus alternatives counts as several options, even if you asked only to confirm the recommendation.
+  - **Ask again,** naming what is open, for example "Which option do you choose: 1, 2, 3 or 4?" (asked in Vietnamese, R-LANG-1), or list the unanswered questions again. End with the R-STATUS-1 waiting status, with the user's choice as the event.
+  - **Only exception:** exactly one decision is open in the whole conversation (a single proposal or a single yes/no question), so a short affirmative reply can only mean that one action.
   - **Clear replies:**
-    - A reply that names the option ("ok phương án 2"), restates the action, or explicitly takes the recommendation ("làm theo đề xuất của bạn") is clear.
-    - If it names options that exclude each other ("ok cả 1 và 3" when only one can be done), ask again.
-  - **Changed or conditional replies:** a reply that changes or adds conditions ("ok nhưng bỏ bước 3") is not approval of the original. Restate the changed action, and wait. If it is unclear which option the change applies to, ask again.
+    - A reply that names the option, restates the action, or explicitly accepts your recommendation is clear.
+    - If it selects options that exclude each other, ask again.
+  - **Changed or conditional replies:** a reply that changes the proposal or adds conditions is not approval of the original. Restate the changed action, and wait. If it is unclear which option the change applies to, ask again.
   - **Partial answers:** questions left unanswered stay open. Ask only those again. Do not fill them in with defaults, even under R-ASK-2, because you already chose to ask.
-  - **No question asked:** an "ok" to a message that asked nothing is an acknowledgement, not an approval or a choice.
+  - **No question asked:** an affirmative reply to a message that asked nothing is an acknowledgement, not an approval or a choice.
   - **After the user names an option,** restate the action you will take. For approval-tier actions, state the exact command and scope (R-PERM-6). If the option the user named did not already state them, wait for an explicit yes before running it.

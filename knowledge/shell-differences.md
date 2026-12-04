@@ -44,7 +44,7 @@ BSD sources: FreeBSD 15.1 man pages (https://man.freebsd.org/cgi/man.cgi?query=s
 
 ## SSH
 - `[Verified]` Arguments are expanded by the local shell before ssh sends them. In a test with a stand-in `ssh` function, `"echo $HOME"` arrived expanded and `'echo $HOME'` arrived literally. `printf %q` quoted `a b;rm x` as `a\ b\;rm\ x`.
-- `[Verified]` 2026-12-03, with a stand-in `ssh`: ssh joins its arguments with spaces, so `bash -lc 'cd /usr && pwd'` passed as separate arguments runs `bash -lc cd /usr && pwd` remotely (with dash standing in for the remote shell, it printed `/tmp`, not `/usr`). Found by the independent review and re-run in this session.
+- `[Verified]` 2026-12-03, with a stand-in `ssh`: ssh joins its arguments with spaces, so `bash -lc 'cd /usr && pwd'` passed as separate arguments runs `bash -lc cd /usr && pwd` remotely (with dash standing in for the remote shell, it printed `/tmp`, not `/usr`). Found by the independent review and re-run on 2026-12-03 to confirm.
 - `[Verified]` 2026-12-03: `bash -l -s` with a quoted heredoc runs the script in a login shell (`shopt login_shell` is on).
-- `[Verified]` 2026-12-03 in dash: bash's `printf %q` output for a value with a newline (`$'a\nb'`) is read by dash as the literal text `$a\nb`, without an error. Found by the independent review and re-run in this session.
+- `[Verified]` 2026-12-03 in dash: bash's `printf %q` output for a value with a newline (`$'a\nb'`) is read by dash as the literal text `$a\nb`, without an error. Found by the independent review and re-run on 2026-12-03 to confirm.
 - `[Inferred]` No source: a non-interactive SSH command may not load the same startup files as an interactive login, so `PATH` and aliases can differ. Check with `ssh <host> 'echo "$PATH"'`.

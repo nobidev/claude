@@ -7,7 +7,7 @@
   - **Cloud** (`$CLAUDE_CODE_REMOTE` is `true`):
     1. Attach `nobidev/claude` read-only.
     2. Run `git clone --depth 1 https://github.com/nobidev/claude <scratchpad>/nobidev-claude`.
-       Do **not** call `register_repo_root`. Doing so would load this repo's maintenance `CLAUDE.md` into unrelated work.
+       Do **not** call `register_repo_root`. Doing so would load this repository's maintenance `CLAUDE.md` into unrelated work.
     3. Read `README.md` and `rules/`.
 
     When the working directory is `nobidev/claude` itself, see R-RULES-12.
@@ -17,7 +17,7 @@
        git -C ~/.claude/nobidev-claude fetch -q origin main && git -C ~/.claude/nobidev-claude checkout -q --detach FETCH_HEAD
        ```
        If the directory is missing, run `git clone https://github.com/nobidev/claude ~/.claude/nobidev-claude` first.
-       Cloning a private repo needs the user's git credentials (`gh auth`, SSH or a credential helper).
+       Cloning a private repository requires the user's git credentials (`gh auth`, SSH or a credential helper).
     2. If the update fails, use the existing copy and report `Rulebook: <VERSION> (stale)`.
   - These steps are pre-approved (R-PERM-4). Platform permission prompts may still appear, for example a CLI prompt for `git` or an `add_repo` confirmation.
 - **R-RULES-3 Announce the version.** Say `Rulebook: <VERSION>` once, in the first reply of the session.

@@ -11,4 +11,4 @@ Checked 2026-12-02 by testing in scratch repositories and on bare clones of nobi
 - `[Verified]` Detectability of AI-made commits:
   - Cloud and Remote Control sessions add a `Claude-Session` trailer by default.
   - Local sessions add `Co-Authored-By: <model> <noreply@anthropic.com>` by default.
-  - If attribution was disabled while the user's identity was used, AI-made commits cannot be told apart. This is why R-GIT-1 uses a dedicated identity.
+  - If attribution was disabled while the user's identity was used, AI-made commits cannot be distinguished from the user's own commits. This is why R-GIT-1 uses a dedicated identity.

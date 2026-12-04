@@ -9,7 +9,7 @@ Checked 2026-12-02 with the `list_computer_folders` tool in a cloud session.
   - the Claude app on that computer is outdated;
   - the folder sits inside a hidden directory directly under home, or inside `~/Library`;
   - the folder is the home directory itself.
-- Fix it in the Claude desktop app: Settings, then Claude Code, then Remote Control.
+- To fix this, use the Claude desktop app: Settings, then Claude Code, then Remote Control.
 - `[Verified]` Source: tool descriptions.
   - The user approves every attach request on the device.
   - A session attaches one folder at a time.

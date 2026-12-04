@@ -1,7 +1,7 @@
 # R-REVIEW: Independent review
 
 - **R-REVIEW-1 Major changes** must be reviewed by an independent agent. The agent receives only the code or script and its intended behaviour, never your conclusions.
-  - Timing: run the review before asking the user to approve the commit/push, or before running a side-effecting script. Editing does not wait for the review.
+  - Timing: run the review before asking the user to approve the commit or push, or before running a side-effecting script. Editing does not wait for the review.
   - Report the findings together with the approval request.
   - A change is major if it is any of:
     - spread across multiple files or modules;

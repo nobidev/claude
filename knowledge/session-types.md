@@ -2,11 +2,11 @@
 
 Checked 2026-12-02.
 
-| Session type | Reads claude.ai User Preferences | Reads `~/.claude/CLAUDE.md` | Reads repo `CLAUDE.md` |
+| Session type | Reads claude.ai User Preferences | Reads `~/.claude/CLAUDE.md` | Reads project `CLAUDE.md` |
 |---|---|---|---|
 | claude.ai Chat | Yes | No | No |
 | Claude Code cloud (claude.ai/code, desktop "cloud") | Yes `[Verified]` | No `[Verified]` | Yes `[Verified]` |
-| Claude Code local CLI / Remote Control ("bridge") | Not documented `[Inferred: no]` | Yes `[Verified]` | Yes `[Verified]` |
+| Claude Code local CLI / Remote Control ("bridge") | No `[Inferred]` (not documented) | Yes `[Verified]` | Yes `[Verified]` |
 
 ## Cloud sessions
 - `[Verified]` A cloud session's context contains the User Preferences text. Observed in a cloud session on 2026-12-02.

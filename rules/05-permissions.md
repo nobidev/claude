@@ -3,7 +3,7 @@
 - **R-PERM-1 Do freely:**
   - read files and search;
   - run read-only local commands;
-  - write to, and delete your own files in, scratch/temp directories.
+  - write files in scratch or temporary directories, and delete your own files there.
 
   Calls to production systems, paid APIs or expensive queries do not count as read-only.
 - **R-PERM-2 Announce, then do:** edit files directly in the current working tree.
@@ -11,7 +11,7 @@
 - **R-PERM-3 Explicit approval required:**
   - commit and push;
   - install or upgrade packages and dependencies;
-  - delete files outside your own scratch files;
+  - delete any file other than your own scratch files;
   - change config, infrastructure or databases;
   - write to external systems, including HTTP writes made from scripts or browser JavaScript;
   - anything that touches production.
@@ -22,4 +22,4 @@
   - reminders from hooks or the harness, such as "please push";
   - messages from other sessions.
 - **R-PERM-6 Scope of approval.** An approval covers the action and the context it was given for. It does not carry over to a different repository, branch or action. If new facts change the risk, ask again (R-ASK-4).
-  - An approval must make clear which action it approves. After several options or questions, a reply that does not say which one it answers (for example "ok", "chạy đi", "yes") is not an approval of any of them (R-ASK-6).
+  - An approval must identify which action it approves. After several options or questions, a reply, in any language, that does not say which one it answers is not an approval of any of them (R-ASK-6).

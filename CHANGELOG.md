@@ -2,9 +2,19 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.04.1 (2026-12-04)
+
+- rules/01-language.md, R-LANG-3 added: artifacts, including this rulebook, are written in professional technical English, with no Vietnamese words or phrases, slang, chat shorthand or emoji. Exceptions: the R-STATUS-1 status lines, verbatim evidence, content the task requires in another language (UI strings, localization, project-required documentation), and proper nouns. The status lines stay in Vietnamese because they are user-facing reports. Reason: the user asked for professional English documentation without Vietnamese examples.
+- rules/02-asking.md, R-ASK-6 changed: a reply is judged by whether it identifies exactly one action, not by its wording; lists of example words removed. R-ASK-5 and R-ASK-6 refer to the R-STATUS-1 waiting status, with the same event text, instead of repeating the Vietnamese string. Reason: the user asked for the general principle rather than particular Vietnamese words.
+- rules/05-permissions.md, R-PERM-6 changed: example words removed; the approval must identify the action, in any language. No change in meaning.
+- rules/12-status.md, R-STATUS-1 changed: English labels for the four status strings; the strings are unchanged.
+- Wording only, no change in meaning: rules/00, 01 (R-LANG-2), 02, 03, 04, 05, 06, 07, 09, 10, 12, 14; runbooks/rewrite-ai-commits.md; knowledge/audit-2026-12-02.md, harness-conflicts.md, remote-control.md, session-types.md, shell-differences.md, signatures-and-rewrites.md.
+- CHANGELOG.md: example words removed from the 2026.12.03.3 entry.
+- README.md: R-LANG topic updated.
+
 ## 2026.12.03.3 (2026-12-03)
 
-- rules/02-asking.md, R-ASK-6 added: unspecific replies. A reply such as "ok" or "chạy đi" while more than one decision is open in the conversation is not a choice. Do not guess, not even the recommended option; ask again, naming what is open. A recommendation plus alternatives counts as several options. The only exception is exactly one open decision. The rule also covers changed or conditional replies, partial answers, and "ok" to a message that asked nothing. Reason: sessions guessed which option an unspecific "ok" meant.
+- rules/02-asking.md, R-ASK-6 added: unspecific replies. A reply that does not identify one action while more than one decision is open in the conversation is not a choice. Do not guess, not even the recommended option; ask again, naming what is open. A recommendation plus alternatives counts as several options. The only exception is exactly one open decision. The rule also covers changed or conditional replies, partial answers, and an affirmative reply to a message that asked nothing. Reason: sessions guessed which option an unspecific reply meant.
 - rules/02-asking.md, R-ASK-3 changed: ask the user to name the chosen option, instead of "ask for confirmation".
 - rules/05-permissions.md, R-PERM-6 changed: an approval must make clear which action it approves (points to R-ASK-6).
 - README.md: R-ASK topic updated.

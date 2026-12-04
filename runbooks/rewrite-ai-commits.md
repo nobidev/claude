@@ -13,7 +13,7 @@ Covers rules R-GIT-9, R-GIT-10 and R-REVIEW-1. Get explicit user approval for ea
    - how commits are signed: `git log --format=%G?`;
    - GitHub's verification status of recent commits;
    - the oldest AI-made commit. Every commit after it gets a new hash.
-5. Find the sessions that use the repository. Use `list_sessions`, then `get_session` for its `worktree_state`: branch, dirty state, unpushed count.
+5. Find the sessions that use the repository. Use `list_sessions`, then `get_session` on each session to read its `worktree_state`: branch, dirty state, unpushed count.
 
 ## 2. Dry run
 1. Run the rewrite on a copy:
@@ -28,10 +28,10 @@ Covers rules R-GIT-9, R-GIT-10 and R-REVIEW-1. Get explicit user approval for ea
    - same commit count;
    - identical trees, in order;
    - identical dates;
-   - only owner/Anthropic AI-made commits changed identity;
+   - only AI-made commits by the owner or an Anthropic address changed identity;
    - non-AI messages byte-identical;
    - `scripts/check-ai-attribution.sh <branch>` exits 0.
-3. Have an independent agent review it (R-REVIEW-1). Report the new heads, lost signatures and affected sessions, then get approval (R-ASK-4).
+3. Have an independent agent review the script and the dry-run result (R-REVIEW-1). Report the new heads, lost signatures and affected sessions, then get approval (R-ASK-4).
 
 ## 3. Execute
 1. Message the affected sessions: "do not push to <repo> until notified" (R-SESSION-3).
@@ -48,7 +48,7 @@ Covers rules R-GIT-9, R-GIT-10 and R-REVIEW-1. Get explicit user approval for ea
    Push rewritten tags explicitly with `--force`. Never use `--mirror` or `--all`.
 5. Verify that `git ls-remote origin` shows the dry-run heads.
 
-## 4. Re-sync clones (approve in each session)
+## 4. Re-sync clones (requires approval in each session)
 Do this in each clone that has local work:
 1. Note the old upstream head:
    ```bash
