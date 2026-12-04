@@ -2,6 +2,10 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.04.2 (2026-12-04)
+
+- rules/01-language.md, R-LANG-1 changed: removed the unclear item "collaboration in Claude or Excel". It is already covered by "anything addressed to the user". Reason: the user chose to delete it.
+
 ## 2026.12.04.1 (2026-12-04)
 
 - rules/01-language.md, R-LANG-3 added: artifacts, including this rulebook, are written in professional technical English, with no Vietnamese words or phrases, slang, chat shorthand or emoji. Exceptions: the R-STATUS-1 status lines, verbatim evidence, content the task requires in another language (UI strings, localization, project-required documentation), and proper nouns. The status lines stay in Vietnamese because they are user-facing reports. Reason: the user asked for professional English documentation without Vietnamese examples.
