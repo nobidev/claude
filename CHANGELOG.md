@@ -2,6 +2,23 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.2 (2026-12-05)
+
+- rules/14-shell.md. Reason: a session used `timeout` wrongly on the user's Mac, where only `gtimeout` was installed. The user asked that sessions check the shell and the installed tools carefully and regularly, because a wrong command or script can delete the wrong files.
+  - R-SHELL-1 changed: a new detection command, without single quotes, also shows the time zone and lists `timeout`/`gtimeout`, other GNU/BSD tool pairs, `rm`/`mv`/`cp`, `python3`, `perl` and BusyBox; how to read paths, Homebrew links, BusyBox, wrappers (never bypass them) and aliases; check again after compaction, after 6 hours, when tools change and after shell errors.
+  - R-SHELL-5 changed: the SSH check runs the R-SHELL-1 command, through `sh -s` when the login shell is not POSIX.
+  - R-SHELL-6 changed: what `command not found: timeout` on macOS means.
+  - R-SHELL-7 added: use only tools the check found; `g` names for Homebrew GNU tools; `timeout`/`gtimeout` wrappers only by the name found as a file; aliases normally do not reach scripts, `bash -c`, `sudo`, `xargs`, `find -exec` or SSH; guard GNU-only tools by checking for a path, without `exit` in one-off commands; check the machine a script runs on.
+  - R-SHELL-8 added: commands that delete, move or overwrite (including `>` redirection and git commands that discard work) check their tools, bypass aliases and use absolute paths in the same command; approval follows R-PERM-3 and R-PERM-2 and shows the dry run; tightened: discarding uncommitted, stashed or unpushed work with git counts as a delete and needs approval; dry-run first (or show what would be lost); no unquoted globs, no `-prune` with `-delete`, no trailing `/` on symbolic links, NUL-separated lists; delete exactly the dry-run list and verify afterwards.
+- rules/16-time.md added. Reason: the user asked for times in UTC and Vietnam time in every message, for attention to time zones on other machines, and for backups scheduled in the users' maintenance window, such as around midnight Vietnam time for users in Vietnam.
+  - R-TIME-1: clock times in messages in UTC and UTC+7, with commands to get and convert them that detect a missing time zone database and refuse times without an offset; explicit zones in artifacts.
+  - R-TIME-2: check the time zone of each target and component; never assume it matches; re-check after switching targets.
+  - R-TIME-3: find where a system runs and who uses it before scheduling; backups in the users' maintenance window; set the scheduler's time zone explicitly (Kubernetes `.spec.timeZone`, after checking the version supports it) or document the conversion; verify the next run time after a change; give schedules in UTC and UTC+7; daylight saving time; schedule changes need approval.
+- rules/11-background.md, R-BG-3 changed: `timeout`/`gtimeout` wrappers only as R-SHELL-7 allows.
+- knowledge/shell-differences.md: `timeout` and GNU coreutils on macOS (corrected after review: current Homebrew also links an unprefixed `timeout`), `command -v` and aliases in bash, dash and zsh, and test results on deleting files safely.
+- knowledge/time-zones.md added: Vietnam time without daylight saving, Kubernetes CronJob time zones, scheduled-task cron time zones, the cloud container's zone.
+- README.md: rule index row for R-TIME; topics for R-SHELL, knowledge/shell-differences.md and knowledge/time-zones.md.
+
 ## 2026.12.05.1 (2026-12-05)
 
 - rules/08-browser.md, R-BROWSER-5 changed: combine reads and steps on a page into as few browser tool calls as possible, staying on the current page and site, never across approval-tier actions, separately verified runbook steps or anything R-BROWSER-6..8 forbid, and never for actions the platform asks about on its own; when a site keeps prompting after an "always" choice, tell the user once per browser and site which prompts are by design, where the settings are, and that other repeats may be a platform bug to report with `/feedback`; never work around a prompt; never change a permission or approval mode yourself, and never recommend skipping all approvals. Reason: the user reported repeated JavaScript and interaction prompts on a private host despite choosing to always allow.

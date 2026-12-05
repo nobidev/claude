@@ -1,6 +1,6 @@
 # Shell and userland differences (macOS zsh vs. Linux bash)
 
-Checked 2026-12-03. Supports [rules/14-shell.md](../rules/14-shell.md).
+Checked 2026-12-03. Updated 2026-12-05. Supports [rules/14-shell.md](../rules/14-shell.md).
 
 ## Claude Code's shell
 Sources: https://code.claude.com/docs/en/tools-reference and https://code.claude.com/docs/en/env-vars, read 2026-12-03.
@@ -41,6 +41,27 @@ BSD sources: FreeBSD 15.1 man pages (https://man.freebsd.org/cgi/man.cgi?query=s
 | Skip empty input | `xargs -r` | FreeBSD never runs on empty input; `-r` is accepted as a no-op |
 
 - `[Verified]` GNU `sed -i '' -e 's/a/b/' f` treats `''` as a file name. It prints `sed: can't read : No such file or directory` and exits 2, after editing `f`.
+
+## `timeout` and GNU coreutils on macOS
+- `[Verified]` 2026-12-05, Homebrew formula source (https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/c/coreutils.rb, coreutils 9.12), read by this session and by the independent review, which also listed the macOS 26 arm64 bottle's files:
+  - on macOS every command is installed as `g<name>`;
+  - an unprefixed link in `$HOMEBREW_PREFIX/bin` is added only for commands that `/usr/bin`, `/bin`, `/usr/sbin` and `/sbin` did not provide on the build machine (not for `dir`, `dircolors`, `vdir`). The bottle has `bin/timeout -> gtimeout`, but no unprefixed `date` or `stat` (only `gdate` and `gstat`);
+  - all unprefixed names are in `$HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin`. Caveat text: https://formulae.brew.sh/api/formula/coreutils.json.
+- `[Inferred]` 2026-12-05, from the formula source above: a Mac with `gtimeout` but no `timeout` has an older or differently installed coreutils. So check the tools; do not reason from the formula. To check: `brew list --versions coreutils; ls -l "$(brew --prefix)/bin/timeout" "$(brew --prefix)/bin/gtimeout"`.
+- `[Inferred]` macOS itself does not ship `timeout`. Sources: secondary reports read 2026-12-05 (https://dev.to/maple/bringing-timeout-to-macos-without-installing-all-of-gnu-coreutils-22lj, https://claudeissues.com/issue/79056-bug-claude-still-wraps-commands-in-unavailable-timeout-gtimeout-on-macos-instead); no Apple source was found. Supporting evidence: the formula links `timeout` unprefixed only when macOS lacks it, and the macOS 26 bottle has that link.
+- `[Inferred]` The Homebrew prefix differs by machine (`/opt/homebrew` on Apple silicon, `/usr/local` on Intel), so detect tools with `command -v`, never by a fixed path.
+- `[Verified]` 2026-12-05 in this container: `command -v` prints a path for an executable file and the alias text for an alias (`alias timeout='gtimeout'` in dash). bash's `command -v` reports an alias only when `expand_aliases` is on, which is off by default in a non-interactive `bash -c`. `command -v` also succeeds for an alias or function, so a guard must check for a path (R-SHELL-7).
+- `[Verified]` 2026-12-05 from the zsh source (Src/builtin.c `bin_whence`, PRINT_LIST; read by the independent review, not run): zsh's `command -v` prints `alias name=value` for an alias and nothing, with status 1, for a missing name.
+- `[Verified]` Claude Code applies aliases and functions captured from `~/.zshrc` or `~/.bashrc` to the Bash tool's commands (see "Claude Code's shell" above). `[Inferred]` They normally do not reach scripts, `bash -c`, `sudo`, `env`, `xargs`, `find -exec` or SSH, because those start new processes. Exceptions: `zsh -c` reads `~/.zshenv`, bash started by sshd reads `~/.bashrc`, and `alias sudo='sudo '` expands the next word's alias.
+
+## Deleting files safely
+Tested 2026-12-05 by the independent reviews in this container (GNU coreutils 9.4, GNU findutils 4.9, bash 5.2, dash):
+- `[Verified]` With bash `nullglob`, `find *.tmp -print` became `find -print` and listed everything under the working directory; with `-delete`, GNU find would delete it all.
+- `[Verified]` GNU find 4.9 refuses to combine `-prune` with `-delete`. `[Inferred]` FreeBSD's man page says `-prune` "has no effect if the -d option was specified", so macOS find likely deletes inside the "pruned" directory without warning.
+- `[Verified]` `rm -r link/` deleted the contents of the directory the symbolic link points to, then failed on the link itself.
+- `[Verified]` `exit` inside `( )`, a pipeline or `$( )` ends only that subshell, so the rest of the command still runs. `false` in a `case` branch only sets the exit status: steps joined with `;` after `esac` still run.
+- `[Verified]` `command` is a shell builtin with no `/usr/bin/command` on Debian or Ubuntu, so `xargs -0 command rm --` and `find ... -exec command rm -- {} +` fail with `xargs: command: No such file or directory` (exit 127).
+- `[Verified]` In the cloud session container, `command -v rm` resolves to Claude Code's own wrapper (`/root/.claude/rm-guard/<id>/refuse/rm`, a `#!/bin/sh` script first on `PATH`), not to `/usr/bin/rm`. R-SHELL-1 forbids bypassing it.
 
 ## SSH
 - `[Verified]` Arguments are expanded by the local shell before ssh sends them. In a test with a stand-in `ssh` function, `"echo $HOME"` arrived expanded and `'echo $HOME'` arrived literally. `printf %q` quoted `a b;rm x` as `a\ b\;rm\ x`.

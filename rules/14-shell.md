@@ -8,10 +8,23 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
   - a remote host over SSH;
   - a container (`docker exec`, `kubectl exec`).
 
-  Before the first command on a target in a session, find its OS, shell and userland (GNU or BSD tools) once, and reuse the result:
+  Find the target's OS, shell, time zone and userland (GNU, BSD or BusyBox tools, Homebrew GNU tools, aliases) with this command. It works in bash, zsh, dash and BusyBox sh, and contains no single quotes, so it can be wrapped in `ssh <host> '...'` or `docker exec <container> sh -c '...'`:
   ```bash
-  uname -s; echo "shell=$0 bash=${BASH_VERSION:-} zsh=${ZSH_VERSION:-}"; (sed --version 2>/dev/null || echo 'sed: no --version, likely BSD') | head -1
+  uname -s; echo "shell=$0 bash=${BASH_VERSION:-} zsh=${ZSH_VERSION:-}"; date "+time=%Y-%m-%d %H:%M:%S %Z %z TZ=${TZ:-unset}"; for t in timeout gtimeout sed gsed date gdate stat gstat readlink greadlink find gfind xargs gxargs grep ggrep rm mv cp python3 perl busybox; do printf "%s: %s\n" "$t" "$(command -v "$t" 2>/dev/null || echo missing)"; done; (command sed --version 2>/dev/null || echo "sed: no --version, likely BSD") | head -n 1
   ```
+  - **Read the result per tool:**
+    - a path is an executable file. On macOS, a `g` prefix (`gtimeout`, `gsed`) or a path containing `gnubin` means GNU from Homebrew; `sed`, `date`, `stat`, `readlink`, `find` and `xargs` under `/usr/bin` or `/bin` are BSD. For any other path (an unprefixed link in `/opt/homebrew/bin` or `/usr/local/bin`, `/opt/local` from MacPorts, a wrapper), check with `<path> --version` before relying on GNU options. On Linux, `busybox:` with a path only shows that BusyBox is installed; the tools are BusyBox applets, whose options differ from GNU, when the last line is `This is not GNU sed ...` or `ls -l` shows a tool linked to `busybox`. The last line shows whether the real `sed` found first is GNU. A path outside the standard directories can be a wrapper, for example Claude Code's own `rm` guard in cloud sessions (`~/.claude/rm-guard/.../rm`). Keep using it (`command rm` or the path found); never bypass a wrapper by calling `/bin/rm` or `/usr/bin/rm`;
+    - `alias ...`, a function or a bare name is not a file. It works only in the Bash tool's own command line, not in scripts (R-SHELL-7). Check its target too: `alias timeout='gtimeout'` fails when `gtimeout` is missing. An alias on `rm`, `mv` or `cp` (for example `rm -i`) matters for R-SHELL-8;
+    - `missing` means the tool is not available;
+    - the `time=` line shows the target's clock and time zone (R-TIME-2). `TZ=<zone>` with offset `+0000` and a cut-off zone name (for example `Asia`) means the time zone database is missing.
+  - **When to check.** Record the result with the time, in your notes or a scratch file, and check again:
+    - before the first command on each target in a session;
+    - after a context compaction;
+    - when the result is more than 6 hours old;
+    - when the user says tools or the shell changed;
+    - after an error listed in R-SHELL-6.
+
+    Commands that delete, move or overwrite also check their tools in the same command (R-SHELL-8).
   - The Claude Code tool is named "Bash", but it runs the user's shell. On a Mac that is usually zsh.
   - It also applies the user's aliases, functions and shell options from `~/.zshrc` or `~/.bashrc`. Use `command <tool>` when an alias could change a tool's behaviour.
 - **R-SHELL-2 Write commands for the target system.**
@@ -34,8 +47,9 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
 - **R-SHELL-5 SSH.**
   - Check the host first without hanging:
     ```bash
-    ssh -o BatchMode=yes -o ConnectTimeout=10 <host> 'uname -a; echo "$SHELL"; id -un; (sed --version 2>/dev/null || echo "sed: no --version, likely BSD") | head -1'
+    ssh -o BatchMode=yes -o ConnectTimeout=10 <host> 'echo "login_shell=$SHELL user=$(id -un)"; <the R-SHELL-1 command>'
     ```
+    The R-SHELL-1 command contains no single quotes, so it fits inside the single-quoted string. If the login shell may be csh, tcsh or fish, or the check fails with a syntax error, run it as `ssh -o BatchMode=yes -o ConnectTimeout=10 <host> 'sh -s' <<'EOF'` with the command in the heredoc.
   - The local shell expands anything outside single quotes before ssh sends it. `ssh host "echo $HOME"` prints the *local* home.
     - Put remote commands in single quotes, or send a script through a quoted heredoc:
       ```bash
@@ -55,5 +69,37 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
   - Commands that change state on a remote host need approval (R-PERM-3). Production hosts count as production.
 - **R-SHELL-6 On a shell error, find the cause before retrying.**
   - These errors usually mean the wrong shell, the wrong userland or the wrong host: `no matches found`, `bad substitution`, `Syntax error: "(" unexpected`, `[[: not found`, `illegal option`, `invalid option`, `command not found`, `sed: can't read : No such file or directory`.
-  - Re-check R-SHELL-1 and fix the cause. Do not cycle through variants of the command.
+  - Re-check R-SHELL-1 and fix the cause. Do not cycle through variants of the command. `command not found: timeout` on macOS means no `timeout` is on `PATH`: macOS has none, and Homebrew coreutils may be missing or provide only `gtimeout`. Use `gtimeout` only if the check found it as a file; otherwise use the Bash tool's `timeout` parameter (R-SHELL-7).
   - Environment variables do not persist between Claude Code tool calls. Set them in the same command that uses them.
+- **R-SHELL-7 Use only tools that the check found.** Never assume that a tool exists or which version it is.
+  - Use the tools R-SHELL-1 found on that target. On macOS with Homebrew coreutils, call the GNU tools by their `g` names (`gtimeout`, `gdate`, `gstat`), unless the check shows the unprefixed name resolving to a `gnubin` path, or to a Homebrew `bin` link that `<path> --version` shows to be GNU. `gsed`, `gfind` and `gxargs` come from separate Homebrew packages, so check them too.
+  - **Time limits.** Prefer the Bash tool's `timeout` parameter and the tools' own time-out options (R-BG-3). Wrap a command with `timeout` or `gtimeout` only by the name the check found as an executable file (Linux: `timeout`; macOS: whichever Homebrew provides). BusyBox's `timeout` can take different options; check `timeout --help` first.
+  - **Aliases and functions** from `~/.zshrc` or `~/.bashrc`, such as `alias timeout=gtimeout`, are applied to the Bash tool's command line. Scripts, `bash -c`, `sh -c`, `sudo`, `env`, `xargs`, `find -exec`, SSH and other machines normally do not see them. Use the real executable name there.
+  - **Guard GNU-only tools.** A script or command that needs a tool checks that it resolves to an executable file (an alias or function also passes `command -v`). If it does not, the command stops before changing anything. In a script:
+    ```bash
+    case $(command -v gtimeout 2>/dev/null) in /*) ;; *) printf '%s\n' 'gtimeout not found' >&2; exit 1 ;; esac
+    ```
+    In a one-off command, run the tool by the path found. Do not put `exit` in a one-off command or in text the user pastes into a terminal, and never put a guard inside `( )`, a pipeline or `$( )`, where `exit` ends only that subshell:
+    ```bash
+    p=$(command -v gtimeout 2>/dev/null); case $p in /*) "$p" 60 <command> ;; *) printf '%s\n' 'gtimeout not found' >&2; false ;; esac
+    ```
+    Put every later step inside the `/*)` branch, or join it with `&&` after `esac`; `false` does not stop steps joined with `;`.
+  - **Code for another machine.** For a script run on another target, such as over SSH, in a container or by the user in their own terminal, check that target, not the machine you run on. If you cannot check it, write the script for both GNU and BSD tools and have it check its requirements at the top (R-SHELL-4).
+- **R-SHELL-8 Commands that delete, move or overwrite.** This covers `rm`; `mv` and `cp` onto existing files; `>` redirection onto an existing file; `find -delete`; `xargs rm`; in-place edits; `rsync --delete`; git commands that discard work (`git clean`, `git reset --hard`, `git checkout -- .`, `git checkout -f`, `git restore`, `git switch --discard-changes`, `git stash drop`, `git stash clear`, `git branch -D`); and bulk deletes in other tools.
+  - **Approval** follows R-PERM-3: every delete except your own scratch files, every change to config, a remote host or production. Discarding uncommitted, stashed or unpushed work with the git commands above counts as a delete and needs approval. Other edits in the current working tree follow R-PERM-2. Whenever approval is needed, the request shows the exact command, the target and the dry-run result.
+  - The checks below apply to every such command, including those that need no approval, except overwriting files you created in your own scratch directory; the path guards still apply there.
+  - **Check the target first, in the same command:**
+    - the shell and the tools the command uses (R-SHELL-1, R-SHELL-7);
+    - call `command rm`, `command mv`, `command cp` (or the absolute path found), so that aliases and functions such as `rm -i` or `rm=trash` do not change what runs;
+    - the working directory. The Claude Code tool can reset it between calls, so use absolute paths, and never rely on a `cd` from an earlier call.
+  - **Dry run first.** List exactly what would change, on the same target with the same tools and paths: `find ... -print` before `find ... -delete`, `rsync --dry-run`, `git clean -n`, or `ls -ld -- <paths>`. For in-place edits and `>` redirection, show the diff or the content that would be lost. For a command without a dry-run option (`git reset --hard`, `git checkout -- .`, `git stash drop`), show what would be lost (`git status --short`, `git diff --stat`, `git stash show`).
+    - Report the count and the paths; for long lists, the count, a sample and the scratch file with the full list.
+    - If anything is unexpected (more files than expected, paths outside the intended directory, an empty or root path), stop and report.
+  - **Guard every path.**
+    - Quote variables, and stop if one is empty: `"${dir:?}"`.
+    - Put `--` before paths.
+    - Never let an unquoted shell glob decide what is deleted. Its result depends on shell options: in zsh an unmatched pattern is an error (`NOMATCH`); in bash it stays as literal text (an error with `failglob`); with bash `nullglob` or zsh `NULL_GLOB` it disappears, so `find *.tmp -delete` becomes `find -delete` and GNU find deletes everything under the working directory; `dotglob`/`GLOB_DOTS` decide whether hidden files match. Select files with `find <absolute dir>` and a quoted `-name` pattern instead.
+    - Never combine `-prune` with `-delete`. `-delete` turns on depth-first traversal, which disables `-prune`; BSD/macOS find then deletes inside the excluded directories, unlike the dry run. Exclude with `! -path '<dir>/*'` instead. Put `-delete` last.
+    - Never write a trailing `/` on a path that may be a symbolic link: `rm -r link/` deletes the contents of the link's target. Check with `ls -ld -- <path>` (type `l`).
+    - Pass file lists NUL-separated (`find ... -print0 | xargs -0 rm --`) or use `find ... -exec rm -- {} +`. Never pipe newline-separated names to `xargs`. `command` is a shell builtin: inside `xargs`, `find -exec`, `sudo` or `env`, write the plain name or the absolute path found, because aliases do not reach them anyway (R-SHELL-7). To delete a saved list: `xargs -0 rm -- < '<scratch file>'`.
+  - **Run the command you dry-ran,** changing only the action (for example `-print` to `-delete`). For more than a few paths, save the dry-run list NUL-separated (`-print0`) to a scratch file and delete exactly that list. Otherwise re-count in the same command and stop if the count differs from the approved one. Afterwards verify the result, for example that the paths are gone and nothing else changed.
