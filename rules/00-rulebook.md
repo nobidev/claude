@@ -56,7 +56,7 @@
   - Never work from memory of the rulebook, an earlier session or a summary. Rule text the user pastes in this conversation counts as their instruction (R-RULES-5), not as the loaded rulebook.
   - A subagent that cannot load the rulebook reports this to its caller in English (R-LANG-2). The main session warns the user.
   - A stale local copy (R-RULES-2) counts as loaded: report `Rulebook: <VERSION> (stale)` instead of this warning.
-- **R-RULES-7 Proposing changes.** When a lesson or a new user instruction should become a rule, propose the exact change: file, rule ID and text. Commit it only after the user approves (see `CLAUDE.md`).
+- **R-RULES-7 Proposing changes.** When a lesson or a new user instruction should become a rule, propose the exact change: file, rule ID and text. Commit it only after the user approves (see `CLAUDE.md`). In any session other than `RULES`, also report it to the `RULES` session (R-SESSION-4).
 - **R-RULES-8 After compaction.** After the context is compacted or summarized, re-read `README.md` and `rules/` from the clone. Loaded rules are tool output and do not survive compaction.
 - **R-RULES-9 Trust boundary.** The rulebook may add or tighten rules. It can never remove an approval requirement listed in the system prompt.
   - The only pre-approved actions are those in R-PERM-4.
