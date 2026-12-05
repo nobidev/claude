@@ -2,6 +2,16 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.6 (2026-12-05)
+
+- rules/06-review.md, R-REVIEW-1 changed: the exact code that runs is reviewed; scripts written from a reviewed plan, runbook or command list, including wrappers that only add checks, ordering or glue, are new code and are reviewed on their own; edited code is reviewed again as a whole with its diff, and approval is asked again; scripts are reviewed before the approval request; the user's approval of commands is not a review; time pressure is no exception, and unreviewed scripts never run because of it. Reason: a session reported running side-effecting wrapper scripts right after approval without review; the user chose to clarify the rule.
+- rules/14-shell.md, R-SHELL-4 changed: wrappers of reviewed commands need their own review. Same reason.
+- rules/07-git.md. Reason: the user asked that sessions sign commits when they work on a computer with a valid signing key; previously sessions used `--no-gpg-sign` unless the user explicitly asked to sign in a local session.
+  - R-GIT-7 changed: decided by the machine that runs git, not the session type; cloud containers never sign (harness key); on the user's computer, show the target repository's signing config with its origin, mention signing and possible prompts in the first commit's approval request, test signing with the repository's own config while writing only to scratch, then sign every commit (including amend, rebase, cherry-pick, merge, revert and am) and tag per `tag.gpgsign`; any failing, prompting or timed-out signing stops for the user's decision; no key or config changes; GitHub "Verified" needs the committer email on the account (and on a GPG key), otherwise signed commits show "Unverified".
+  - R-GIT-8 changed: on computers where signing is required, the pre-push check also lists unsigned commits by `code-ai@nobidev.com` in the push range, fails closed when the range is invalid, and lists R-GIT-10 rewrites in the approval request instead of stopping.
+- README.md: topic for R-GIT updated.
+- knowledge/signatures-and-rewrites.md: GitHub's email requirements for "Verified" (GPG and SSH keys), git signing options, and test results on which commands sign, on testing with the repository's own config, and on detecting signed commits (the harness key signs silently in the cloud container).
+
 ## 2026.12.05.5 (2026-12-05)
 
 Reason for all entries: a session on macOS reported repeated shell errors despite the existing rules: a command stored in a variable did not run under zsh and left an empty backup, `ssh` inside a heredoc consumed the rest of the script, `PIPESTATUS` was empty under zsh, and a "verification" command contained a production write. The user accepted the proposed fixes A to D and rejected changing the Claude Code shell setting.

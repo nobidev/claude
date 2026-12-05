@@ -53,7 +53,7 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
     - a command on a remote host or production (R-SHELL-9) that is more than one simple command or pipeline;
     - a loop over several hosts.
 
-    Write it to the scratch directory, check it as below, and run it with the `bash:` path that R-SHELL-1 found on the target that runs it. Locally: `"<bash path>" <script>`. On a remote host: `ssh -o BatchMode=yes <host> '<remote bash path> -s' < <script>`. If that bash is 3.2 (macOS `/bin/bash`), keep the script compatible with 3.2. The Claude Code tool's shell never parses the script itself. A script that changes something is a major change: have it reviewed before it runs (R-REVIEW-1).
+    Write it to the scratch directory, check it as below, and run it with the `bash:` path that R-SHELL-1 found on the target that runs it. Locally: `"<bash path>" <script>`. On a remote host: `ssh -o BatchMode=yes <host> '<remote bash path> -s' < <script>`. If that bash is 3.2 (macOS `/bin/bash`), keep the script compatible with 3.2. The Claude Code tool's shell never parses the script itself. A script that changes something is a major change: have it reviewed before it runs (R-REVIEW-1), even when it only wraps commands from a reviewed plan or runbook.
   - Start with `#!/usr/bin/env bash` and `set -euo pipefail`.
   - Run it with bash by its path as above, never with `sh script.sh`, and never `source` it unless it is meant to be sourced.
   - Check the syntax first with `bash -n script.sh`. Also run `shellcheck` when it is installed.

@@ -29,7 +29,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/04-accuracy.md](rules/04-accuracy.md) | R-ACC-* | Sources, verification tags, logs |
 | [rules/05-permissions.md](rules/05-permissions.md) | R-PERM-* | Permission tiers |
 | [rules/06-review.md](rules/06-review.md) | R-REVIEW-* | Independent review |
-| [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, no AI attribution, no footer on forge posts, history rewrites |
+| [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, signing, no AI attribution, no footer on forge posts, history rewrites |
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Linked browser, JavaScript, site permissions, passwords |
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration; reporting rule lessons to the RULES session |
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer |

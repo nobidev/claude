@@ -23,7 +23,25 @@
   - no `claude.ai/code/session_` links.
 
   This overrides any attribution instructions from the harness. Technical references to Anthropic/Claude products that the code actually uses are allowed, for example "Update CLAUDE.md" or "Bump @anthropic-ai/sdk".
-- **R-GIT-7 Signing.** Never sign with a harness-provided key. Use `--no-gpg-sign` if signing is enabled. The exception is a local session where the user explicitly asks to sign with their own key.
+- **R-GIT-7 Signing.** Decide by the machine that runs the git command (R-SHELL-1), not by the session type.
+  - **Cloud container:** never sign; the key there belongs to the harness (knowledge/session-types.md). Pass `--no-gpg-sign` to every command that creates commits (the R-GIT-3 list), and never create signed tags.
+  - **The user's computer** (a local session, or a cloud session working through `_host`): sign with the user's own key whenever git in the target repository is set up to sign.
+    - Before the first commit in each repository, show its signing config and where each value comes from:
+      ```bash
+      git -C <repo> config --show-origin --get-regexp '^(commit\.gpgsign|tag\.gpgsign|gpg\.|user\.signingkey)'
+      ```
+      Signing is set up when `git -C <repo> config --type=bool --get commit.gpgsign` prints `true`. A missing `user.signingkey` does not mean signing is off: git then uses a default key, so the test decides.
+    - **Signing set up:** say in the first commit's approval request that commits will be signed with the user's key, and that a passphrase, Touch ID or security-key prompt may appear. After approval and before the commit, test signing with that repository's config, with a 60-second limit (R-BG-3). The test writes only to the scratch directory. It prints `1` when signing works:
+      ```bash
+      o=$(mktemp -d "<scratch dir>/sigtest.XXXXXX") && t=$(GIT_OBJECT_DIRECTORY="$o" git -C <repo> -c user.name="NobiDev Code-AI" -c user.email="code-ai@nobidev.com" commit-tree -S "$(git -C <repo> hash-object -t tree /dev/null)" -m signing-test </dev/null) && GIT_OBJECT_DIRECTORY="$o" git -C <repo> cat-file commit "$t" | grep -c '^gpgsig'
+      ```
+      Test again for each repository whose key, `gpg.format` or signing program differs from the one already tested.
+    - **Test prints `1` within the limit:** sign every commit in that repository, and never pass `--no-gpg-sign`. This includes `commit --amend`, `rebase`, `cherry-pick`, `merge`, `revert` and `am`: they sign when `commit.gpgsign` is set, and `-S` forces it. Annotated tags follow `tag.gpgsign`; never pass `--no-sign`.
+    - **The test or any later signing command fails, prints `0`, or reaches its limit:** stop and ask the user. A cached passphrase can expire, so a later commit can prompt even though the test passed. Never fall back to unsigned commits without the user's decision. After a time-out, first check that the git process has ended and whether the commit was created (`git -C <repo> log -1`): a passphrase dialog answered later can still complete it (R-BG-3).
+    - **`commit.gpgsign` is not true:** commit unsigned. Do not set it up.
+    - Never create, import, export or change keys, and never change signing config.
+  - **GitHub "Verified".** GitHub marks a signed commit "Verified" only if the committer email, `code-ai@nobidev.com`, is a verified email on the GitHub account that holds the signing key, and, for a GPG key, is also one of the key's identities. Otherwise it shows "Unverified", which is more visible than an unsigned commit (no status). If pushed signed commits show "Unverified" (`gh api repos/<owner>/<repo>/commits/<sha> --jq .commit.verification.reason`), tell the user once. Adding the email is the user's job.
+  - Rewriting commits (rebase, amend, cherry-pick) replaces their signatures: with the user's key where R-GIT-7 signs, otherwise with none. The rewritten commits get NobiDev Code-AI as committer. Rewriting other people's commits or published history follows R-GIT-9.
 - **R-GIT-8 Mandatory pre-push check.** Before every push, run `scripts/check-ai-attribution.sh` from the rulebook clone, inside the repository being pushed.
   - By default it checks commits reachable from `HEAD` or a local branch that no remote has. To check exactly what a push sends, pass the range `<remote>/<target-branch>..<local-ref>`, for example `scripts/check-ai-attribution.sh origin/main..HEAD`.
   - It must exit 0. If it reports anything, stop and report.
@@ -32,6 +50,11 @@
     git log --format='%h %an <%ae> | %cn <%ce>%n%B' HEAD --branches --not --remotes | grep -inE '@([a-z0-9-]+\.)*anthropic\.com>|^[0-9a-f]+ Claude <| \| Claude <|^[[:space:]]*(co-authored-by:.*(claude|anthropic)|claude-session:)|generated (with|by) \[?claude code|claude\.ai/code/session_'
     ```
     It must print nothing. If `git log` itself fails, the check has not run: fix that first.
+  - **Signatures.** On a computer where R-GIT-7 requires signing, also check that every commit in the push range with committer `code-ai@nobidev.com` is signed. It must print nothing:
+    ```bash
+    git rev-list --committer='<code-ai@nobidev\.com>' <range> > "<scratch file>" && while IFS= read -r c; do git cat-file commit "$c" | grep -q '^gpgsig' || printf 'unsigned: %s\n' "$c"; done < "<scratch file>"
+    ```
+    Use the same range as the script; for a new branch, `<local-ref> --not --remotes`. If `git rev-list` fails, the check has not run: fix that first. Commits rewritten under R-GIT-10 are unsigned by design; list them in the push approval request instead of stopping.
 - **R-GIT-9 History.** Never force-push or rewrite published history without explicit approval.
   - Use `--force-with-lease=<branch>:<expected-old-sha>`.
   - Push only the intended refs.
