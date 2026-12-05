@@ -63,9 +63,17 @@ Tested 2026-12-05 by the independent reviews in this container (GNU coreutils 9.
 - `[Verified]` `command` is a shell builtin with no `/usr/bin/command` on Debian or Ubuntu, so `xargs -0 command rm --` and `find ... -exec command rm -- {} +` fail with `xargs: command: No such file or directory` (exit 127).
 - `[Verified]` In the cloud session container, `command -v rm` resolves to Claude Code's own wrapper (`/root/.claude/rm-guard/<id>/refuse/rm`, a `#!/bin/sh` script first on `PATH`), not to `/usr/bin/rm`. R-SHELL-1 forbids bypassing it.
 
+## Commands in variables, pipeline status and `ssh` standard input
+Tested 2026-12-05 by the independent review in this container (bash 5.2, dash, curl 8.5), and checked against the zsh manual source (options.yo, params.yo, grammar.yo):
+- `[Verified]` A redirection is applied even when the command is not found: `"ssh -o X host" cat > f` leaves an empty `f`. `[Inferred]` zsh does the same, and with `SH_WORD_SPLIT` off, `$S` is one word, so `S="ssh ..."; $S ...` fails with `command not found`.
+- `[Verified]` zsh's pipeline status array is `pipestatus` (lowercase); bash has `PIPESTATUS`; dash has neither.
+- `[Verified]` zsh refuses `name() { ... }` when `name` is an alias, unless `ALIAS_FUNC_DEF` is set.
+- `[Verified]` With a stand-in `ssh`, `ssh` without `-n` in a `while read` loop consumed the remaining input, so the loop stopped after the first host; with `-n`, every host ran. `bash -s </dev/null` exits 0 without running anything.
+- `[Verified]` curl 8.5 `--help all`: `--json` and `--data*` send POST, `-T` uploads (PUT over HTTP), and `-G` sends `-d` data as a GET query.
+
 ## SSH
 - `[Verified]` Arguments are expanded by the local shell before ssh sends them. In a test with a stand-in `ssh` function, `"echo $HOME"` arrived expanded and `'echo $HOME'` arrived literally. `printf %q` quoted `a b;rm x` as `a\ b\;rm\ x`.
 - `[Verified]` 2026-12-03, with a stand-in `ssh`: ssh joins its arguments with spaces, so `bash -lc 'cd /usr && pwd'` passed as separate arguments runs `bash -lc cd /usr && pwd` remotely (with dash standing in for the remote shell, it printed `/tmp`, not `/usr`). Found by the independent review and re-run on 2026-12-03 to confirm.
 - `[Verified]` 2026-12-03: `bash -l -s` with a quoted heredoc runs the script in a login shell (`shopt login_shell` is on).
 - `[Verified]` 2026-12-03 in dash: bash's `printf %q` output for a value with a newline (`$'a\nb'`) is read by dash as the literal text `$a\nb`, without an error. Found by the independent review and re-run on 2026-12-03 to confirm.
-- `[Inferred]` No source: a non-interactive SSH command may not load the same startup files as an interactive login, so `PATH` and aliases can differ. Check with `ssh <host> 'echo "$PATH"'`.
+- `[Inferred]` No source: a non-interactive SSH command may not load the same startup files as an interactive login, so `PATH` and aliases can differ. Check with `ssh -n <host> 'echo "$PATH"'`.

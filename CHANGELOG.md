@@ -2,6 +2,19 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.5 (2026-12-05)
+
+Reason for all entries: a session on macOS reported repeated shell errors despite the existing rules: a command stored in a variable did not run under zsh and left an empty backup, `ssh` inside a heredoc consumed the rest of the script, `PIPESTATUS` was empty under zsh, and a "verification" command contained a production write. The user accepted the proposed fixes A to D and rejected changing the Claude Code shell setting.
+
+- rules/14-shell.md:
+  - R-SHELL-1 changed: the detection command also lists `bash`, `sha256sum` and `shasum`, and prints the bash version; the result is recorded in `<scratch directory>/shell-targets.md` with the time in UTC (with a fallback directory for local sessions); after a compaction the first command reads it, and the check runs again on each target before its next command.
+  - R-SHELL-3 changed: never store a command in a variable, including through `eval`, `${=cmd}` or `sh -c`, in one-off commands and scripts; use a uniquely named function defined in the same call; never use `PIPESTATUS`/`pipestatus` in one-off commands.
+  - R-SHELL-4 changed: multi-step changes, non-trivial commands on remote hosts or production, and loops over hosts are written as scripts, run with the bash path found by R-SHELL-1 on the target that runs them, and reviewed first when they change something.
+  - R-SHELL-5 changed: every `ssh` that does not need standard input gets `-n` or `</dev/null`, everywhere, including the host check; never feed a script to `ssh -n`.
+  - R-SHELL-9 added: before a command on a remote host, container, cluster, database or production, state the targets (primary or standby for PostgreSQL), the parsing shell, the time limit, each statement classified as read or write (with a list of writes that are easy to miss), and for writes the guards that stop before the first write; every production command needs approval, and remote commands need it when any statement writes.
+- knowledge/shell-differences.md: commands in variables, pipeline status variables, `ssh` standard input and curl methods, tested on 2026-12-05.
+- README.md: topic for R-SHELL updated.
+
 ## 2026.12.05.4 (2026-12-05)
 
 Reason for all entries: the user asked that sessions report to the `RULES` session, as another session did on 2026-12-05, whenever the user says they did something wrong or broke a rule, or a session learns a rule that could apply to several sessions.

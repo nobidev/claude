@@ -10,16 +10,18 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
 
   Find the target's OS, shell, time zone and userland (GNU, BSD or BusyBox tools, Homebrew GNU tools, aliases) with this command. It works in bash, zsh, dash and BusyBox sh, and contains no single quotes, so it can be wrapped in `ssh <host> '...'` or `docker exec <container> sh -c '...'`:
   ```bash
-  uname -s; echo "shell=$0 bash=${BASH_VERSION:-} zsh=${ZSH_VERSION:-}"; date "+time=%Y-%m-%d %H:%M:%S %Z %z TZ=${TZ:-unset}"; for t in timeout gtimeout sed gsed date gdate stat gstat readlink greadlink find gfind xargs gxargs grep ggrep rm mv cp python3 perl busybox; do printf "%s: %s\n" "$t" "$(command -v "$t" 2>/dev/null || echo missing)"; done; (command sed --version 2>/dev/null || echo "sed: no --version, likely BSD") | head -n 1
+  uname -s; echo "shell=$0 bash=${BASH_VERSION:-} zsh=${ZSH_VERSION:-}"; date "+time=%Y-%m-%d %H:%M:%S %Z %z TZ=${TZ:-unset}"; for t in bash timeout gtimeout sed gsed date gdate stat gstat readlink greadlink find gfind xargs gxargs grep ggrep rm mv cp sha256sum shasum python3 perl busybox; do printf "%s: %s\n" "$t" "$(command -v "$t" 2>/dev/null || echo missing)"; done; (command bash --version 2>/dev/null || echo "bash: none") | head -n 1; (command sed --version 2>/dev/null || echo "sed: no --version, likely BSD") | head -n 1
   ```
   - **Read the result per tool:**
     - a path is an executable file. On macOS, a `g` prefix (`gtimeout`, `gsed`) or a path containing `gnubin` means GNU from Homebrew; `sed`, `date`, `stat`, `readlink`, `find` and `xargs` under `/usr/bin` or `/bin` are BSD. For any other path (an unprefixed link in `/opt/homebrew/bin` or `/usr/local/bin`, `/opt/local` from MacPorts, a wrapper), check with `<path> --version` before relying on GNU options. On Linux, `busybox:` with a path only shows that BusyBox is installed; the tools are BusyBox applets, whose options differ from GNU, when the last line is `This is not GNU sed ...` or `ls -l` shows a tool linked to `busybox`. The last line shows whether the real `sed` found first is GNU. A path outside the standard directories can be a wrapper, for example Claude Code's own `rm` guard in cloud sessions (`~/.claude/rm-guard/.../rm`). Keep using it (`command rm` or the path found); never bypass a wrapper by calling `/bin/rm` or `/usr/bin/rm`;
     - `alias ...`, a function or a bare name is not a file. It works only in the Bash tool's own command line, not in scripts (R-SHELL-7). Check its target too: `alias timeout='gtimeout'` fails when `gtimeout` is missing. An alias on `rm`, `mv` or `cp` (for example `rm -i`) matters for R-SHELL-8;
     - `missing` means the tool is not available;
+    - the second-to-last line is the version of the first `bash` on `PATH` (R-SHELL-4); `bash: none` means there is none;
     - the `time=` line shows the target's clock and time zone (R-TIME-2). `TZ=<zone>` with offset `+0000` and a cut-off zone name (for example `Asia`) means the time zone database is missing.
-  - **When to check.** Record the result with the time, in your notes or a scratch file, and check again:
+  - **Record the result** in `<scratch directory>/shell-targets.md`: one section per target, with the target's name, the time in UTC and the full output. A summary or your memory is not a record. Use the scratchpad directory named in the system prompt. If there is none, create one with `mktemp -d` and give its path in every message that reports a check, so that the compaction summary keeps it.
+  - **When to check.** Check again:
     - before the first command on each target in a session;
-    - after a context compaction;
+    - after a context compaction. The first command after a compaction reads `shell-targets.md`, and the check is run again on each target before its next command;
     - when the result is more than 6 hours old;
     - when the user says tools or the shell changed;
     - after an error listed in R-SHELL-6.
@@ -36,18 +38,30 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
   - Always quote variables (`"$var"`). zsh does not split unquoted `$var` on spaces. To loop over lines, use `while IFS= read -r line; do ...; done`.
   - Use `printf`, not `echo -e` or `echo -n`.
   - Do not use arrays, `[[ ]]`, `${var,,}`, `mapfile`, `declare -A` or `read -a` in one-off commands. If you need them, write a bash script (R-SHELL-4).
+  - **Never store a command in a variable** and run it as `$cmd`. zsh does not split the variable into words, so the command does not run as intended. For example, `S="ssh -o BatchMode=yes <host>"; $S 'cat <file>' > backup` fails in zsh with `command not found: ssh -o BatchMode=yes <host>`, and the redirection still empties `backup`. Write the command out each time, or define a function:
+    ```bash
+    ssh_db1() { ssh -n -o BatchMode=yes -o ConnectTimeout=10 <host> "$@"; }
+    ```
+    Do not work around this with `eval`, `${=cmd}` or `sh -c "$cmd"`. This applies in scripts too. Define the function in the same tool call that uses it: like variables, functions do not persist between calls (R-SHELL-6). Give it a distinctive name, such as `ssh_<host>`: zsh refuses to define a function whose name is an alias.
+  - **Never use `PIPESTATUS` (bash) or `pipestatus` (zsh)** in one-off commands; in the other shell the value is empty. To check every stage of a pipeline, write a bash script with `set -o pipefail` (R-SHELL-4), or avoid the pipeline: write the output to a file, check the exit code, then process the file.
   - For tools that differ between GNU and BSD, use options both support, or check the userland first (R-SHELL-1).
     - Edit files in place with `perl -pi -e '...' file`, or write to a temp file and `mv` it back. Do not use `sed -i`.
     - Do date arithmetic with `python3` or `perl`, not `date -d` or `date -v`. Check `command -v python3` first: it can be missing in containers, and on a Mac without Command Line Tools it is only an installer stub.
 - **R-SHELL-4 Scripts.**
+  - **Write a script, not a one-off command,** for:
+    - a command with more than one step that changes something, for example backup, edit and reload;
+    - a command on a remote host or production (R-SHELL-9) that is more than one simple command or pipeline;
+    - a loop over several hosts.
+
+    Write it to the scratch directory, check it as below, and run it with the `bash:` path that R-SHELL-1 found on the target that runs it. Locally: `"<bash path>" <script>`. On a remote host: `ssh -o BatchMode=yes <host> '<remote bash path> -s' < <script>`. If that bash is 3.2 (macOS `/bin/bash`), keep the script compatible with 3.2. The Claude Code tool's shell never parses the script itself. A script that changes something is a major change: have it reviewed before it runs (R-REVIEW-1).
   - Start with `#!/usr/bin/env bash` and `set -euo pipefail`.
-  - Run with `bash script.sh`, not `sh script.sh`, and never `source` it unless it is meant to be sourced.
+  - Run it with bash by its path as above, never with `sh script.sh`, and never `source` it unless it is meant to be sourced.
   - Check the syntax first with `bash -n script.sh`. Also run `shellcheck` when it is installed.
   - A script that must also run on macOS stays compatible with bash 3.2 and with both BSD and GNU tools. Otherwise it checks its requirements at the top and fails with a clear message.
 - **R-SHELL-5 SSH.**
   - Check the host first without hanging:
     ```bash
-    ssh -o BatchMode=yes -o ConnectTimeout=10 <host> 'echo "login_shell=$SHELL user=$(id -un)"; <the R-SHELL-1 command>'
+    ssh -n -o BatchMode=yes -o ConnectTimeout=10 <host> 'echo "login_shell=$SHELL user=$(id -un)"; <the R-SHELL-1 command>'
     ```
     The R-SHELL-1 command contains no single quotes, so it fits inside the single-quoted string. If the login shell may be csh, tcsh or fish, or the check fails with a syntax error, run it as `ssh -o BatchMode=yes -o ConnectTimeout=10 <host> 'sh -s' <<'EOF'` with the command in the heredoc.
   - The local shell expands anything outside single quotes before ssh sends it. `ssh host "echo $HOME"` prints the *local* home.
@@ -60,6 +74,7 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
       ```
     - Inside the heredoc, give commands that read stdin (`read`, `ssh`, `docker exec -i`) `</dev/null`, or they consume the rest of the script as input.
     - To pass a local value, quote it for the remote shell: `ssh <host> "bash -s -- $(printf %q "$value")" <<'EOF'`. This is safe only for printable single-line values: the remote *login* shell parses the quoting, and sh/dash misread bash's `$'...'` form. For anything else, copy a file over first.
+  - **Give every `ssh` that does not need standard input `-n`** (or `</dev/null`): in loops, functions, scripts and heredocs alike. Otherwise it reads the input meant for the next commands, and they never run. Only an `ssh` whose standard input is fed on purpose keeps it: a script (`ssh <host> 'bash -s' < <script>`) or data (`... | ssh <host> 'cat > <file>'`). Never feed a script to an `ssh -n` function: `ssh -n <host> 'bash -s' < <script>` runs nothing and exits 0.
   - The remote login shell can be bash, zsh, sh or something else. A non-interactive SSH command may get a different `PATH` from an interactive login.
     - Run `bash -s` explicitly; use `bash -l -s` when you need the login environment.
     - Use absolute paths for tools outside the standard directories.
@@ -103,3 +118,17 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
     - Never write a trailing `/` on a path that may be a symbolic link: `rm -r link/` deletes the contents of the link's target. Check with `ls -ld -- <path>` (type `l`).
     - Pass file lists NUL-separated (`find ... -print0 | xargs -0 rm --`) or use `find ... -exec rm -- {} +`. Never pipe newline-separated names to `xargs`. `command` is a shell builtin: inside `xargs`, `find -exec`, `sudo` or `env`, write the plain name or the absolute path found, because aliases do not reach them anyway (R-SHELL-7). To delete a saved list: `xargs -0 rm -- < '<scratch file>'`.
   - **Run the command you dry-ran,** changing only the action (for example `-print` to `-delete`). For more than a few paths, save the dry-run list NUL-separated (`-print0`) to a scratch file and delete exactly that list. Otherwise re-count in the same command and stop if the count differs from the approved one. Afterwards verify the result, for example that the paths are gone and nothing else changed.
+- **R-SHELL-9 Before a command on a remote host, a container, a cluster (`kubectl`, `oc`), a database or production.** Before you run it, state in your message:
+  - **the target or targets** (R-SHELL-1), and for PostgreSQL whether each is the primary or a standby;
+  - **the shell that will parse it:** the local shell, the remote login shell, or the bash that runs the script (R-SHELL-4);
+  - **the time limit** (R-BG-3);
+  - **each statement, classified as read or write,** including each SQL statement in `psql -c` or `-f`, and each command inside `ssh '...'`, `kubectl exec -- sh -c '...'` or a heredoc. A command with any write is not a check, whatever its purpose. Writes that are easy to miss include:
+    - PostgreSQL: `EXPLAIN ANALYZE` (it runs the statement), `pg_switch_wal()`, `CHECKPOINT`, `nextval()`, `setval()`, `SELECT ... FOR UPDATE` or `FOR SHARE`, `VACUUM`, `ANALYZE`, `REFRESH MATERIALIZED VIEW`, `pg_terminate_backend()`, `pg_cancel_backend()`, `pg_reload_conf()`, `pg_stat_reset()`, `pg_stat_statements_reset()`, `pg_create_restore_point()`, replication-slot functions, `COPY ... TO '<file>'`, and any function you have not checked;
+    - `kubectl` or `oc`: `rollout restart`, `annotate`, `label`, `scale`, `delete`, `cordon`, `drain`, `debug`, `cp`, `run`, `exec` into a command that writes, `oc adm must-gather` (creates a namespace and pods), and `oc project`, `oc login`, `kubectl config use-context` or `set-context` (they change the kubeconfig, and with it the target of every later command);
+    - `patronictl`: `reinit`, `restart`, `reload`, `switchover`, `failover`, `pause`, `resume`, `edit-config`, `remove` and `flush`;
+    - `systemctl`: `start`, `stop`, `restart`, `reload`, `enable`, `disable`, `mask`, `kill`, `daemon-reload` and `reset-failed`; `journalctl --rotate` or `--vacuum-*`;
+    - `curl` with `-d`, `--data*`, `--json` or `-F` (POST), `-T` (PUT), or `-X` other than `GET` or `HEAD`; also a GET to an endpoint that triggers an action;
+    - anything else whose effect you cannot confirm from its documentation. If unsure, treat it as a write.
+  - **For a command that writes, the guards** that stop before the first write when a precondition fails, inside the script itself: `set -euo pipefail`, and explicit checks that a backup is not empty and matches the source, for example with `sha256sum` or `shasum -a 256`, whichever R-SHELL-1 found. Compare only the hash (the first field), because the file names differ.
+
+  Every command on production needs approval (R-PERM-3), even when every statement only reads. A command on a remote host needs approval when any statement writes (R-SHELL-5). Put the items above in the approval request.

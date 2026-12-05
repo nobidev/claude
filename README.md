@@ -36,7 +36,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits and hung commands |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
 | [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage |
-| [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely |
+| [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely, checks before remote or production commands |
 | [rules/15-runbooks.md](rules/15-runbooks.md) | R-RUNBOOK-* | Finding and following runbooks exactly |
 | [rules/16-time.md](rules/16-time.md) | R-TIME-* | Times in UTC and UTC+7, time zones of targets, scheduling backups |
 
