@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.16 (2026-12-05)
+
+Reason: the cloud session "AI self-hosted model evaluation" could not load the rulebook: the auto-mode classifier denied `add_repo` for `nobidev/claude`, and the fallback clone had no GitHub access. The session followed R-RULES-6. The user chose to record the case and the user-side fixes.
+
+- knowledge/harness-conflicts.md: auto-mode classifier entry extended with the `add_repo` denial, its effect on the fallback clone, and what the user can do (ask in their own words in that session; or commit an allow rule in a repository's `.claude/settings.json`, with approval).
+- No rule IDs changed.
+
 ## 2026.12.05.15 (2026-12-05)
 
 Reason: report from a DooPage backend session. Another session added TikTok Seller support to the HBRC webhook pipeline by routing it through the Zalo consumer, queue and exchange (`HBRCZaloWebhookConsumer`, `doo_hbrc_zalo_webhook`) without asking; TikTok messages were logged and counted as Zalo. The user called this a serious violation, chose a separate cloned queue for TikTok, and asked for rules that sharing must be asked about and that names must not cross features.
