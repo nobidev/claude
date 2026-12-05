@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.11 (2026-12-05)
+
+Reason: the user unlinked the "Gmail → Sổ Sách" scheduled task from their computer; it reads Gmail through a connector and appends rows to a Google Sheet through Claude in Chrome, so it did not meet the connector-only exemption condition.
+
+- rules/00-rulebook.md, R-RULES-13 changed: the exemption also covers tasks that use the linked browser (Claude in Chrome or the built-in browser; not computer use). Such a task names in its prompt the sites and pages it may open and follows the exemption line with a browser line (no code from pages, no credential, cookie or token reads, no clipboard, no working around permission prompts, no payment, message, delete or account change unless allowed). The approval request quotes both lines.
+- knowledge/session-types.md: consequence line updated.
+
 ## 2026.12.05.10 (2026-12-05)
 
 Reason for all entries: scheduled runs cannot reach `nobidev/claude` (clone HTTP 403), so the load line made every Gmail run warn. The user chose to exempt such tasks (option A) after declining a test environment.

@@ -26,7 +26,7 @@ Checked 2026-12-02.
 - `[Verified]` 2026-12-05, log of a run of the scheduled task "Gmail → Sổ Sách" (02:22 UTC): working directory `/home/claude`, permission mode `auto`, tools included `Bash`, `Read` and `mcp__claude-code-remote__add_repo`; it did not try to load the rulebook.
 - `[Inferred]` 2026-12-05, from the user's report that hourly scheduled runs keep warning that the rulebook or a runbook is not loaded: some scheduled runs do receive the User Preferences. Which runs receive them, and why, is not documented.
 - `[Verified]` 2026-12-05, the user's push notification from the 10:23 UTC run of "Gmail queue processor" (its prompt then started with the R-RULES-13 load line). The run's report (model output) said that it could not load the rulebook because the scheduled task had no GitHub access to `nobidev/claude`, and that the clone returned HTTP 403. The run suggested recreating the task from a chat with the repository attached; `[Inferred]` this may not help: the 09:53 UTC diagnostic task, created from a session with `nobidev/claude` attached, ran with the repository not checked out; whether it could clone was not tested.
-- Consequence: R-RULES-13 exempts connector-only scheduled tasks with self-contained prompts from loading the rulebook, and puts a load instruction in other scheduled task prompts.
+- Consequence: R-RULES-13 exempts scheduled tasks that use only connectors and the linked browser and have self-contained prompts from loading the rulebook, and puts a load instruction in other scheduled task prompts.
 
 ## Local sessions
 - `[Verified]` `CLAUDE.md` and `~/.claude/CLAUDE.md` load at launch. Source: https://code.claude.com/docs/en/memory
