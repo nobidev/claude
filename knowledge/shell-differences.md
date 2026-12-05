@@ -41,6 +41,7 @@ BSD sources: FreeBSD 15.1 man pages (https://man.freebsd.org/cgi/man.cgi?query=s
 | Skip empty input | `xargs -r` | FreeBSD never runs on empty input; `-r` is accepted as a no-op |
 
 - `[Verified]` GNU `sed -i '' -e 's/a/b/' f` treats `''` as a file name. It prints `sed: can't read : No such file or directory` and exits 2, after editing `f`.
+- `[Verified]` 2026-12-05, GNU coreutils 9.4 `sha256sum` and Perl `shasum` 6.04 on Linux (tested in a cloud session): without `--strict`, `-c` skips a malformed line (a truncated hash, or a path containing a backslash or newline), prints `WARNING: 1 line is improperly formatted` and exits 0 when the other lines match. With `--strict` both exit 1. `shasum -c` picks the algorithm from the hash length and ignores `-a 256`, so a 40-character value is checked as SHA-1. `[Inferred]` macOS ships the same Perl `shasum`; not tested on a Mac.
 
 ## `timeout` and GNU coreutils on macOS
 - `[Verified]` 2026-12-05, Homebrew formula source (https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/c/coreutils.rb, coreutils 9.12), read by this session and by the independent review, which also listed the macOS 26 arm64 bottle's files:

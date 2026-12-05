@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.12 (2026-12-05)
+
+Reason: R-SESSION-4 report from session OKD. A script edited after its last review round nearly ran unreviewed on production, because nothing recorded which version each review covered. In the same session, a read-only pre-check was chained with `&&` to an approved write, so its output was not read before the write ran. No harm.
+
+- rules/06-review.md, R-REVIEW-1 changed: record the full sha256 of each file a reviewed run uses (scripts, remote scripts, sourced files, `psql -f` files, manifests) in the review and approval requests; the reviewer reports the hashes it read; check them with `--strict` in the call that runs the files; a mismatch means review and ask again.
+- rules/14-shell.md, R-SHELL-9 changed (also for R-SHELL-8 commands): a pre-check whose output decides a write runs in its own call and is read first; `&&` chaining only when the exit status alone enforces the condition.
+- rules/14-shell.md, R-SHELL-8 changed: the dry run runs in its own call and is read before the change.
+- knowledge/shell-differences.md: `sha256sum -c` / `shasum -c` skip malformed lines without `--strict`.
+
 ## 2026.12.05.11 (2026-12-05)
 
 Reason: the user unlinked the "Gmail → Sổ Sách" scheduled task from their computer; it reads Gmail through a connector and appends rows to a Google Sheet through Claude in Chrome, so it did not meet the connector-only exemption condition.
