@@ -2,6 +2,19 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.7 (2026-12-05)
+
+Reason for all entries: the user forbade cloud sessions from overwriting the git identity on their computer, and expects cloud sessions to sign commits with the GPG key on their computer.
+
+- rules/07-git.md:
+  - R-GIT-2 changed: the global identity setup is pre-approved only in the cloud container, and only when `git config --global --includes --get user.email` in the session's own shell prints nothing, `noreply@anthropic.com` or `code-ai@nobidev.com`. Any other address means it is not a fresh cloud container: nothing is changed, the per-command identity of R-GIT-3 is used, and the user is told. New step 4: never run the setup, or any `git config --global`, through `_host` on the user's computer.
+  - R-GIT-3 changed: applies to the user's computer, including cloud sessions working through `_host`; never change identity or signing settings there at any level or by any means; other git config changes need approval. The `-c` form now also sets `author.*` and `committer.*`, because those override `user.*` (`[Verified]` 2026-12-05, git 2.43 test in the cloud container).
+  - R-GIT-4 changed: reports the source of `user.*`, `author.*` and `committer.*`; asks before changing it in the cloud container and never changes it on the user's computer; checks the resulting identity with `git var` before the first commit.
+  - R-GIT-7 changed: a cloud session creates commits signed with the user's key on the user's computer through `_host`, in the user's clone, when the user asks for signed commits or the repository requires them. The folder is attached first (R-LOCAL-1); the first commit's approval request names the computer, the clone path and the branch; the user's uncommitted work is protected and only the session's own paths are staged; keys are never copied and agents never forwarded to the container; the key signs only those commits, tags and the signing test; if signing is not set up, the session asks whether to pass `-S`.
+  - R-GIT-8 changed: when the push runs on the user's computer through `_host`, the check (and its scratch file) runs there.
+- rules/10-local-machine.md, R-LOCAL-1 changed: commits signed with the user's key are a reason to attach the user's computer.
+- rules/05-permissions.md, R-PERM-4 changed (tightened): the cloud git identity setup is pre-approved in the cloud container only.
+
 ## 2026.12.05.6 (2026-12-05)
 
 - rules/06-review.md, R-REVIEW-1 changed: the exact code that runs is reviewed; scripts written from a reviewed plan, runbook or command list, including wrappers that only add checks, ordering or glue, are new code and are reviewed on their own; edited code is reviewed again as a whole with its diff, and approval is asked again; scripts are reviewed before the approval request; the user's approval of commands is not a review; time pressure is no exception, and unreviewed scripts never run because of it. Reason: a session reported running side-effecting wrapper scripts right after approval without review; the user chose to clarify the rule.

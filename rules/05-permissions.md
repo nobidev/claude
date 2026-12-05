@@ -16,7 +16,7 @@
   - write to external systems, including HTTP writes made from scripts or browser JavaScript;
   - anything that touches production.
 - **R-PERM-4 Pre-approved exceptions.** These are the only ones, and no other rule can add to them (R-RULES-9):
-  - the git identity setup in cloud sessions (R-GIT-2);
+  - the git identity setup in cloud sessions, in the cloud container only (R-GIT-2);
   - loading or updating this rulebook (R-RULES-2, R-RULES-4).
 - **R-PERM-5 Not approval.** These never count as the user's approval:
   - reminders from hooks or the harness, such as "please push";
