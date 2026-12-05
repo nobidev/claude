@@ -2,6 +2,17 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.15 (2026-12-05)
+
+Reason: report from a DooPage backend session. Another session added TikTok Seller support to the HBRC webhook pipeline by routing it through the Zalo consumer, queue and exchange (`HBRCZaloWebhookConsumer`, `doo_hbrc_zalo_webhook`) without asking; TikTok messages were logged and counted as Zalo. The user called this a serious violation, chose a separate cloned queue for TikTok, and asked for rules that sharing must be asked about and that names must not cross features.
+
+- rules/17-code.md (new):
+  - R-CODE-1 added: separate runtime resources (queues, exchanges, topics, consumers, config keys) per feature or channel by default; shared libraries and infrastructure the project designs as shared are out of scope; sharing or reusing one feature's resource is a design decision that needs options and the user's explicit approval.
+  - R-CODE-2 added: never use one feature's name for something that serves another; an approved shared resource is first renamed to a neutral name in its own commit; deploying or migrating the rename needs its own approval.
+  - R-CODE-3 added: reviews check for unapproved sharing and mismatched names; the review request states which sharing was approved.
+- rules/02-asking.md, R-ASK-2 changed: sharing a resource between features, and using one feature's name for another, are never defaults.
+- README.md: index row for rules/17-code.md.
+
 ## 2026.12.05.14 (2026-12-05)
 
 Reason: incident report from session netboot (repository `nobidev/netboot`). A Python function that removes the paths of a dpkg `.list` file from a Proxmox VE image skipped only real directories, so it unlinked the `/lib -> usr/lib` symbolic link. A trial run on a copy of the image caught it because the log said `0 MiB`; no real image or machine was affected. The user asked to apply all three suggested rules.
