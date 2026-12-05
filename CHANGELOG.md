@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.13 (2026-12-05)
+
+Reason: R-SESSION-4 report from session OKD. It asked the user to decide on 14 items of an infrastructure plan with only decision IDs and short recommendations; the problem and the plan existed only in a scratch file, and the user could not follow. The user asked for this rule.
+
+- rules/02-asking.md, R-ASK-7 added: before asking for decisions on items from a plan or document the user has not seen in the chat, explain the problem, goal, how the change works end to end and what it touches; approval requests count, and the explanation adds to what other rules require in them; per decision, one line on what it affects plus each option's consequence and a recommendation; no pointing to files instead of explaining, no IDs defined only in files; ask only decisions that block the next step or that it would make hard to change (deferred ones are not open under R-ASK-6).
+- README.md: index description for rules/02-asking.md.
+
 ## 2026.12.05.12 (2026-12-05)
 
 Reason: R-SESSION-4 report from session OKD. A script edited after its last review round nearly ran unreviewed on production, because nothing recorded which version each review covered. In the same session, a read-only pre-check was chained with `&&` to an approved write, so its output was not read before the write ran. No harm.
