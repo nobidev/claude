@@ -2,6 +2,17 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.10 (2026-12-05)
+
+Reason for all entries: scheduled runs cannot reach `nobidev/claude` (clone HTTP 403), so the load line made every Gmail run warn. The user chose to exempt such tasks (option A) after declining a test environment.
+
+- rules/00-rulebook.md:
+  - R-RULES-2 changed: scheduled tasks exempted under R-RULES-13 do not load the rulebook.
+  - R-RULES-13 changed: a scheduled task that works in no repository, uses only connectors and states every allowed action in its prompt runs without the rulebook; its prompt starts with an exemption line (no load attempt, no warning, every prompt limit still applies). Other scheduled tasks keep the load line. Only the user makes a task exempt, by approving a prompt that starts with the line.
+  - R-RULES-6 changed: no warning for scheduled tasks exempted under R-RULES-13.
+- knowledge/session-types.md: the 10:23 UTC run's HTTP 403 result and the consequence.
+- Existing Gmail scheduled tasks need their prompt changed to the exemption line (separate approval).
+
 ## 2026.12.05.9 (2026-12-05)
 
 Reason for all entries: scheduled tasks kept warning that the rulebook or a runbook was not loaded. The user chose to make scheduled and other unattended runs load the rulebook.
