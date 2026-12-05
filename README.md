@@ -22,7 +22,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 
 | File | IDs | Topic |
 |---|---|---|
-| [rules/00-rulebook.md](rules/00-rulebook.md) | R-RULES-* | Loading, precedence, update tracking and trust boundary |
+| [rules/00-rulebook.md](rules/00-rulebook.md) | R-RULES-* | Loading (including scheduled tasks), precedence, update tracking and trust boundary |
 | [rules/01-language.md](rules/01-language.md) | R-LANG-* | Vietnamese for chat; professional English for artifacts |
 | [rules/02-asking.md](rules/02-asking.md) | R-ASK-* | When to ask vs. decide; staying on the current goal; unclear replies |
 | [rules/03-analysis.md](rules/03-analysis.md) | R-ANALYSIS-* | Pros/cons and recommendations |

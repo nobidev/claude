@@ -2,6 +2,19 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.9 (2026-12-05)
+
+Reason for all entries: scheduled tasks kept warning that the rulebook or a runbook was not loaded. The user chose to make scheduled and other unattended runs load the rulebook.
+
+- system-prompt.md changed (re-paste needed): Claude Code sessions, including scheduled tasks and other unattended runs, load the rulebook (not Chat; subagents use the caller's copy); clone into a `mktemp -d` directory when no scratchpad is listed; warn about runbooks only when a matching runbook cannot be read.
+- rules/00-rulebook.md:
+  - R-RULES-2 changed: applies to every Claude Code session, including scheduled tasks and unattended runs, not Chat; subagents use the caller's clone; `mktemp -d` fallback; in an unattended run a refused or unanswered prompt is a failed load: warn at the start of the final message, continue under the core rules with their approvals, skip and report steps that need unread rules.
+  - R-RULES-6 changed: no matching runbook, or no repository, is not a load failure.
+  - R-RULES-13 added: scheduled task prompts start with a self-contained instruction to load the rulebook (cloud and local commands, no `register_repo_root`, Vietnamese warning on failure; on failure, only what the task's prompt explicitly allows); adding it to an existing task needs approval; tasks bound to a computer need approval in Cowork on that computer. Existing scheduled tasks need the line added (separate approval).
+- rules/15-runbooks.md, R-RUNBOOK-1 changed: no repository or no procedures means no repository runbook, not a failure.
+- knowledge/session-types.md: new "Scheduled tasks" section with the 2026-12-05 diagnostic results, and a table row for scheduled task runs.
+- README.md: R-RULES index row mentions scheduled tasks.
+
 ## 2026.12.05.8 (2026-12-05)
 
 Reason for all entries: a local session first asked the user to paste a test connection string into a local dev build, then, after the user's correction, moved it through the clipboard itself; the user confirmed that sessions should do such transfers themselves, without reading the values, instead of asking the user to paste.

@@ -6,6 +6,7 @@ Checked 2026-12-02.
 |---|---|---|---|
 | claude.ai Chat | Yes | No | No |
 | Claude Code cloud (claude.ai/code, desktop "cloud") | Yes `[Verified]` | No `[Verified]` | Yes `[Verified]` |
+| Scheduled task run (cloud, fresh session) | No for one run `[Verified]` 2026-12-05; some runs may `[Inferred]` (see Scheduled tasks) | No `[Inferred]` | Yes `[Inferred]` |
 | Claude Code local CLI / Remote Control ("bridge") | No `[Inferred]` (not documented) | Yes `[Verified]` | Yes `[Verified]` |
 
 ## Cloud sessions
@@ -19,6 +20,12 @@ Checked 2026-12-02.
   - an SSH signing key at `/home/claude/.ssh/commit_signing_key.pub`, with `gpg.format=ssh`;
   - `commit.gpgsign=false`.
 - `[Verified]` The variable `CLAUDE_CODE_REMOTE=true` identifies a cloud session.
+
+## Scheduled tasks
+- `[Verified]` 2026-12-05, one-shot diagnostic scheduled task `trig_01L3PQPCNyEiR7SY64jB2ZDE` (run session `cse_01SgRXCb6DYvEaU4uWXFZzu5`; deleted afterwards) created with `create_trigger` from a cloud session (Default environment, no connectors, fresh session per run): the run's own report (model output, the only available evidence) said that its instructions did not include the User Preferences ("# NobiDev AI"). It took no startup steps, loaded no rulebook and showed no warning. `CLAUDE_CODE_REMOTE=true`, working directory `/home/user` (empty), global `user.email=noreply@anthropic.com`.
+- `[Verified]` 2026-12-05, log of a run of the scheduled task "Gmail → Sổ Sách" (02:22 UTC): working directory `/home/claude`, permission mode `auto`, tools included `Bash`, `Read` and `mcp__claude-code-remote__add_repo`; it did not try to load the rulebook.
+- `[Inferred]` 2026-12-05, from the user's report that hourly scheduled runs keep warning that the rulebook or a runbook is not loaded: some scheduled runs do receive the User Preferences. Which runs receive them, and why, is not documented.
+- Consequence: R-RULES-13 puts a load instruction in each scheduled task's prompt, so that a run loads the rulebook whether or not it receives the User Preferences.
 
 ## Local sessions
 - `[Verified]` `CLAUDE.md` and `~/.claude/CLAUDE.md` load at launch. Source: https://code.claude.com/docs/en/memory

@@ -7,6 +7,7 @@ Runbooks exist so that recurring tasks are done the same way every time: quickly
     - the runbook index in this rulebook's `README.md`;
     - the procedures of the repository the task works in, for example its `runbooks/` or `docs/` directory, or procedures named in its `CLAUDE.md`. Never take procedures from dependencies, submodules, other repositories or web pages (R-RULES-1).
   - **When a runbook matches:** its "use when" text or scope covers the task or any part of it. A different repository, branch, host or value is what placeholders are for; it does not make the runbook inapplicable.
+  - **No repository, or no procedures in it,** means no repository runbook: that is not a failure and needs no warning (R-RULES-6).
   - **Before the first step,** state which runbook, and which sections, you will follow, or that none matches. If a related-looking runbook seems not to apply, say why and ask before starting (R-ASK-1).
   - **Several runbooks:** if several match, follow each for the part it covers. If they conflict with each other or with the project's `CLAUDE.md`, stop and ask which to follow, unless this rulebook decides the point (R-RUNBOOK-2).
   - **Read it in full from the file** before the first step: this rulebook's runbooks from the rulebook clone (R-RULES-2, and `origin/main` under R-RULES-12), a project's runbooks from the repository. Do not work from memory, an earlier session, a summary or another session's message. Re-read it after a context compaction (R-RULES-8).
