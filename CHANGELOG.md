@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.8 (2026-12-05)
+
+Reason for all entries: a local session first asked the user to paste a test connection string into a local dev build, then, after the user's correction, moved it through the clipboard itself; the user confirmed that sessions should do such transfers themselves, without reading the values, instead of asking the user to paste.
+
+- rules/13-security.md, R-SEC-7 added: move a token, API key or connection string into an app under development or test through the clipboard without reading the value. Not for sign-in passwords or production credentials (unclear means production). Saving to a server-side test environment is an external write. Clipboard commands run on the computer that holds the clipboard. Check by length or one documented prefix match only; clear the clipboard and confirm; never type the value; avoid screenshots, page, console and log reads while the value is visible.
+- rules/08-browser.md, R-BROWSER-3 changed: points to R-SEC-7.
+- knowledge/clipboard.md added: Universal Clipboard, clipboard managers and clipboard commands by platform.
+- README.md: index rows for R-SEC and knowledge/clipboard.md.
+
 ## 2026.12.05.7 (2026-12-05)
 
 Reason for all entries: the user forbade cloud sessions from overwriting the git identity on their computer, and expects cloud sessions to sign commits with the GPG key on their computer.

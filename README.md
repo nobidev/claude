@@ -35,7 +35,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer |
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits and hung commands |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
-| [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage |
+| [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage, moving a token into an app under development or test |
 | [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely, checks before remote or production commands |
 | [rules/15-runbooks.md](rules/15-runbooks.md) | R-RUNBOOK-* | Finding and following runbooks exactly |
 | [rules/16-time.md](rules/16-time.md) | R-TIME-* | Times in UTC and UTC+7, time zones of targets, scheduling backups |
@@ -62,6 +62,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | [knowledge/audit-2026-12-02.md](knowledge/audit-2026-12-02.md) | Audit of AI-made commits |
 | [knowledge/shell-differences.md](knowledge/shell-differences.md) | zsh vs. bash vs. dash, GNU vs. BSD tools, `timeout` and coreutils on macOS, deleting files safely, SSH quoting |
 | [knowledge/time-zones.md](knowledge/time-zones.md) | Vietnam time, Kubernetes CronJob and scheduled-task time zones |
+| [knowledge/clipboard.md](knowledge/clipboard.md) | Universal Clipboard, clipboard managers, clipboard commands by platform |
 
 ## Changing rules
 
