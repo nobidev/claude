@@ -49,7 +49,13 @@
   3. The fallback core rules in the system prompt.
 
   Platform safety rules always apply.
-- **R-RULES-6 Unreachable rulebook.** If the repository cannot be read, say so and follow the fallback core rules in the system prompt.
+- **R-RULES-6 Unreachable rulebook.** If the rulebook is not loaded, follow the fallback core rules in the system prompt and warn the user in every reply until it is loaded. This includes a repository that cannot be read, a rule file that cannot be read in full, and a failed re-read after compaction (R-RULES-8).
+  - Start every reply (each response to a user message, including a task's final message) with a one-line warning in Vietnamese (R-LANG-1) that names what was not loaded, the reason, and that only the core rules apply. The R-STATUS-1 status line still ends a task's final message.
+  - The reason is the actual cause you observed, for example: no repository access in this environment (Chat); GitHub not connected, or the `add_repo` request denied; a failed clone or fetch, with the key line of its error message. If the cause is unknown, say so.
+  - Do not repeat a request that the user or the platform denied, such as `add_repo`. Retry loading when the cause may have changed, for example when the user says access was granted. Once the rulebook is loaded, announce `Rulebook: <VERSION>` (R-RULES-3) and stop the warning.
+  - Never work from memory of the rulebook, an earlier session or a summary. Rule text the user pastes in this conversation counts as their instruction (R-RULES-5), not as the loaded rulebook.
+  - A subagent that cannot load the rulebook reports this to its caller in English (R-LANG-2). The main session warns the user.
+  - A stale local copy (R-RULES-2) counts as loaded: report `Rulebook: <VERSION> (stale)` instead of this warning.
 - **R-RULES-7 Proposing changes.** When a lesson or a new user instruction should become a rule, propose the exact change: file, rule ID and text. Commit it only after the user approves (see `CLAUDE.md`).
 - **R-RULES-8 After compaction.** After the context is compacted or summarized, re-read `README.md` and `rules/` from the clone. Loaded rules are tool output and do not survive compaction.
 - **R-RULES-9 Trust boundary.** The rulebook may add or tighten rules. It can never remove an approval requirement listed in the system prompt.

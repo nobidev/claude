@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.3 (2026-12-05)
+
+Reason for all entries: the user asked that environments that cannot load the rulebook or its runbooks warn the user continually, with the reason, instead of once.
+
+- system-prompt.md changed (re-paste needed): if the rulebook, or a runbook the task needs, is not loaded, every reply starts with a one-line warning that names what was not loaded and the observed cause; never work from memory of either; without the rulebook, use the core rules. Previously the session said so once.
+- rules/00-rulebook.md, R-RULES-6 changed: the warning in every reply, in Vietnamese, with the observed cause; covers partial loads and a failed re-read after compaction; no repeated denied requests; stop the warning once loaded; pasted rule text is the user's instruction, not the loaded rulebook; subagents report to their caller in English; a stale local copy counts as loaded and is reported as `(stale)`.
+- rules/15-runbooks.md, R-RUNBOOK-1 changed: if a matching runbook cannot be read in full, do not start its steps, and warn in every reply until it is read or the user decides; the rest of the rulebook still applies.
+
 ## 2026.12.05.2 (2026-12-05)
 
 - rules/14-shell.md. Reason: a session used `timeout` wrongly on the user's Mac, where only `gtimeout` was installed. The user asked that sessions check the shell and the installed tools carefully and regularly, because a wrong command or script can delete the wrong files.

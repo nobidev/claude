@@ -10,6 +10,7 @@ Runbooks exist so that recurring tasks are done the same way every time: quickly
   - **Before the first step,** state which runbook, and which sections, you will follow, or that none matches. If a related-looking runbook seems not to apply, say why and ask before starting (R-ASK-1).
   - **Several runbooks:** if several match, follow each for the part it covers. If they conflict with each other or with the project's `CLAUDE.md`, stop and ask which to follow, unless this rulebook decides the point (R-RUNBOOK-2).
   - **Read it in full from the file** before the first step: this rulebook's runbooks from the rulebook clone (R-RULES-2, and `origin/main` under R-RULES-12), a project's runbooks from the repository. Do not work from memory, an earlier session, a summary or another session's message. Re-read it after a context compaction (R-RULES-8).
+  - **If a matching runbook cannot be read in full,** do not start its steps. Start every reply with a one-line warning in Vietnamese (R-LANG-1) that names the runbook and the observed reason, until it is read or the user decides how to continue (R-ASK-1). The rest of the rulebook still applies.
 - **R-RUNBOOK-2 Follow it exactly, within the rulebook.**
   - Do the steps in order. Do not skip, reorder, merge or add steps.
   - Use the commands as written, changing only the placeholders. Placeholder values come from the user or from `[Verified]` facts, never from defaults (R-ASK-1). R-ASK-2 defaults never apply to changing a runbook step.
