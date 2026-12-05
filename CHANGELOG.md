@@ -2,6 +2,17 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.14 (2026-12-05)
+
+Reason: incident report from session netboot (repository `nobidev/netboot`). A Python function that removes the paths of a dpkg `.list` file from a Proxmox VE image skipped only real directories, so it unlinked the `/lib -> usr/lib` symbolic link. A trial run on a copy of the image caught it because the log said `0 MiB`; no real image or machine was affected. The user asked to apply all three suggested rules.
+
+- rules/14-shell.md, R-SHELL-8 changed:
+  - scope now includes code that deletes, moves or overwrites files on a system (maintenance scripts, image build steps), with a dry run, approval, a run of exactly the dry-run list and a check;
+  - list-driven deletion joins listed paths to the target root, resolves links inside the root, never deletes a link to a directory or a dangling link, skips paths the list names as directories, stops on paths that leave the root (compared by path components), and has a unit test for these cases;
+  - bulk changes to an image or file system run on a copy, snapshot or overlay first (or ask), and the copy is checked: exactly the dry-run paths changed, key paths kept their type and target, plausible space freed.
+- rules/04-accuracy.md, R-ACC-6 added: state expected counts and sizes; an unexpected count, size or duration is a failure until explained.
+- README.md: index descriptions for rules/04-accuracy.md and rules/14-shell.md.
+
 ## 2026.12.05.13 (2026-12-05)
 
 Reason: R-SESSION-4 report from session OKD. It asked the user to decide on 14 items of an infrastructure plan with only decision IDs and short recommendations; the problem and the plan existed only in a scratch file, and the user could not follow. The user asked for this rule.
