@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.05.1 (2026-12-05)
+
+- rules/08-browser.md, R-BROWSER-5 changed: combine reads and steps on a page into as few browser tool calls as possible, staying on the current page and site, never across approval-tier actions, separately verified runbook steps or anything R-BROWSER-6..8 forbid, and never for actions the platform asks about on its own; when a site keeps prompting after an "always" choice, tell the user once per browser and site which prompts are by design, where the settings are, and that other repeats may be a platform bug to report with `/feedback`; never work around a prompt; never change a permission or approval mode yourself, and never recommend skipping all approvals. Reason: the user reported repeated JavaScript and interaction prompts on a private host despite choosing to always allow.
+- rules/11-background.md, R-BG-3 added: every command, including simple ones, gets a time limit (2 minutes for quick commands, about twice the estimate otherwise); never let a command wait for input; pre-answering confirmations only for approved actions; a command past its limit is treated as hung: stop it if it only reads (checking for remote processes), ask before stopping one that changes something or may, find the likely cause, retry at most once with a change after the earlier run ended (with approval for one that changes something), then report and ask; a user's instruction to keep waiting under R-BG-2 is followed. Title changed to "Background tasks and time limits". Reason: the user reported that sessions left work hanging on commands, including simple ones.
+- knowledge/harness-conflicts.md: browser site approvals rewritten from the current documentation (approval options, auto-mode classifier fallback, Chrome approved-site settings, evidence that Claude Code's own tool permissions did not cause the prompts); new entry on Bash time-outs moving commands to the background instead of stopping them, and on background time limits in unattended sessions. Both checked against the documentation on 2026-12-05.
+- README.md: topics for R-BG and knowledge/harness-conflicts.md updated.
+
 ## 2026.12.04.5 (2026-12-04)
 
 Reason for all entries: the user asked for fewer site approval prompts, generated passwords filled on their behalf, and moving saved passwords to their computer without exposure. They chose the option in which password values never enter the conversation.

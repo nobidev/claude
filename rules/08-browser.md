@@ -13,7 +13,18 @@
 - **R-BROWSER-5 Site permissions.** Site approvals come from the platform. This rulebook cannot pre-approve or bypass them (see [knowledge/harness-conflicts.md](../knowledge/harness-conflicts.md)).
   - When a `request_access` tool is present (the built-in browser in a cloud session linked to the computer) and a tool reports that a site is not allowed yet, request scope `site` for a site the task keeps using. Use scope `once` for a single visit, and for sensitive sites: banking, email, password managers and account security pages.
   - Claude in Chrome has no `request_access` tool. Its prompts follow the user's settings in the extension or the app.
-  - Never work around a pending or refused approval. Tell the user, and where repeated prompts slow the task down, tell them where the prompt settings are.
+  - Never work around a pending or refused approval; tell the user (see "Repeated prompts" below).
+  - **Fewer prompts.** A browser action can trigger a prompt. On one page, combine reads and steps into as few tool calls as you can, for example one JavaScript call that does several steps instead of one call per field or click.
+    - Do not combine across an approval-tier action (R-BROWSER-4), across a step that a runbook verifies on its own (R-RUNBOOK-2), or into anything R-BROWSER-6 to R-BROWSER-8 forbid.
+    - Keep a combined call on the current page and site: no navigation, new tabs or requests to other origins inside it.
+    - Never use JavaScript or combined calls for an action the platform asks about on its own, such as entering sensitive information, downloading a file, granting an authorization or changing site permissions. Use the platform's own tool so that its prompt appears. The R-BROWSER-6 runbook script is the only exception.
+  - **Repeated prompts.** If the user chose an "always" option and the same site still prompts again, tell the user once per browser and site in a session:
+    - which browser and which site;
+    - the documented options and where the settings are ([knowledge/harness-conflicts.md](../knowledge/harness-conflicts.md));
+    - that some prompts are by design: in Claude in Chrome's "Manually approve" mode, every action; on an always-allowed Chrome site, downloads, entering sensitive information, granting authorizations and managing site permissions; in the built-in browser, purchases, creating accounts and CAPTCHAs; "Allow once" ends when the page reloads; Claude Code's Chrome dialog allows a site for the session only; and auto mode prompts again after repeated classifier blocks;
+    - that a repeat of any other prompt may be a platform bug, which the user can report with `/feedback`.
+
+    Keep waiting for each prompt; never work around it. Changing the app's permission mode or the extension's approval mode is the user's decision. Name the options and their trade-offs; never recommend skipping all approvals; never change a mode or a permission setting yourself; say that the documentation advises Bypass permissions only in sandboxed containers or VMs. This rulebook's approvals (R-BROWSER-4) still apply in every mode.
 - **R-BROWSER-6 Generated passwords.** When the user asks you to create or change a password for an account, prefer the browser's own suggested password. Otherwise generate it in the page so that you never see it. Either way, follow [runbooks/browser-generate-password.md](../runbooks/browser-generate-password.md).
   - Setting or changing a password changes security settings and needs approval (R-BROWSER-4). Creating an account is an external write (R-PERM-3).
   - The script fills the fields directly and returns nothing about the value. Do not log, display, screenshot or read the value.

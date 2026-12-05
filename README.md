@@ -33,7 +33,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Linked browser, JavaScript, site permissions, passwords |
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration |
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer |
-| [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks |
+| [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits and hung commands |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
 | [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage |
 | [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools, SSH |
@@ -54,7 +54,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | File | Topic |
 |---|---|
 | [knowledge/session-types.md](knowledge/session-types.md) | Where each session type loads rules from |
-| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules |
+| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs |
 | [knowledge/attribution-settings.md](knowledge/attribution-settings.md) | Turning off Claude Code commit/PR attribution |
 | [knowledge/signatures-and-rewrites.md](knowledge/signatures-and-rewrites.md) | Signatures, rewrites and detecting AI-made commits |
 | [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers |

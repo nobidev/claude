@@ -1,6 +1,21 @@
-# R-BG: Background tasks (Claude Code only)
+# R-BG: Background tasks and time limits (Claude Code only)
 
 - **R-BG-1** Run long commands in the background, with output redirected to a log file in the scratch directory.
   - Never wait with a foreground `sleep`.
   - The harness tells you when a background command ends. To follow progress meanwhile, use Monitor with an until-condition, or check the log at most once a minute.
 - **R-BG-2** Wait at most about 5 minutes in total. At 5 minutes, or earlier if there is no new output, report the status and the log tail. Then ask whether to keep waiting or kill the task.
+- **R-BG-3 A time limit for every command.** Before you run any command, including a simple one, decide how long it should take and give it a limit.
+  - **Limits:**
+    - A command expected to finish within seconds, such as a read-only query, `git status`, `ls`, `kubectl get` or a single HTTP request: 2 minutes.
+    - A longer command: estimate its duration from its documentation, earlier runs or the amount of data, and allow about twice the estimate. If that is over 2 minutes, run it in the background (R-BG-1); R-BG-2 decides when you report.
+    - Set the limit with the tool's `timeout` parameter, and inside the command where the tool supports it, for example `ssh -o ConnectTimeout=10`, `curl --max-time <seconds>` and `kubectl --request-timeout=<duration>`.
+    - In cloud and other unattended sessions, `timeout` on a background command is a hard stop ([knowledge/harness-conflicts.md](../knowledge/harness-conflicts.md)). For a command that changes something, give it a generous limit so that the harness never stops it halfway.
+  - **Never let a command wait for input,** because it looks hung. Use non-interactive options such as `--no-pager`, `GIT_TERMINAL_PROMPT=0`, `ssh -o BatchMode=yes` and `sudo -n` (R-SHELL-5). Never start an editor or a pager, for example `git commit` without `-m`, `git merge` or `git rebase` without `--no-edit` or `GIT_EDITOR=true`, `less` or `vi`. Answering a confirmation in advance (`-y`, `--force`, `-auto-approve`) is allowed only for an action the user approved (R-PERM-3); for any other action, ask first instead.
+  - **A command that passes its limit is hung** until shown otherwise. This includes a background command still running at its limit; a log without new output is a sign, not proof. If the user told you under R-BG-2 to keep waiting, follow that until the new limit they gave. In Claude Code, a foreground command that reaches its `timeout` keeps running in the background ([knowledge/harness-conflicts.md](../knowledge/harness-conflicts.md)).
+    - Do not keep waiting, and do not run it again unchanged.
+    - If it only reads, stop it (`TaskStop`, or ending the process you started). For a command on another target (R-SHELL-1), ending the local `ssh` or `kubectl exec` may leave the remote process running; check for it and report it.
+    - If it changes something, such as a write, deployment, migration or deletion, do not stop it on your own, because stopping it halfway can leave partial changes. Report it and ask.
+    - If you are not sure that it only reads, treat it as one that changes something.
+    - Find the likely cause from output you already have, tagged `[Verified]` or `[Inferred]`: a prompt for input, a password or a confirmation; a pager or an editor; an unreachable host, VPN or DNS; a lock held by another process; a slow remote API; more data than expected.
+    - Run it again at most once, and only with a change that addresses the cause, such as a non-interactive option, a connection time-out or a narrower query. First make sure the earlier run has ended. Rerun a command that changes something only after the user approves the rerun (R-PERM-3, R-PERM-6).
+    - If it hangs again, or the cause is unclear, stop and report: the command, the target (R-SHELL-1), how long it ran, the last lines of output and the likely cause. Then ask how to continue.
