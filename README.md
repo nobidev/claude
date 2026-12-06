@@ -33,7 +33,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Which browser (built-in by default), JavaScript, site permissions, passwords |
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration; reporting rule lessons to the RULES session |
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer |
-| [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits and hung commands |
+| [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits, hung commands, no edits to files a running command uses |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
 | [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage, moving a token into an app under development or test |
 | [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely (also from code and on images), checks before remote or production commands |

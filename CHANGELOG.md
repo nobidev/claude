@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.06.4 (2026-12-06)
+
+Reason: R-SESSION-4 report from session OKD. It edited `check-okd-pve.py` while a background run of it was still going; the script re-reads its own source for each host, so later hosts could have run unreviewed code. The run was read-only and very likely ended before the edit; nothing changed. The user asked for the rule.
+
+- rules/11-background.md, R-BG-4 added: do not edit, move or delete files a running command executes or reads as code or configuration (including self-shipping drivers, git working-tree commands, parallel calls and subagents); local tests, builds and hot-reload dev servers are exempt but must be rerun after the last edit; edit a copy or wait; check nothing still uses the file; report an edit made during a run.
+- rules/06-review.md, R-REVIEW-1 changed: cross-reference to R-BG-4 for pinned files.
+- README.md: index description for rules/11-background.md.
+
 ## 2026.12.06.3 (2026-12-06)
 
 Reason: R-SESSION-4 report from a DooPage backend session. It read `.gitlab-ci.yml` through `grep -vE 'PASSWORD|SECRET|TOKEN|_KEY'`; a variable named `DB_PASS` did not match, so a database password reached the transcript (it was already in the repository's history). The user chose not to rotate it and asked for the rule.
