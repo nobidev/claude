@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.06.3 (2026-12-06)
+
+Reason: R-SESSION-4 report from a DooPage backend session. It read `.gitlab-ci.yml` through `grep -vE 'PASSWORD|SECRET|TOKEN|_KEY'`; a variable named `DB_PASS` did not match, so a database password reached the transcript (it was already in the repository's history). The user chose not to rotate it and asked for the rule.
+
+- rules/13-security.md, R-SEC-2 changed: read files that may hold secrets by an allow-list of keys or by masking values; never by an exclusion list of secret-like names.
+
 ## 2026.12.06.2 (2026-12-06)
 
 Reason: the user said browser choice across sessions was inconsistent and asked for a rule: always use the built-in browser unless another browser is explicitly named, and save an explicit choice in memory.

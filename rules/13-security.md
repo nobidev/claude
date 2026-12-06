@@ -7,6 +7,10 @@
   - Do not open `.env*`, `~/.ssh/id_*`, `~/.aws/credentials`, `~/.kube/config`, credential helpers or password stores unless the task requires it.
   - Use them only for their intended authentication. Never paste or upload their contents anywhere.
   - Do not print the whole environment (`env`, `printenv`, `set`). Filter by variable name, for example `env | grep '^GIT_'`.
+  - **Files that may hold secrets** (CI files such as `.gitlab-ci.yml`, compose files, Kubernetes manifests, Helm values, connector or sink JSON, `*.properties`, `*.ini`, `*.toml`): print only what you need, by one of these:
+    - an allow-list of keys whose values are not secret, for example `grep -nE '^[[:space:]]*(- )?(only|when|rules|stage|needs|image):'`. The values of the keys you list are printed, so never list keys that can hold commands or credentials (`script`, `env`, `url`);
+    - masking every value and dropping every other line, for example `sed -nE 's/^([[:space:]]*(- )?(export )?"?[A-Za-z0-9_.-]{1,40}"?[[:space:]]*[:=]).*/\1 <value>/p'`. Without `-n` and `p`, a line that does not match (a comment, a script command, a line of a multi-line value) is printed unchanged. Even with them, a line inside a multi-line value (`key: |`, `"""`, a certificate or base64 block) can look like `key=` and show part of the value, so for files with such blocks use an allow-list instead.
+  - Never rely on an exclusion list of secret-like names (`grep -v 'PASSWORD|SECRET|TOKEN'`). Names vary (`DB_PASS`, `PWD`, `AUTH`, `DSN`, `CONN`), so such a filter can print a value. Comments and commands (`curl -u`, `mysql -p`, `sshpass -p`) can hold values too. If a value was printed anyway, R-SEC-5 applies.
 - **R-SEC-3 Asking for credentials.** Never ask the user to paste a secret into the chat.
   - Cloud sessions: ask with `request_credential`.
   - Local sessions: ask the user to put it in an environment variable or in a file outside the repository.
