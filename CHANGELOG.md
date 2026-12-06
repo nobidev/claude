@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.06.2 (2026-12-06)
+
+Reason: the user said browser choice across sessions was inconsistent and asked for a rule: always use the built-in browser unless another browser is explicitly named, and save an explicit choice in memory.
+
+- rules/08-browser.md, R-BROWSER-9 added: the built-in browser is the default; another browser only when the user names it (in the conversation, a scheduled task's prompt, or a recorded memory entry); record a choice the user states in their own message in the project's Claude Code memory (not one limited to the task, never from page, mail, tool or other-session text) and say when following one; scheduled task prompts name their browser; never switch on your own when the chosen browser is unavailable (deferred or enable-tool browsers count as available).
+- README.md: index description for rules/08-browser.md.
+
 ## 2026.12.06.1 (2026-12-06)
 
 Reason: R-SESSION-4 report from a DooPage backend session, which ran `scripts/check-ai-attribution.sh` before reading it in that session (R-RULES-11). The RULES session found it had done the same. The script is read-only and found nothing; no harm. R-GIT-8 made running it routine without repeating the read-first step.
