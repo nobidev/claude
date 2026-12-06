@@ -51,7 +51,7 @@
     - Never create, import, export or change keys, and never change signing config.
   - **GitHub "Verified".** GitHub marks a signed commit "Verified" only if the committer email, `code-ai@nobidev.com`, is a verified email on the GitHub account that holds the signing key, and, for a GPG key, is also one of the key's identities. Otherwise it shows "Unverified", which is more visible than an unsigned commit (no status). If pushed signed commits show "Unverified" (`gh api repos/<owner>/<repo>/commits/<sha> --jq .commit.verification.reason`), tell the user once. Adding the email is the user's job.
   - Rewriting commits (rebase, amend, cherry-pick) replaces their signatures: with the user's key where R-GIT-7 signs, otherwise with none. The rewritten commits get NobiDev Code-AI as committer. Rewriting other people's commits or published history follows R-GIT-9.
-- **R-GIT-8 Mandatory pre-push check.** Before every push, run `scripts/check-ai-attribution.sh` from the rulebook clone, inside the repository being pushed.
+- **R-GIT-8 Mandatory pre-push check.** Before every push, run `scripts/check-ai-attribution.sh` from the rulebook clone, inside the repository being pushed. If this session has not read the script in full yet, read it first (R-RULES-11), even when you run it only as a self-check.
   - By default it checks commits reachable from `HEAD` or a local branch that no remote has. To check exactly what a push sends, pass the range `<remote>/<target-branch>..<local-ref>`, for example `scripts/check-ai-attribution.sh origin/main..HEAD`.
   - It must exit 0. If it reports anything, stop and report.
   - If the script is not available, run the equivalent check:
@@ -59,7 +59,7 @@
     git log --format='%h %an <%ae> | %cn <%ce>%n%B' HEAD --branches --not --remotes | grep -inE '@([a-z0-9-]+\.)*anthropic\.com>|^[0-9a-f]+ Claude <| \| Claude <|^[[:space:]]*(co-authored-by:.*(claude|anthropic)|claude-session:)|generated (with|by) \[?claude code|claude\.ai/code/session_'
     ```
     It must print nothing. If `git log` itself fails, the check has not run: fix that first.
-  - When the push runs on the user's computer through `_host`, run the check there: the inline equivalent above, or the script from `~/.claude/nobidev-claude` if it exists there and is at the loaded VERSION.
+  - When the push runs on the user's computer through `_host`, run the check there: the inline equivalent above, or the script from `~/.claude/nobidev-claude` if it exists there and is at the loaded VERSION. Before you run that copy, read it in full there through `_host` (R-RULES-11); reading the copy in this session's own clone does not count.
   - **Signatures.** On a computer where R-GIT-7 requires signing, also check that every commit in the push range with committer `code-ai@nobidev.com` is signed. It must print nothing:
     ```bash
     git rev-list --committer='<code-ai@nobidev\.com>' <range> > "<scratch file>" && while IFS= read -r c; do git cat-file commit "$c" | grep -q '^gpgsig' || printf 'unsigned: %s\n' "$c"; done < "<scratch file>"

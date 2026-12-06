@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.06.1 (2026-12-06)
+
+Reason: R-SESSION-4 report from a DooPage backend session, which ran `scripts/check-ai-attribution.sh` before reading it in that session (R-RULES-11). The RULES session found it had done the same. The script is read-only and found nothing; no harm. R-GIT-8 made running it routine without repeating the read-first step.
+
+- rules/07-git.md, R-GIT-8 changed: read the script in full first if the session has not (R-RULES-11), also for a self-check; through `_host`, read the copy on the user's computer.
+
 ## 2026.12.05.16 (2026-12-05)
 
 Reason: the cloud session "AI self-hosted model evaluation" could not load the rulebook: the auto-mode classifier denied `add_repo` for `nobidev/claude`, and the fallback clone had no GitHub access. The session followed R-RULES-6. The user chose to record the case and the user-side fixes.
