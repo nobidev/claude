@@ -10,6 +10,13 @@
     - Do not edit pinned files while their run is going (R-BG-4).
     - A mismatch means the file changed after the review: review it again and ask again. Take the reviewed hash from the transcript or a file, never from memory, also after a context compaction.
   - Report the findings together with the approval request.
+  - **Which findings to fix.** Each edit starts a new review round, and a fix can add a real bug, so fix what matters and list the rest.
+    - The review request asks the reviewer to label each finding, with its failure scenario: BLOCKER (harm, a wrong result or a broken rule if shipped as is), SHOULD (affects safety, correctness or what the user is told) or NIT (wording, comments or style, with no concrete failure scenario).
+    - Fix BLOCKER and SHOULD findings. Hardening against a concrete failure on a real system is SHOULD, not NIT. Only the user can downgrade a reviewer's BLOCKER or SHOULD.
+    - List NIT findings in the approval request as "not fixed: nit". Fix them only if the user asks, or together with the next edit that a BLOCKER or SHOULD finding forces.
+    - Settle the scope before the first round, for example whether a backup script or another extra safety step is part of the change.
+    - From the second round on, when a round finds no BLOCKER, list its SHOULD findings with a proposed fix and ask the user before you edit again.
+  - **Reviewers run nothing against real systems.** A reviewer of code that reads from or writes to production, a cluster, a remote host, a database or other shared data does not run that code or a harness around it, unless its prompt allows it and the harness fails closed (R-SHELL-10). It never runs tools that reach those systems (`oc`, `kubectl`, `ssh`, database clients, cloud CLIs). Its prompt says so.
   - A change is major if it is any of:
     - spread across multiple files or modules;
     - a script that modifies data, config, infrastructure or production;

@@ -163,3 +163,21 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
   - **A pre-check whose output you must read** to decide whether a write goes ahead runs in its own tool call. Read its output, then run the write in a later call. Chaining a check and a write with `&&` in one call is allowed only when the check's exit status alone enforces the condition, such as the hash check in R-REVIEW-1 or a guard inside the script. This also applies to R-SHELL-8 commands: run the dry run in its own call and read it first. The tool, path and count guards that R-SHELL-8 puts in the same command stop on their exit status, so they may share the call.
 
   Every command on production needs approval (R-PERM-3), even when every statement only reads. A command on a remote host needs approval when any statement writes (R-SHELL-5). Put the items above in the approval request.
+- **R-SHELL-10 Test harnesses fail closed.** A local test of code that reads from or writes to production, a cluster, a remote host, a database or other shared data, using stubs in place of tools such as `oc`, `kubectl`, `ssh`, `psql` or cloud CLIs, must never reach the real system, even when a step fails.
+  - **Read the code under test first** for anything that gets around `PATH`: absolute tool paths, changes to `PATH`, `sudo`, `env -i`, `--kubeconfig`, `--server` or `--token`, `ssh -F` or `-i`, and SDK clients (Python `kubernetes`, `boto3`, `psycopg` and similar). If you find any, do not run it locally: stub at that level, or ask.
+  - **The harness is a bash script** (R-SHELL-4) in your own scratch directory. Start it without `cd` and with a clean environment:
+    ```bash
+    env -i HOME='<scratch>/home' PATH='<stub dir>:<tool dir>' KUBECONFIG='<scratch>/empty-kubeconfig' PGPASSFILE=/dev/null STUB_ONLY=1 '<bash path>' '<harness>'
+    ```
+    - `HOME` is an empty scratch directory, which hides `~/.kube`, `~/.aws`, `~/.config/gcloud` and `~/.azure`. `KUBECONFIG` names an existing empty file: when it is unset or empty, `kubectl` and `oc` read `$HOME/.kube/config` (`[Inferred]` from client-go's loading rules, 2026-12-07). `env -i` drops inherited variables such as `AWS_*`, `GOOGLE_APPLICATION_CREDENTIALS`, `PG*`, `KUBERNETES_SERVICE_*`, `BASH_ENV` and `SSH_AUTH_SOCK`. `ssh` still finds `~/.ssh` through the password database (`[Inferred]` from the OpenSSH source, 2026-12-07), so for `ssh` only the `PATH` guard below protects.
+    - `<tool dir>` is a scratch directory of symbolic links to exactly the other tools the test needs (`ln -s "$(command -v jq)" '<tool dir>/jq'`, including `bash` if scripts use `#!/usr/bin/env bash`). Never put system or package directories (`/usr/bin`, `/bin`, `/usr/local/bin`, `/opt/homebrew/bin`, `/snap/bin`) on the harness `PATH`: they hold `ssh`, and often `kubectl`, `oc` or `psql`.
+  - **Guard first.** The harness starts with `set -euo pipefail`, then checks the marker, that each stubbed tool resolves to its stub, and that every other tool that can reach a real system resolves to nothing:
+    ```bash
+    [ "${STUB_ONLY:-}" = 1 ] || exit 99
+    for t in oc; do [ "$(command -v "$t")" = '<stub dir>/'"$t" ] || exit 99; done
+    for t in kubectl helm ssh scp rsync psql mysql curl aws gcloud az; do ! command -v "$t" >/dev/null 2>&1 || exit 99; done
+    ```
+    Stubs never call the real tool. A test-only copy of the code in the scratch directory may add the marker check; never add it to the reviewed or committed file.
+  - **Test the guard with decoys, never the real tool:** put a fake `oc` that only prints a warning first on `PATH`, and in a second run rename the stub directory. Both runs must exit 99 before any stub runs.
+  - **Prefer a machine where you have checked that no credentials for the real system exist** (no `~/.kube/config`, `~/.aws`, or `~/.ssh` keys for those hosts), for example a cloud session, or the test machine `claude` after that check (R-BG-6).
+  - The harness and the stubs are code that runs: R-REVIEW-1 applies to them, and reviewers follow R-REVIEW-1 ("Reviewers run nothing against real systems").

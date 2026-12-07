@@ -2,6 +2,17 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.07.6 (2026-12-07)
+
+Reason: two R-SESSION-4 reports from a local session that never reached the `RULES` session and were recovered from the sender's transcript. (1) Two parallel reviewer subagents shared a scratch directory; one deleted it, the other's `cd` failed, and a stub test harness that relied on a `PATH` prefix ran the real `oc` with a production context. Eight read-only production calls ran without approval, and only an unrelated guard stopped an irreversible patch. (2) Reviews of one change ran to six rounds because every nit was fixed; the user says this happens often. The user chose all proposed changes.
+
+- rules/14-shell.md, R-SHELL-10 added: test harnesses for code that reads from or writes to real systems fail closed: read the code for ways around `PATH`; a bash harness started with `env -i`, an empty `HOME` and an empty `KUBECONFIG` file; `PATH` holds only the stub directory and a directory of links to needed tools; a guard checks the marker, the stubs and the absence of other tools that reach real systems; decoy tests of the guard; prefer a machine checked to hold no credentials.
+- rules/06-review.md, R-REVIEW-1 changed: reviewers label findings BLOCKER, SHOULD or NIT with failure scenarios; fix BLOCKER and SHOULD (only the user can downgrade them); list NIT as "not fixed: nit"; settle the scope before the first round; from the second round, with no BLOCKER, ask the user before editing for SHOULD findings. Reviewers of code that reads from or writes to real systems run neither it nor its harness, unless allowed and the harness fails closed.
+- rules/11-background.md, R-BG-4 changed: parallel agents get separate scratch directories and never delete or reuse another's.
+- rules/09-sessions.md, R-SESSION-4 changed: a successful send is not proof of delivery; unless `RULES` replied or the report is seen in its transcript, tell the user and offer the report text to paste.
+- knowledge/harness-conflicts.md: a successful cross-session send is not proof of delivery.
+- README.md: index descriptions for rules/06-review.md, rules/14-shell.md and knowledge/harness-conflicts.md.
+
 ## 2026.12.07.5 (2026-12-07)
 
 Reason: the user could not tell from `⏳ Đang chờ <sự kiện>` whether the session would continue on its own (a background task, subagent or scheduled wake-up) or needed a message from them. The user chose both a separate icon and explicit wording.

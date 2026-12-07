@@ -28,7 +28,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/03-analysis.md](rules/03-analysis.md) | R-ANALYSIS-* | Pros/cons and recommendations |
 | [rules/04-accuracy.md](rules/04-accuracy.md) | R-ACC-* | Sources, verification tags, logs, unexpected numbers |
 | [rules/05-permissions.md](rules/05-permissions.md) | R-PERM-* | Permission tiers |
-| [rules/06-review.md](rules/06-review.md) | R-REVIEW-* | Independent review |
+| [rules/06-review.md](rules/06-review.md) | R-REVIEW-* | Independent review; which findings to fix; reviewers and real systems |
 | [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, signing, no AI attribution, no footer on forge posts, history rewrites |
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Which browser (built-in by default), JavaScript, site permissions, passwords |
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration; reporting rule lessons to the RULES session; what goes into memory |
@@ -36,7 +36,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits, hung commands, no edits to files a running command uses, stopping what you start, parallel load on the user's computer |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line; whether a wait needs the user or ends on its own |
 | [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage, moving a token into an app under development or test |
-| [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely (also from code, on images and for caches your own command created), checks before remote or production commands |
+| [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely (also from code, on images and for caches your own command created), checks before remote or production commands; fail-closed test harnesses |
 | [rules/15-runbooks.md](rules/15-runbooks.md) | R-RUNBOOK-* | Finding and following runbooks exactly |
 | [rules/16-time.md](rules/16-time.md) | R-TIME-* | Times in UTC and UTC+7, time zones of targets, scheduling backups |
 | [rules/17-code.md](rules/17-code.md) | R-CODE-* | Separate resources per feature, sharing only with approval, names that match what they serve |
@@ -56,7 +56,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | File | Topic |
 |---|---|
 | [knowledge/session-types.md](knowledge/session-types.md) | Where each session type loads rules from |
-| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs; the Bash safety check on zsh expansions |
+| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs; the Bash safety check on zsh expansions; cross-session sends without proof of delivery |
 | [knowledge/attribution-settings.md](knowledge/attribution-settings.md) | Turning off Claude Code commit/PR attribution |
 | [knowledge/signatures-and-rewrites.md](knowledge/signatures-and-rewrites.md) | Signatures, rewrites and detecting AI-made commits |
 | [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers; the test machine `claude` |
