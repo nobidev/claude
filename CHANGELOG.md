@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.07.1 (2026-12-07)
+
+Reason: R-SESSION-4 report from session OKD. Its syntax check (`python3 -m py_compile`) left a `__pycache__` directory in the working tree, and deleting it needed approval. The user decided that sessions may delete such caches their own command created, and should avoid creating them in development and local work. Deletes are an approval requirement in the system prompt, so the exception is added there as a pre-approved action (R-RULES-9); it takes effect only after the prompt is re-pasted.
+
+- system-prompt.md: pre-approved actions now include deleting new Python caches (`__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`) that your own command created in this session in the local git working tree (R-PERM-4). - rules/14-shell.md, R-SHELL-8 changed: "Caches your own command created" (Python bytecode directories holding only `*.pyc`, and `.pytest_cache`, `.mypy_cache`, `.ruff_cache` with a `CACHEDIR.TAG`; only in the current git working tree on this machine, outside `.git`, `.venv`, `venv` and `node_modules`; only directories that a before-and-after listing saved to scratch files shows are new; real directories with no content tracked by git, checked from inside each directory; the other R-SHELL-8 checks still apply) and "Prevent caches in development and local work" (flags and environment variables on the command, not project config; a syntax check with `compile()` instead of `py_compile`). ed directories; the other R-SHELL-8 checks still apply) and "Prevent caches in development and local work" (flags and environment variables on the command, not project config). Also removed four bullets that the 2026.12.05.14 change left duplicated in an older wording (run the dry-run command, code that deletes files, bulk image changes, unexpected numbers); the newer wording above them, R-ACC-6 and the rest of R-SHELL-8 cover all of their content.
+- knowledge/shell-differences.md: Python cache behaviour of `py_compile`, pytest and the cache environment variables.
+- README.md: index description for rules/14-shell.md.
+
 ## 2026.12.06.4 (2026-12-06)
 
 Reason: R-SESSION-4 report from session OKD. It edited `check-okd-pve.py` while a background run of it was still going; the script re-reads its own source for each host, so later hosts could have run unreviewed code. The run was read-only and very likely ended before the edit; nothing changed. The user asked for the rule.

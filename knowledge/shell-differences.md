@@ -64,6 +64,14 @@ Tested 2026-12-05 by the independent reviews in this container (GNU coreutils 9.
 - `[Verified]` `command` is a shell builtin with no `/usr/bin/command` on Debian or Ubuntu, so `xargs -0 command rm --` and `find ... -exec command rm -- {} +` fail with `xargs: command: No such file or directory` (exit 127).
 - `[Verified]` In the cloud session container, `command -v rm` resolves to Claude Code's own wrapper (`/root/.claude/rm-guard/<id>/refuse/rm`, a `#!/bin/sh` script first on `PATH`), not to `/usr/bin/rm`. R-SHELL-1 forbids bypassing it.
 
+## Python caches in the working tree
+Tested 2026-12-07 in the cloud session container (Python 3.13.18, pytest 9.1.1, mypy 2.3.1, ruff 0.16.9):
+- `[Verified]` `python3 -m py_compile <file>` wrote `__pycache__` next to the file even with `PYTHONDONTWRITEBYTECODE=1` or `-B`. With `PYTHONPYCACHEPREFIX=<dir>` it wrote the bytecode under `<dir>` instead.
+- `[Verified]` `pytest -p no:cacheprovider` alone still wrote `__pycache__` (assertion rewriting). With `PYTHONDONTWRITEBYTECODE=1` added, or with `PYTHONPYCACHEPREFIX=<dir>`, the test directory stayed clean.
+- `[Verified]` `python3 -B -c 'import sys; compile(open(f, "rb").read(), f, "exec")'` gave the same results as `py_compile` (a PEP 263 coding line, `return` outside a function) without writing bytecode. `ast.parse` on text ignored the coding line, depended on the locale encoding and missed compile-stage errors such as `return` or `break` in the wrong place.
+- `[Verified]` `.pytest_cache`, `.mypy_cache` and `.ruff_cache` each hold a `CACHEDIR.TAG` file. `mypy --help` lists `--cache-dir DIR`; `ruff check --help` lists `-n, --no-cache`, and `ruff format` without it also writes `.ruff_cache`.
+- `[Verified]` `git -C <dir> ls-files -- <path>` prints nothing and exits 128 outside a repository; from the parent repository it prints nothing for files tracked by a nested repository. `git -C <path> ls-files -- .` lists them.
+
 ## Commands in variables, pipeline status and `ssh` standard input
 Tested 2026-12-05 by the independent review in this container (bash 5.2, dash, curl 8.5), and checked against the zsh manual source (options.yo, params.yo, grammar.yo):
 - `[Verified]` A redirection is applied even when the command is not found: `"ssh -o X host" cat > f` leaves an empty `f`. `[Inferred]` zsh does the same, and with `SH_WORD_SPLIT` off, `$S` is one word, so `S="ssh ..."; $S ...` fails with `command not found`.
