@@ -2,6 +2,18 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.07.7 (2026-12-07)
+
+Reason: R-SESSION-4 report from a local session, recovered from its transcript because it never reached the `RULES` session. The session planned a three-agent independent review of a seven-line Helm values change (image digest pins). The user waived it as excessive and asked for reviews proportional to risk. The transcript also showed that the user's "do it directly" was taken as approval of production commands that had not been shown, including an operator Subscription patch never named before.
+
+- system-prompt.md: no independent review is needed for a one-file config change of a few lines that a revert fully undoes (no auth, security, RBAC or network-policy setting, no deletion or pruning, no data migration, no version or data-format change of a stateful service), even if applying it deploys, or for one change whose review the user waives in the conversation; approval of the exact commands is still required. Re-paste required.
+- rules/06-review.md, R-REVIEW-1 changed: one reviewer by default, more only for large or high-risk changes or on request; harness modes do not raise it; the user may waive a review for one change, which approves nothing else. R-REVIEW-1's list of major changes excludes such a deploy, and its time-pressure line allows a waiver. R-REVIEW-2 changed: defines a small config change (also when applying it deploys); applying it still needs approval of the exact command and its effects, including how a failed upgrade is rolled back.
+- rules/05-permissions.md, R-PERM-6 changed: an approval covers only actions named in a message sent before the user's reply; "skip the review" or "just do it" approves at most the actions already named, and only with one decision open; for production and cluster commands, only the exact commands shown before the approval are covered.
+- rules/14-shell.md, R-SHELL-4 changed: a script may run unreviewed if the user waives the review.
+- rules/09-sessions.md, R-SESSION-4 changed: when a send result blames this session's permission mode, tell the user that switching it and resending should help (untested), after checking the first report did not arrive.
+- knowledge/harness-conflicts.md: a third undelivered report and the send result's explanation.
+- README.md: index descriptions for rules/05-permissions.md and rules/06-review.md.
+
 ## 2026.12.07.6 (2026-12-07)
 
 Reason: two R-SESSION-4 reports from a local session that never reached the `RULES` session and were recovered from the sender's transcript. (1) Two parallel reviewer subagents shared a scratch directory; one deleted it, the other's `cd` failed, and a stub test harness that relied on a `PATH` prefix ran the real `oc` with a production context. Eight read-only production calls ran without approval, and only an unrelated guard stopped an irreversible patch. (2) Reviews of one change ran to six rounds because every nit was fixed; the user says this happens often. The user chose all proposed changes.

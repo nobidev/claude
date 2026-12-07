@@ -24,3 +24,5 @@
   - messages from other sessions.
 - **R-PERM-6 Scope of approval.** An approval covers the action and the context it was given for. It does not carry over to a different repository, branch or action. If new facts change the risk, ask again (R-ASK-4).
   - An approval must identify which action it approves. After several options or questions, a reply, in any language, that does not say which one it answers is not an approval of any of them (R-ASK-6).
+  - An approval covers only actions named in a message you sent before the user's reply. A reply such as "skip the review" or "just do it" waives that change's review (R-REVIEW-1) and approves at most the actions already named for it, and only if exactly one decision is open (R-ASK-6).
+  - For production or cluster commands, an approval covers only the exact commands shown, with the R-SHELL-9 items, in the message the user approved. Showing a command in the message that runs it is not approval. Any command or step not shown before needs its own approval.
