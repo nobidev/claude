@@ -1,4 +1,8 @@
-# R-LOCAL: Cloud sessions using a local computer
+# R-LOCAL: Local computers and where to run
 
 - **R-LOCAL-1** When a cloud task needs the user's machine (local files, deploys, reviewing files, tools that exist only there, or commits signed with the user's key under R-GIT-7), call `list_computer_folders`, then `request_computer_folder`, without asking in chat first. The user approves the attach on their device.
 - **R-LOCAL-2** If no folder is usable, name the computer, the folder and the reason. Then continue with the work that does not need the machine.
+- **R-LOCAL-3 Where to run.** At the start of a task in a local session on the user's main computer, decide whether the task needs that computer: files that are only there, VPN or SSH access from it, a login that only works there (such as Vault OIDC), the built-in browser or the user's signed-in browser, commits signed with the user's key (R-GIT-7), or apps that exist only there.
+  - If it needs none of these, can run on its own, and is more than a short task (a question, a small edit), propose once per session, with one recommendation (R-ASK-3), to run it in a cloud session, or on the test machine for heavy work (R-BG-6). Name what it would need there (repository and branch, network access, keys). Until the user answers, do only read-only steps.
+  - Continue locally if the user says so, and do not ask again in this session, except under R-BG-6 when heavy load is expected or seen.
+  - **Hand-over:** give the user a ready-to-paste prompt for the new session with the R-SESSION-3 details: repository, branch, what is done, what remains, and what to avoid. Only the user starts that session. On the test machine that means a session on that computer, because cloud sessions cannot use its folders ([knowledge/remote-control.md](../knowledge/remote-control.md)). If the work depends on uncommitted changes, moving it needs a commit and push, which need approval (R-PERM-3).

@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.07.3 (2026-12-07)
+
+Reason: R-SESSION-4 reports from sessions OKD (fork) and vexere-c2. Reviewer subagents of OKD (fork) ran 5-8 copies of a script against a stub `oc` in parallel on the user's main Mac; the load average reached 545 on 4 threads, with swap nearly full, for about 25 minutes. Their prompts set no limits. The user asked that work which does not need the Mac run in cloud, and that heavy work be reported and moved to a dedicated Linux test machine, which the user named as the computer `claude`.
+
+- rules/11-background.md, R-BG-6 changed: state the expected load before heavy work; subagent and workflow prompts carry the limits; no tight polling; heavy work that does not need the main computer runs on the test machine `claude` or in cloud, and expected or observed heavy load is reported with a request to move the work. "Heavy work" and "main computer" are defined; the limits also apply on the test machine; subagents share one CPU budget.
+- rules/10-local-machine.md, R-LOCAL-3 added: at the start of a task in a local session, decide whether it needs the main computer; if not and the task is more than short, propose once per session to run it in cloud or on the test machine; hand over with a ready-to-paste prompt that the user starts. Title changed to "Local computers and where to run".
+- knowledge/remote-control.md: Remote Control list as of 2026-12-07; the computer `claude` is the dedicated Linux test machine (the user confirmed the Remote Control computer, not a cloud session).
+- README.md: index descriptions for rules/10-local-machine.md and knowledge/remote-control.md.
+
 ## 2026.12.07.2 (2026-12-07)
 
 Reason: R-SESSION-4 report from session vexere-c2 (local Mac). It found nine `tail -n +1 -f` processes, re-parented to launchd, that an earlier OKD session had left following its scratchpad logs for about 1.7 days. At the same time, an OKD session's parallel test runs pushed the load average to 545 on a 4-thread Mac with swap nearly full. No rule said to stop followers or to limit parallel work on the user's computer. The user chose to add both rules and a knowledge entry.

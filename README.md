@@ -32,7 +32,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, signing, no AI attribution, no footer on forge posts, history rewrites |
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Which browser (built-in by default), JavaScript, site permissions, passwords |
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration; reporting rule lessons to the RULES session |
-| [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer |
+| [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer; where to run a task (main computer, cloud, test machine) |
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits, hung commands, no edits to files a running command uses, stopping what you start, parallel load on the user's computer |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
 | [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage, moving a token into an app under development or test |
@@ -59,7 +59,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs |
 | [knowledge/attribution-settings.md](knowledge/attribution-settings.md) | Turning off Claude Code commit/PR attribution |
 | [knowledge/signatures-and-rewrites.md](knowledge/signatures-and-rewrites.md) | Signatures, rewrites and detecting AI-made commits |
-| [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers |
+| [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers; the test machine `claude` |
 | [knowledge/audit-2026-12-02.md](knowledge/audit-2026-12-02.md) | Audit of AI-made commits |
 | [knowledge/shell-differences.md](knowledge/shell-differences.md) | zsh vs. bash vs. dash, GNU vs. BSD tools, `timeout` and coreutils on macOS, deleting files safely, Python caches, background followers and `pgrep`, SSH quoting |
 | [knowledge/time-zones.md](knowledge/time-zones.md) | Vietnam time, Kubernetes CronJob and scheduled-task time zones |
