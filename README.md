@@ -34,7 +34,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration; reporting rule lessons to the RULES session; what goes into memory |
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer; where to run a task (main computer, cloud, test machine) |
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits, hung commands, no edits to files a running command uses, stopping what you start, parallel load on the user's computer |
-| [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
+| [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line; whether a wait needs the user or ends on its own |
 | [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage, moving a token into an app under development or test |
 | [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely (also from code, on images and for caches your own command created), checks before remote or production commands |
 | [rules/15-runbooks.md](rules/15-runbooks.md) | R-RUNBOOK-* | Finding and following runbooks exactly |

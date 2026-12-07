@@ -2,8 +2,24 @@
 
 - **R-STATUS-1** The last line of a task's final message is exactly one bold status line. Intermediate updates and simple questions and answers do not get one.
   - Put a short list of done and remaining items **above** the status line.
-  - Pick one of these exact strings (done; waiting for <event>; in progress; blocked: <reason>):
+  - Pick one of these exact strings (done; needs the user; waiting automatically; in progress; blocked: <reason>):
     - `**Trạng thái: ✅ Hoàn thành**`
-    - `**Trạng thái: ⏳ Đang chờ <sự kiện>**`
+    - `**Trạng thái: 🙋 Cần bạn: <việc>**`
+    - `**Trạng thái: ⏳ Đang chờ tự động: <sự kiện> (<cơ chế>)**`
     - `**Trạng thái: 🚧 Đang làm**`
     - `**Trạng thái: ❌ Bị chặn: <lý do>**`
+  - If the system prompt still lists `⏳ Đang chờ <sự kiện>`, it is an older copy: use the strings above (R-RULES-5) and tell the user once to re-paste it ([runbooks/rollout.md](../runbooks/rollout.md)).
+- **R-STATUS-2 Who ends the wait.** The status shows whether the session continues on its own or waits for the user. Pick it by what the user can do now.
+  - `🙋 Cần bạn` means nothing happens until the user sends a message. `<việc>` says what the user must do, for example "duyệt push 704d419" or "chọn A hay B". If this message asks the user something or requests approval, use `🙋`, even if something automatic also runs; say above the status line that it runs and will report.
+  - `⏳ Đang chờ tự động` means something already set up will wake this session without the user. `<cơ chế>` names it, for example "(subagent review báo về)" or "(hẹn 07:00 UTC / 14:00 UTC+7)". Mechanisms:
+    - a background task that the harness reports when it ends, or a background subagent's result;
+    - a Monitor condition;
+    - a pull request this session subscribed to, when the subscribe result did not say another agent already watches it;
+    - a scheduled wake-up that re-enters this session (`send_later`, a scheduled task bound to it, `ScheduleWakeup`, or another wake-up the harness documents);
+    - a reply from another session that you asked (R-SESSION-3) to answer with `send_message` or `SendMessage`, when it can reach this session. `[Inferred]` from the tool descriptions: a Claude Tag session cannot reply this way, and a cloud session reaches a local one only over Remote Control from a trusted device.
+  - Use `⏳` only when that mechanism exists now. Waiting for an external person, a session that cannot reply, or a CI run without a subscription is `🙋`, with what the user should watch for or paste.
+  - If the user can act only after an automatic step ends, for example a review that must finish before the approval request (R-REVIEW-1), use `⏳` and say above the status line that a `🙋` request will follow.
+  - With `⏳`, say above the status line by when the user should send a message if no update has arrived (R-TIME-1): a cloud container can be reclaimed, a local session can be closed, or a notice can fail to arrive.
+  - In a scheduled task or other unattended run, use `⏳` only for a wake-up that re-enters this same session; otherwise report what remains with `🙋` or `❌`.
+  - `🚧 Đang làm` in a final message means the work goes on without the user, with the mechanism named above the status line. If the user must say to continue, use `🙋`.
+  - `❌ Bị chặn` means the work cannot go on as planned (refused access, a failed prerequisite); `<lý do>` says what would unblock it. If a reply or approval is all that is needed, use `🙋`.

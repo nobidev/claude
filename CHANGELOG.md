@@ -2,6 +2,17 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.07.5 (2026-12-07)
+
+Reason: the user could not tell from `⏳ Đang chờ <sự kiện>` whether the session would continue on its own (a background task, subagent or scheduled wake-up) or needed a message from them. The user chose both a separate icon and explicit wording.
+
+- system-prompt.md: the waiting status is split into `🙋 Cần bạn: <việc>` and `⏳ Đang chờ tự động: <sự kiện> (<cơ chế>)`. Re-paste required.
+- rules/12-status.md, R-STATUS-1 changed: five status strings; a hint when the pasted prompt is older. R-STATUS-2 added: pick the status by what the user can do now; `🙋` when the message asks the user something; `⏳` only when a named wake-up mechanism already exists (background task or subagent, Monitor, subscribed pull request, scheduled wake-up, a reachable session's reply), with a time to nudge, also when the user's step follows an automatic one; unattended runs; when `🚧` and `❌` apply.
+- rules/01-language.md, R-LANG-3 changed: the R-STATUS-2 placeholder examples stay in Vietnamese.
+- rules/02-asking.md, R-ASK-5 and R-ASK-6 changed: they end with the `🙋 Cần bạn` status.
+- README.md: index description for rules/12-status.md.
+- CHANGELOG.md: repaired the 2026.12.07.1 entry, where an editing error had merged two items, dropped the rules/05-permissions.md item and repeated a fragment.
+
 ## 2026.12.07.4 (2026-12-07)
 
 Reason: R-SESSION-4 report from a local session. (1) It passed a PID list from command substitution as unquoted `$pids` in zsh, which killed nothing; a retry with a zsh-only array expansion was refused by the Claude Code safety check. (2) A user instruction relayed between sessions was saved to memory by both the relaying and the receiving session, leaving two entries for one rule. The user chose to add both rules.
@@ -33,7 +44,9 @@ Reason: R-SESSION-4 report from session vexere-c2 (local Mac). It found nine `ta
 
 Reason: R-SESSION-4 report from session OKD. Its syntax check (`python3 -m py_compile`) left a `__pycache__` directory in the working tree, and deleting it needed approval. The user decided that sessions may delete such caches their own command created, and should avoid creating them in development and local work. Deletes are an approval requirement in the system prompt, so the exception is added there as a pre-approved action (R-RULES-9); it takes effect only after the prompt is re-pasted.
 
-- system-prompt.md: pre-approved actions now include deleting new Python caches (`__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`) that your own command created in this session in the local git working tree (R-PERM-4). - rules/14-shell.md, R-SHELL-8 changed: "Caches your own command created" (Python bytecode directories holding only `*.pyc`, and `.pytest_cache`, `.mypy_cache`, `.ruff_cache` with a `CACHEDIR.TAG`; only in the current git working tree on this machine, outside `.git`, `.venv`, `venv` and `node_modules`; only directories that a before-and-after listing saved to scratch files shows are new; real directories with no content tracked by git, checked from inside each directory; the other R-SHELL-8 checks still apply) and "Prevent caches in development and local work" (flags and environment variables on the command, not project config; a syntax check with `compile()` instead of `py_compile`). ed directories; the other R-SHELL-8 checks still apply) and "Prevent caches in development and local work" (flags and environment variables on the command, not project config). Also removed four bullets that the 2026.12.05.14 change left duplicated in an older wording (run the dry-run command, code that deletes files, bulk image changes, unexpected numbers); the newer wording above them, R-ACC-6 and the rest of R-SHELL-8 cover all of their content.
+- system-prompt.md: pre-approved actions now include deleting new Python caches (`__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`) that your own command created in this session in the local git working tree (R-PERM-4). Re-paste required.
+- rules/05-permissions.md, R-PERM-3 and R-PERM-4 changed: the cache exception, limited by R-SHELL-8 and valid only when the session's system prompt lists it.
+- rules/14-shell.md, R-SHELL-8 changed: "Caches your own command created" (Python bytecode directories holding only `*.pyc`, and `.pytest_cache`, `.mypy_cache`, `.ruff_cache` with a `CACHEDIR.TAG`; only in the current git working tree on this machine, outside `.git`, `.venv`, `venv` and `node_modules`; only directories that a before-and-after listing saved to scratch files shows are new; real directories with no content tracked by git, checked from inside each directory; the other R-SHELL-8 checks still apply) and "Prevent caches in development and local work" (flags and environment variables on the command, not project config; a syntax check with `compile()` instead of `py_compile`). Also removed four bullets that the 2026.12.05.14 change left duplicated in an older wording (run the dry-run command, code that deletes files, bulk image changes, unexpected numbers); the newer wording above them, R-ACC-6 and the rest of R-SHELL-8 cover all of their content.
 - knowledge/shell-differences.md: Python cache behaviour of `py_compile`, pytest and the cache environment variables.
 - README.md: index description for rules/14-shell.md.
 

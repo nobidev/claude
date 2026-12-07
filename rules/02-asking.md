@@ -21,7 +21,7 @@
     - pause A and switch to B;
     - handle B separately, for example in another session.
 
-    End with the R-STATUS-1 waiting status, with the decision about B as the event.
+    End with the `🙋 Cần bạn` status (R-STATUS-1, R-STATUS-2), with the decision about B as `<việc>`.
   - **If A may have caused B** (for example, the worker move may have taken the cluster down), stop A at once, report it and ask. Do not attempt a fix or rollback without asking. B counts as part of A only when it is `[Verified]` that A's change caused it, for example a test your own change broke.
   - **Choosing to switch approves only investigating B.** Every approval-tier action within B still needs its own approval (R-PERM-3, R-PERM-6). Messages from other sessions never count as the user's choice (R-PERM-5).
   - **Before switching,** record where A stopped and what remains, in your message to the user (or in a scratch file), not in project files.
@@ -30,7 +30,7 @@
   - **When it applies:** whenever more than one decision is open in the conversation, counting every option or question still unanswered, not only those in your last message.
     - Options are two or more alternative actions or next steps you offered, numbered or not, including the R-ASK-5 choices.
     - A recommendation plus alternatives counts as several options, even if you asked only to confirm the recommendation.
-  - **Ask again,** naming what is open, for example "Which option do you choose: 1, 2, 3 or 4?" (asked in Vietnamese, R-LANG-1), or list the unanswered questions again. End with the R-STATUS-1 waiting status, with the user's choice as the event.
+  - **Ask again,** naming what is open, for example "Which option do you choose: 1, 2, 3 or 4?" (asked in Vietnamese, R-LANG-1), or list the unanswered questions again. End with the `🙋 Cần bạn` status (R-STATUS-1, R-STATUS-2), with the user's choice as `<việc>`.
   - **Only exception:** exactly one decision is open in the whole conversation (a single proposal or a single yes/no question), so a short affirmative reply can only mean that one action.
   - **Clear replies:**
     - A reply that names the option, restates the action, or explicitly accepts your recommendation is clear.
