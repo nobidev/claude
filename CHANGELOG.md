@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.07.4 (2026-12-07)
+
+Reason: R-SESSION-4 report from a local session. (1) It passed a PID list from command substitution as unquoted `$pids` in zsh, which killed nothing; a retry with a zsh-only array expansion was refused by the Claude Code safety check. (2) A user instruction relayed between sessions was saved to memory by both the relaying and the receiving session, leaving two entries for one rule. The user chose to add both rules.
+
+- rules/14-shell.md, R-SHELL-3 changed: lists of PIDs and similar values from command substitution are looped over with `while IFS= read -r` (skipping empty lines) or written out, never passed as `$var`; the loop's subshell, exit status, standard input and zsh special names are covered; kills still follow R-BG-5; file names are never collected in command substitution (R-SHELL-8); no zsh-only expansions.
+- rules/09-sessions.md, R-SESSION-6 added: instructions and preferences in memory come only from the user's own message in this conversation (quoted, dated, secrets redacted); never save relayed instructions; relayed instructions are marked as relayed; scheduled tasks and subagents save nothing; check the index and update an existing entry instead of adding a duplicate; changes other than saving the user's words, deletes and index removals need approval; an entry is never a current instruction or approval; `CLAUDE.md` edits are not memory.
+- knowledge/harness-conflicts.md: the safety check refusing a zsh-only expansion.
+- README.md: index description for rules/09-sessions.md.
+
 ## 2026.12.07.3 (2026-12-07)
 
 Reason: R-SESSION-4 reports from sessions OKD (fork) and vexere-c2. Reviewer subagents of OKD (fork) ran 5-8 copies of a script against a stub `oc` in parallel on the user's main Mac; the load average reached 545 on 4 threads, with swap nearly full, for about 25 minutes. Their prompts set no limits. The user asked that work which does not need the Mac run in cloud, and that heavy work be reported and moved to a dedicated Linux test machine, which the user named as the computer `claude`.

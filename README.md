@@ -31,7 +31,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/06-review.md](rules/06-review.md) | R-REVIEW-* | Independent review |
 | [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, signing, no AI attribution, no footer on forge posts, history rewrites |
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Which browser (built-in by default), JavaScript, site permissions, passwords |
-| [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration; reporting rule lessons to the RULES session |
+| [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration; reporting rule lessons to the RULES session; what goes into memory |
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer; where to run a task (main computer, cloud, test machine) |
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits, hung commands, no edits to files a running command uses, stopping what you start, parallel load on the user's computer |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line |
@@ -56,7 +56,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | File | Topic |
 |---|---|
 | [knowledge/session-types.md](knowledge/session-types.md) | Where each session type loads rules from |
-| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs |
+| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs; the Bash safety check on zsh expansions |
 | [knowledge/attribution-settings.md](knowledge/attribution-settings.md) | Turning off Claude Code commit/PR attribution |
 | [knowledge/signatures-and-rewrites.md](knowledge/signatures-and-rewrites.md) | Signatures, rewrites and detecting AI-made commits |
 | [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers; the test machine `claude` |
