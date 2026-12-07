@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.07.2 (2026-12-07)
+
+Reason: R-SESSION-4 report from session vexere-c2 (local Mac). It found nine `tail -n +1 -f` processes, re-parented to launchd, that an earlier OKD session had left following its scratchpad logs for about 1.7 days. At the same time, an OKD session's parallel test runs pushed the load average to 545 on a 4-thread Mac with swap nearly full. No rule said to stop followers or to limit parallel work on the user's computer. The user chose to add both rules and a knowledge entry.
+
+- rules/11-background.md, R-BG-5 added: stop what you start (followers, watchers, dev servers, port forwards); give followers an end (Monitor with an until-condition, GNU `tail --pid`; no `tail -f` on BSD/macOS, also not in Monitor); never leave a process running after its command ends unless the user asked; kill only a PID whose start time and command line still match, never by pattern; check with `pgrep` (ancestors left out) for the session id before the final message; never stop a process you did not start.
+- rules/11-background.md, R-BG-6 added: on the user's computer and shared remote hosts, check CPU count, load and swap before parallel work; run at most half the logical CPUs at once, with explicit worker counts; `nice -n 10`; no added parallel work when already loaded; on overload start nothing new, stop read-only and local test/build runs, and report.
+- knowledge/shell-differences.md: background followers re-parented to PID 1, `tail --pid`, BSD/macOS `tail` and `pgrep`, procps `pgrep -A`, `hw.logicalcpu` and `vm.swapusage`.
+- README.md: index descriptions for rules/11-background.md and knowledge/shell-differences.md.
+
 ## 2026.12.07.1 (2026-12-07)
 
 Reason: R-SESSION-4 report from session OKD. Its syntax check (`python3 -m py_compile`) left a `__pycache__` directory in the working tree, and deleting it needed approval. The user decided that sessions may delete such caches their own command created, and should avoid creating them in development and local work. Deletes are an approval requirement in the system prompt, so the exception is added there as a pre-approved action (R-RULES-9); it takes effect only after the prompt is re-pasted.

@@ -1,6 +1,6 @@
 # Shell and userland differences (macOS zsh vs. Linux bash)
 
-Checked 2026-12-03. Updated 2026-12-05. Supports [rules/14-shell.md](../rules/14-shell.md).
+Checked 2026-12-03. Updated 2026-12-07. Supports [rules/14-shell.md](../rules/14-shell.md) and [rules/11-background.md](../rules/11-background.md).
 
 ## Claude Code's shell
 Sources: https://code.claude.com/docs/en/tools-reference and https://code.claude.com/docs/en/env-vars, read 2026-12-03.
@@ -71,6 +71,16 @@ Tested 2026-12-07 in the cloud session container (Python 3.13.18, pytest 9.1.1, 
 - `[Verified]` `python3 -B -c 'import sys; compile(open(f, "rb").read(), f, "exec")'` gave the same results as `py_compile` (a PEP 263 coding line, `return` outside a function) without writing bytecode. `ast.parse` on text ignored the coding line, depended on the locale encoding and missed compile-stage errors such as `return` or `break` in the wrong place.
 - `[Verified]` `.pytest_cache`, `.mypy_cache` and `.ruff_cache` each hold a `CACHEDIR.TAG` file. `mypy --help` lists `--cache-dir DIR`; `ruff check --help` lists `-n, --no-cache`, and `ruff format` without it also writes `.ruff_cache`.
 - `[Verified]` `git -C <dir> ls-files -- <path>` prints nothing and exits 128 outside a repository; from the parent repository it prints nothing for files tracked by a nested repository. `git -C <path> ls-files -- .` lists them.
+
+## Background processes and followers
+Tested 2026-12-07 in the cloud session container (GNU coreutils 9.4, procps-ng 4.0.4); BSD and macOS from the FreeBSD 15.1 man pages (man.freebsd.org) and ss64.com's macOS pages, read 2026-12-07:
+- `[Verified]` `sh -c "tail -n +1 -f <log> &"` returned at once, and the `tail` kept running with parent PID 1. A follower started with `&` inside a command outlives the command and never ends by itself.
+- `[Inferred]` Session report from vexere-c2 (2026-12-07): nine `tail -n +1 -f` processes from an earlier session ran about 1.7 days on the user's Mac with PPID 1 (launchd). How they were detached (`&`, or a harness or Monitor task outliving its session) was not established.
+- `[Verified]` GNU `tail --pid=<pid> -f <log>` ended (exit 0) as soon as process `<pid>` ended.
+- `[Verified]` FreeBSD `tail` has only `-f` and `-F` for following, and no option tied to a process. `[Inferred]` macOS `tail` is the same (ss64 lists no `--pid`).
+- `[Verified]` procps `pgrep -af <pattern>` prints the PID and full command line but does not leave out its parent shell: `bash -c "pgrep -af -- X"` lists that shell. `pgrep -A` (`--ignore-ancestors`) leaves it out (procps-ng 4.0.4). The pattern is an extended regular expression, so `.` in a path matches any character.
+- `[Verified]` FreeBSD `pgrep -lf` prints the PID and full command line, and leaves out itself and all its ancestors; there `-a` means include ancestors, unlike procps `-a`. `[Inferred]` macOS `pgrep` behaves the same (ss64).
+- `[Inferred]` macOS has `sysctl -n hw.logicalcpu` and `sysctl vm.swapusage` (both listed by ss64). macOS grows swap on demand, so used/total there is a weak signal.
 
 ## Commands in variables, pipeline status and `ssh` standard input
 Tested 2026-12-05 by the independent review in this container (bash 5.2, dash, curl 8.5), and checked against the zsh manual source (options.yo, params.yo, grammar.yo):
