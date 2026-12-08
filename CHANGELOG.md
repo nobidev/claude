@@ -2,6 +2,16 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.08.2 (2026-12-08)
+
+Reason: the remaining minor findings of the independent review of 2026.12.08.1, which the user asked to fix, and the findings of the review of that fix.
+
+- system-prompt.md: after a compaction, a subagent does not re-clone the rulebook. Re-paste required.
+- rules/00-rulebook.md, R-RULES-2 changed: a caller gives every subagent it starts the clone's path, and tells it to re-read from there after a compaction and never clone or attach.
+- rules/00-rulebook.md, R-RULES-8 changed: a subagent re-reads from the path its caller gave, otherwise `<scratchpad>/nobidev-claude` (cloud) or the mirror (local), and in this repository never the working tree, only the given path, or `git fetch -q origin main` followed by `git show FETCH_HEAD:<path>`; it never attaches or clones the repository itself, and reports to its caller if it cannot find the rules.
+- rules/00-rulebook.md, R-RULES-13 changed: the load line now says to run the same `git clone` again if the clone's path is lost after a compaction, without calling `add_repo` again and without retrying a failed first load; it now forbids package upgrades as well as installs. A prompt that starts with an earlier version of the load line or the exemption line counts as neither, so the current version of that line is proposed (for the exemption line, with the conditions). Existing scheduled tasks keep their line until the user approves a change of each prompt.
+- knowledge/harness-conflicts.md: a scheduled task's prompt and a subagent's prompt survive a compaction only as far as the summary keeps them.
+
 ## 2026.12.08.1 (2026-12-08)
 
 Reason: R-SESSION-4 report from a local session: after a context compaction it worked from the summary's condensed list of constraints instead of re-reading the rules, and then broke R-SEC-2, R-SHELL-3 and R-SHELL-1 (no harm found). The `RULES` session had skipped the same re-read, and a long `cat` of the rule files returned only a preview. R-RULES-8 itself is lost at compaction, so only the system prompt can trigger the re-read. The user chose to change both and to record the harness behaviour.
