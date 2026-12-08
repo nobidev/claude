@@ -21,7 +21,7 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
   - **Record the result** in `<scratch directory>/shell-targets.md`: one section per target, with the target's name, the time in UTC and the full output. A summary or your memory is not a record. Use the scratchpad directory named in the system prompt. If there is none, create one with `mktemp -d` and give its path in every message that reports a check, so that the compaction summary keeps it.
   - **When to check.** Check again:
     - before the first command on each target in a session;
-    - after a context compaction. The first command after a compaction reads `shell-targets.md`, and the check is run again on each target before its next command;
+    - after a context compaction. The first command after the R-RULES-8 re-read of the rules reads `shell-targets.md`, and the check is run again on each target before its next command;
     - when the result is more than 6 hours old;
     - when the user says tools or the shell changed;
     - after an error listed in R-SHELL-6.

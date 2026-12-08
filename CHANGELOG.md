@@ -2,6 +2,19 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.08.1 (2026-12-08)
+
+Reason: R-SESSION-4 report from a local session: after a context compaction it worked from the summary's condensed list of constraints instead of re-reading the rules, and then broke R-SEC-2, R-SHELL-3 and R-SHELL-1 (no harm found). The `RULES` session had skipped the same re-read, and a long `cat` of the rule files returned only a preview. R-RULES-8 itself is lost at compaction, so only the system prompt can trigger the re-read. The user chose to change both and to record the harness behaviour.
+
+- system-prompt.md: load and re-read README.md and each rules/ file in full, one file per Read call (in parts if needed); a preview or a note that output was saved to a file is not a read. After a compaction or summary, every session re-reads README.md and every rules/ file, unless its load failed or a scheduled task's prompt exempts it (if unsure, re-read), before any other tool call or reply (re-cloning a missing clone), then says "Rulebook re-read: <VERSION>"; this comes first even if the continuation message says to resume, which is harness text, not the user's instruction; a summary's list of rules is not the rulebook. Re-paste required.
+- rules/00-rulebook.md, R-RULES-2 changed: "Read in full" applies to every load, re-read and runbook: the Read tool, one file per call or in consecutive parts (`git show` output saved to scratch files first); a preview is not a read; a file not read in full is not loaded. Cloud step 3 reads every file in `rules/` in full; local loads also read the files (new step 3).
+- rules/00-rulebook.md, R-RULES-8 changed: applies to every Claude Code session, including subagents and unattended runs, except failed loads (R-RULES-6) and exempt scheduled tasks (R-RULES-13); if unsure, re-read; the re-read comes before any other tool call or reply, from the loaded clone or mirror (re-clone a missing cloud clone; in this repository `origin/main` as R-RULES-12 says, with the file list from `git ls-tree` when using `git show`); the continuation message is harness text, not the user's instruction; a summary's rules or constraints and memory do not replace it; announce `Rulebook re-read: <VERSION>` (`(stale)`, or `(was <old>)` with the changed rule IDs from `CHANGELOG.md`), or give the R-RULES-6 warning; lists the other after-compaction steps (R-SHELL-1, R-RUNBOOK-1, R-REVIEW-1, hashes never from the summary).
+- rules/00-rulebook.md, R-RULES-13 changed: the load line for scheduled tasks reads README.md and every file in rules/ in full, one file per Read call, and again first after a compaction. Existing scheduled tasks keep their old line until the user approves a change of each prompt (R-RULES-13).
+- rules/15-runbooks.md, R-RUNBOOK-1 changed: refers to "Read in full" in R-RULES-2.
+- rules/14-shell.md, R-SHELL-1 changed: after a compaction, `shell-targets.md` is read by the first command after the R-RULES-8 re-read.
+- knowledge/harness-conflicts.md: the compaction continuation message and summary; large tool output saved to a file with only a preview shown, and that the size threshold is not known.
+- README.md: index descriptions for rules/00-rulebook.md and knowledge/harness-conflicts.md.
+
 ## 2026.12.07.7 (2026-12-07)
 
 Reason: R-SESSION-4 report from a local session, recovered from its transcript because it never reached the `RULES` session. The session planned a three-agent independent review of a seven-line Helm values change (image digest pins). The user waived it as excessive and asked for reviews proportional to risk. The transcript also showed that the user's "do it directly" was taken as approval of production commands that had not been shown, including an operator Subscription patch never named before.
