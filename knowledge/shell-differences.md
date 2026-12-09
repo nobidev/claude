@@ -1,6 +1,6 @@
 # Shell and userland differences (macOS zsh vs. Linux bash)
 
-Checked 2026-12-03. Updated 2026-12-07. Supports [rules/14-shell.md](../rules/14-shell.md) and [rules/11-background.md](../rules/11-background.md).
+Checked 2026-12-03. Updated 2026-12-09. Supports [rules/14-shell.md](../rules/14-shell.md) and [rules/11-background.md](../rules/11-background.md).
 
 ## Claude Code's shell
 Sources: https://code.claude.com/docs/en/tools-reference and https://code.claude.com/docs/en/env-vars, read 2026-12-03.
@@ -96,3 +96,13 @@ Tested 2026-12-05 by the independent review in this container (bash 5.2, dash, c
 - `[Verified]` 2026-12-03: `bash -l -s` with a quoted heredoc runs the script in a login shell (`shopt login_shell` is on).
 - `[Verified]` 2026-12-03 in dash: bash's `printf %q` output for a value with a newline (`$'a\nb'`) is read by dash as the literal text `$a\nb`, without an error. Found by the independent review and re-run on 2026-12-03 to confirm.
 - `[Inferred]` No source: a non-interactive SSH command may not load the same startup files as an interactive login, so `PATH` and aliases can differ. Check with `ssh -n <host> 'echo "$PATH"'`.
+
+## Same-named tools with different implementations
+- `[Verified]` 2026-12-09, source: iputils `arping.c`, tag 20250605 (https://github.com/iputils/iputils/blob/20250605/arping.c), function `finish()`, and the iputils man page (https://man7.org/linux/man-pages/man8/arping.8.html): `-D` is duplicate address detection. In that mode, no reply gives exit status 0 (the address is free) and any reply gives 1 (`if (ctl->dad) return !!ctl->received;`), the reverse of the normal mode. `-V` prints the version and exits 0.
+- `[Verified]` 2026-12-09, source: Thomas Habets `src/arping.c`, tag arping-2.25 (https://github.com/ThomasHabets/arping/blob/arping-2.25/src/arping.c), and `doc/arping.yodl` at the same tag: `-D` only changes the display ("Display answers as exclamation points and missing packets as dots"). Without `-d`, the exit status is 0 when any reply arrives, and 1 when none arrives or on an error, such as a send failure or a bad option. So the status alone cannot tell "address free" from "failed". `-d` is a different option: it returns 1 when answers come from two different MAC addresses, and 0 when there are no replies at all. `-V <tag>` sets an 802.1Q VLAN tag; it is not a version option. `--help` prints the usage, starting with "ARPing <version>, by Thomas Habets", and exits 0.
+- So an iputils guard such as `arping -D ... || fail` is reversed on Habets:
+  - `[Verified]` 2026-12-09, from an R-SESSION-4 report from a local session, observed on a production Proxmox VE host with Habets `arping` 2.25: a free address (no reply) gave exit status 1, so the guard stopped.
+  - `[Inferred]` from the Habets source above: an address already in use gives exit status 0, and the guard lets the script go on to assign a duplicate address.
+  - Negating the guard (`! arping ...`) is no fix: errors would then count as "address free".
+- `[Verified]` 2026-12-09, source: packages.debian.org file lists for trixie amd64 (https://packages.debian.org/trixie/amd64/arping/filelist, https://packages.debian.org/trixie/amd64/iputils-arping/filelist) and the Debian control files (https://sources.debian.org/data/main/a/arping/2.25-1/debian/control, https://sources.debian.org/data/main/i/iputils/3:20240905-3/debian/control): the `arping` package (Habets, 2.25-1) installs `/usr/sbin/arping`, and `iputils-arping` (3:20240905-3) installs `/usr/bin/arping`. The two packages conflict with each other (`Conflicts: iputils-arping` and `Conflicts: arping`), so a Debian host has at most one of them, but hosts in one cluster can differ, and a package can be swapped later. The package pages on packages.debian.org do not show Conflicts fields, so their absence there proves nothing.
+- `[Inferred]` No source: a hand-built copy (for example in `/usr/local/sbin`) or another distribution can still put two implementations on one host, where `PATH` picks one. Identify the tool with the same user and `PATH` as the script, and call it by its absolute path (R-SHELL-7).

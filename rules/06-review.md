@@ -1,6 +1,6 @@
 # R-REVIEW: Independent review
 
-- **R-REVIEW-1 Major changes** must be reviewed by an independent agent. The agent receives only the code or script and its intended behaviour, never your conclusions.
+- **R-REVIEW-1 Major changes** must be reviewed by an independent agent. The agent receives only the code or script, its intended behaviour and the raw records of checks on the target that it depends on (the commands, their verbatim output, the target and the time, as recorded under R-SHELL-1 and R-SHELL-7), never your conclusions, such as your reading of which implementation runs or what an option means. Ask the reviewer to check the options and exit status the code relies on in the documentation of the implementation those records show.
   - Timing: run the review before asking the user to approve the commit or push, or before running a side-effecting script. Editing does not wait for the review.
     - Review a script before asking the user to approve running it, so that the approval covers the reviewed script and the review does not delay the run.
     - The user's approval of commands is not a review. Time pressure, such as a maintenance window, is no exception. If the review could make you miss the window, tell the user early; do not run the script unreviewed, unless the user waives the review (see below).

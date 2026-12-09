@@ -62,7 +62,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | [knowledge/signatures-and-rewrites.md](knowledge/signatures-and-rewrites.md) | Signatures, rewrites and detecting AI-made commits |
 | [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers; the test machine `claude` |
 | [knowledge/audit-2026-12-02.md](knowledge/audit-2026-12-02.md) | Audit of AI-made commits |
-| [knowledge/shell-differences.md](knowledge/shell-differences.md) | zsh vs. bash vs. dash, GNU vs. BSD tools, `timeout` and coreutils on macOS, deleting files safely, Python caches, background followers and `pgrep`, SSH quoting |
+| [knowledge/shell-differences.md](knowledge/shell-differences.md) | zsh vs. bash vs. dash, GNU vs. BSD tools, `timeout` and coreutils on macOS, deleting files safely, Python caches, background followers and `pgrep`, SSH quoting, same-named tools such as `arping` |
 | [knowledge/time-zones.md](knowledge/time-zones.md) | Vietnam time, Kubernetes CronJob and scheduled-task time zones |
 | [knowledge/clipboard.md](knowledge/clipboard.md) | Universal Clipboard, clipboard managers, clipboard commands by platform |
 

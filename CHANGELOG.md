@@ -2,6 +2,21 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.09.2 (2026-12-09)
+
+Reason: R-SESSION-4 report from a local session. A reviewed guard in a production script used `arping -D` with iputils semantics, but the host had Thomas Habets `arping` 2.25, where `-D` only changes the display and no reply gives exit status 1. The pre-check had only run `command -v arping`, and the reviewer also assumed iputils. The guard failed closed before any write. On an address already in use, the same guard would have passed, because Habets `arping` exits 0 when any reply arrives. The user chose to add the rule.
+
+- rules/14-shell.md, R-SHELL-7 changed: new item "Same name, different tool". Before a command, guard or check relies on the options or exit status of a tool with several implementations under one name (for example `arping`, `nc`, `ping`, `awk`, `sed`, `timeout`):
+  - identify it first without running it, as the same user and with the same `PATH` as the script, by path, link and owning package, in separate calls (reads under R-SHELL-9);
+  - run it with `--version`, `-V` or `--help` only when the identified implementation's documentation says that option only prints, and on production follow R-SHELL-9;
+  - look up the options and exit status in that implementation's documentation or source;
+  - record the commands and verbatim output in `shell-targets.md` and give the record to the reviewer;
+  - a script calls the tool by the checked absolute path and, before its first change, confirms that the path is still owned by the checked package, and stops otherwise;
+  - if the implementation is unknown, do not rely on it.
+- rules/06-review.md, R-REVIEW-1 changed: the reviewer also receives the raw records of checks on the target that the code depends on (commands, verbatim output, target, time), never the session's reading of them, and is asked to check the options and exit status in the documentation of the implementation those records show.
+- knowledge/shell-differences.md: new section on same-named tools: iputils and Habets `arping` options and exit status from their source code, why an iputils `-D` guard is reversed on Habets, and the Debian paths of both packages, which conflict with each other, so hosts can differ.
+- README.md: index description for knowledge/shell-differences.md.
+
 ## 2026.12.09.1 (2026-12-09)
 
 Reason: three R-SESSION-4 reports from local sessions, and a proposal from the user's session that wrote the `nobidev-rules` skill. (1) A session asked the user to re-paste the system prompt after reading "Re-paste required" in the changelog, although the installed copy was already current; the `RULES` session had repeated the same reminder. (2) A session relayed a peer's questionnaire about points the user had already decided twice, recommending against those decisions; the user objected that they had said it many times. (3) A session ran read-only production checks with several statements joined with `;` in one `ssh` call, reading "one simple command per tool call" as not covering the remote command string. (4) The skill copied rule text, which drifts as rules change. The user chose all four changes, and a thin pointer skill kept in this repository.
