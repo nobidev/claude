@@ -2,6 +2,16 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.09.4 (2026-12-09)
+
+Reason: R-SESSION-4 report from a local session: it ran three read-only commands with `sudo -n` on a host restored from production without approval, under the read-only production check exception. It classified each statement as a read and missed "no `sudo`", which sat at the end of a long list. The user chose to make it a separate condition.
+
+- rules/14-shell.md:
+  - R-SHELL-9 changed: new condition "No privilege change" for read-only production checks. A check runs as the identity that the user's configuration or the user's instructions for this task use for the target; a tool's default identity counts: ssh's local user name from the user's own computer, psql's default role for a login that counts, and the image's default user for `docker exec` without `-u` and for `kubectl exec`; an identity used earlier with approval does not count; from the cloud container, the session asks unless the user is named (ssh without a configured `User`, psql in the container without a named role); the condition also applies to the R-SHELL-1 target check. On production, any command or option that runs as another user, group, role or identity needs approval, even when it only reads, with examples: `sudo` (including `-n` and `-u`), `su`, `doas`, `pkexec`, `run0`, `runuser`, `setpriv`, `sg`, `newgrp`, `nsenter`, `chroot`, `machinectl shell`, a different `ssh` login, `docker exec -u`/`--privileged`, `kubectl`/`oc` impersonation or other credentials for the same cluster (selecting a named target's own context or kubeconfig is not a privilege change), another PostgreSQL role (`psql -U`, `PGUSER`, connection strings, `SET ROLE`), and cloud impersonation or another account or profile. A configured root login meets the condition. "and no `sudo`" is removed from the "It is simple" condition; the R-SHELL-1 target-check exception there no longer covers privilege changes.
+  - R-SHELL-5 changed: `sudo -n` avoids prompts, but on production any `sudo` needs approval (R-SHELL-9).
+  - R-SHELL-7 changed: the reference to R-SHELL-9 names the new condition.
+- rules/11-background.md, R-BG-3 changed: the same note on `sudo -n`.
+
 ## 2026.12.09.3 (2026-12-09)
 
 Reason: R-SESSION-4 report from a local session: after a compaction it ran about twenty read-only production checks before the R-RULES-8 re-read, treating the summary's rule list as loaded. This is the second such report. The user chose both a local hook that prints a reminder after each compaction and a skill description that asks for the skill first after a compaction.
