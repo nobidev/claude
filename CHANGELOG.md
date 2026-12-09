@@ -2,6 +2,21 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.09.6 (2026-12-09)
+
+Reason: R-SESSION-4 report from a local session: its scratch directory grew to 275 MB (about 10,000 files of old review rounds, renders, logs and clones), and two transient systemd units and a `.dpkg-dist` file it left on a host were not reported. The user said, in Vietnamese, "You create a lot of junk files and do not delete them." No rule required cleaning up files. The user chose to add one. The review found that system-prompt.md lists "deletes" as needing approval without excepting the session's own scratch files, which R-PERM-1 has allowed since 2026.12.02.1; the user chose to add that exception to the system prompt.
+
+- rules/11-background.md, R-BG-5 changed: new item "Clean up files you create":
+  - delete your own scratch files once the step that needed them has ended, at the latest before the task's final message, as R-SHELL-8 shows; dry run included; keep the rulebook clone, the files saved from `git show` and `shell-targets.md` for the whole session, and what a pending review, approval or run (R-BG-4), the user or a subagent's caller still needs, including files a report names; a subagent never deletes its caller's files;
+  - transient `systemd-run` units are processes, not files: they are named with `--unit=`, checked with `systemctl list-units --all '<name>.*'` (service, scope and timer) before the final message, and stopped as R-BG-5 says, timer first; on production or with `sudo`, stopping needs approval, and so does `reset-failed`;
+  - other files and temporary resources you created outside the scratch directory are listed in the final message with target and path, unless the user asked to keep them; deleting them needs approval except the R-PERM-4 caches; their cleanup goes into the next approval request, or, if none is pending, is proposed in the final message with the `🙋 Cần bạn` status;
+  - files you did not create are never deleted: report them and ask.
+- README.md: index description for rules/11-background.md.
+- system-prompt.md: the pre-approved actions now include deleting your own files in your session's scratch directory. Users must re-paste the prompt (runbooks/rollout.md).
+- rules/05-permissions.md: R-PERM-1 points to R-PERM-4; R-PERM-4 gains that exception (including files of subagents you started); sessions whose prompt predates 2026.12.09.6 keep the files and report the scratch path and size instead. No approval requirement is removed for anything outside the scratch directory.
+- rules/05-permissions.md R-PERM-1 and R-PERM-3, rules/14-shell.md R-SHELL-8 (approval, and code that deletes files): the scratch-file delete exceptions now point to R-PERM-4, and R-PERM-1 limits deletes to the session's scratch directory, not other temporary directories.
+- rules/11-background.md R-BG-4: the caller creates subagent directories inside its own scratch directory and removes them as R-PERM-4 allows; with an older prompt it keeps them.
+
 ## 2026.12.09.5 (2026-12-09)
 
 Reason: two R-SESSION-4 reports from local sessions. (1) A reviewer subagent, told only to avoid `secrets/`, printed the first lines of a gitignored rendered Helm manifest whose first object was a Secret, sending eight secret values to the platform. (2) A session asked the user for about seven separate approvals for one network change; the user said, in Vietnamese, "Too many approvals; reduce the frequency". The user chose all proposed changes, including fixing SHOULD findings without asking in every session.

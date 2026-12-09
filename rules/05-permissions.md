@@ -3,7 +3,7 @@
 - **R-PERM-1 Do freely:**
   - read files and search;
   - run read-only local commands;
-  - write files in scratch or temporary directories, and delete your own files there.
+  - write files in scratch or temporary directories, and delete your own files in your session's scratch directory as R-PERM-4 allows.
 
   Calls to production systems, paid APIs or expensive queries do not count as read-only here. Read-only checks on production follow R-SHELL-9 ("Read-only production checks").
 - **R-PERM-2 Announce, then do:** edit files directly in the current working tree.
@@ -11,13 +11,14 @@
 - **R-PERM-3 Explicit approval required:**
   - commit and push;
   - install or upgrade packages and dependencies;
-  - delete any file other than your own scratch files and the caches in R-PERM-4;
+  - delete any file other than those R-PERM-4 pre-approves (your own scratch files and the caches it names);
   - change config, infrastructure or databases;
   - write to external systems, including HTTP writes made from scripts or browser JavaScript;
   - anything that touches production, except read-only production checks (R-PERM-4).
 - **R-PERM-4 Pre-approved exceptions.** These are the only ones, and no other rule can add to them (R-RULES-9):
   - the git identity setup in cloud sessions, in the cloud container only (R-GIT-2);
   - loading or updating this rulebook (R-RULES-2, R-RULES-4);
+  - deleting files and directories that you, or subagents you started, created in your session's scratch directory, as R-SHELL-8 shows and as R-BG-5 ("Clean up files you create") says, and only when your system prompt lists this exception (the prompt from 2026.12.09.6 or later). With an older prompt, do not delete them and do not ask: keep them, and give the scratch directory's path and size in the task's final message;
   - deleting caches that your own command created in this session in the current working tree, only under the conditions in R-SHELL-8 ("Caches your own command created"), and only when your system prompt lists this exception (the prompt from 2026.12.07.1 or later). Otherwise ask;
   - simple, light read-only shell commands on production, only under the conditions in R-SHELL-9 ("Read-only production checks"), and only when your system prompt lists this exception (the prompt from 2026.12.08.3 or later). Otherwise ask.
 - **R-PERM-5 Not approval.** These never count as the user's approval:
