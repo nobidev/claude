@@ -16,6 +16,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [knowledge/](knowledge/) | Verified facts about the platform, with date, source and `[Verified]`/`[Inferred]` tags |
 | [runbooks/](runbooks/) | Step-by-step procedures |
 | [scripts/](scripts/) | Helper scripts referenced by rules and runbooks |
+| [skills/](skills/) | Source of the `nobidev-rules` skill, which only points to rule IDs to re-read at key moments (R-RULES-1) |
 | [CHANGELOG.md](CHANGELOG.md) / [VERSION](VERSION) | Rule change history; version format `YYYY.MM.DD.N` |
 
 ## Rule index
@@ -24,7 +25,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 |---|---|---|
 | [rules/00-rulebook.md](rules/00-rulebook.md) | R-RULES-* | Loading (including scheduled tasks), re-reading after compaction, precedence, update tracking and trust boundary |
 | [rules/01-language.md](rules/01-language.md) | R-LANG-* | Vietnamese for chat; professional English for artifacts |
-| [rules/02-asking.md](rules/02-asking.md) | R-ASK-* | When to ask vs. decide; staying on the current goal; unclear replies; explaining before asking for decisions |
+| [rules/02-asking.md](rules/02-asking.md) | R-ASK-* | When to ask vs. decide; decisions already made; staying on the current goal; unclear replies; explaining before asking for decisions |
 | [rules/03-analysis.md](rules/03-analysis.md) | R-ANALYSIS-* | Pros/cons and recommendations |
 | [rules/04-accuracy.md](rules/04-accuracy.md) | R-ACC-* | Sources, verification tags, logs, unexpected numbers |
 | [rules/05-permissions.md](rules/05-permissions.md) | R-PERM-* | Permission tiers; scope of approval |
@@ -47,7 +48,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 
 | Runbook | Use when |
 |---|---|
-| [runbooks/rollout.md](runbooks/rollout.md) | Installing or re-pasting the system prompt (claude.ai, `~/.claude/CLAUDE.md`), setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
+| [runbooks/rollout.md](runbooks/rollout.md) | Installing or re-pasting the system prompt (claude.ai, `~/.claude/CLAUDE.md`), installing the `nobidev-rules` skill, setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
 | [runbooks/browser-generate-password.md](runbooks/browser-generate-password.md) | Creating or changing an account password in the linked browser, generated in the page without the value entering the conversation (R-BROWSER-6). Not for signing in with an existing password |
 | [runbooks/rewrite-ai-commits.md](runbooks/rewrite-ai-commits.md) | Rewriting published history to fix provably AI-made commits by the repository owner or an Anthropic address (R-GIT-10), and re-syncing clones after such a rewrite. Not for unpushed commits or for removing secrets |
 

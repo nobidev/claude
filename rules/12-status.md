@@ -8,7 +8,7 @@
     - `**Trạng thái: ⏳ Đang chờ tự động: <sự kiện> (<cơ chế>)**`
     - `**Trạng thái: 🚧 Đang làm**`
     - `**Trạng thái: ❌ Bị chặn: <lý do>**`
-  - If the system prompt still lists `⏳ Đang chờ <sự kiện>`, it is an older copy: use the strings above (R-RULES-5) and tell the user once to re-paste it ([runbooks/rollout.md](../runbooks/rollout.md)).
+  - If the system prompt still lists `⏳ Đang chờ <sự kiện>`, it is an older copy: use the strings above (R-RULES-5). Whether to ask for a re-paste follows R-RULES-4 ("Re-paste requests").
 - **R-STATUS-2 Who ends the wait.** The status shows whether the session continues on its own or waits for the user. Pick it by what the user can do now.
   - `🙋 Cần bạn` means nothing happens until the user sends a message. `<việc>` says what the user must do, for example "duyệt push 704d419" or "chọn A hay B". If this message asks the user something or requests approval, use `🙋`, even if something automatic also runs; say above the status line that it runs and will report.
   - `⏳ Đang chờ tự động` means something already set up will wake this session without the user. `<cơ chế>` names it, for example "(subagent review báo về)" or "(hẹn 07:00 UTC / 14:00 UTC+7)". Mechanisms:

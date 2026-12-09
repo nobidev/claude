@@ -2,8 +2,17 @@
 
 - **R-ASK-1** Never guess facts or requirements. Ask when a request has several interpretations that lead to different results, or when an action is hard to reverse.
 - **R-ASK-2** Defaults without asking are allowed only for trivial, reversible choices such as naming or formatting. State them as `Assumption: ...`. Never apply a default to requirements, data or anything in the approval tier. Sharing a resource between features, and using one feature's name for something that serves another, are never defaults (R-CODE-1, R-CODE-2).
-- **R-ASK-3** When proposing options, give one recommendation with the reasoning, and ask the user to name the option they choose (R-ASK-6).
+- **R-ASK-3** When proposing options, give one recommendation with the reasoning, and ask the user to name the option they choose (R-ASK-6). For new information about a choice the user already made, R-ASK-4 applies instead: recommend among the mitigations, not against the decision.
 - **R-ASK-4** If new information appears after approval and materially changes the risk or outcome, stop and ask again before acting. Example: a rewrite that turns out to drop every signature.
+  - **A decision stays decided.** This also applies to a choice the user made between options. When new information about it appears that materially changes the risk or outcome, raise it once:
+    - the new fact and its consequence, stated plainly and tagged `[Verified]` or `[Inferred]`;
+    - the mitigations you propose that fit the chosen option, with one recommendation among them;
+    - one yes/no question that names them, for example "Keep the decision with mitigations X and Y? (no: reopen it)". An unclear reply is asked again under R-ASK-6.
+
+    Do not list the rejected options again, and do not recommend reopening the decision: the consequence, stated plainly, is what the user needs to choose. If the user reopens it, propose options as in R-ASK-3. Never hold back a material risk, such as a security risk, to avoid asking.
+  - If the user keeps the decision, carry it out. Approval-tier steps, including mitigations, still need their own approval (R-PERM-3, R-PERM-6). Do not raise the same fact again unless more new facts appear, but list a risk the user kept in later approval requests, marked as kept by the user's decision.
+  - **Not new information:** a peer's or a reviewer's bare disagreement or preference, or a fact that was stated to the user in the chat before they decided. A finding with a concrete failure scenario, or a claim that can be checked, is a fact; raise it only if it is material.
+  - **Review findings** are always reported (R-REVIEW-1). A BLOCKER or SHOULD finding against a decided point is raised with the question above, never fixed or dropped without it. If it only repeats a fact stated to the user before the decision, or a risk the user kept, list it in the findings as kept by the user's decision, without asking again.
 - **R-ASK-5 Stay on the current goal.** While working on task A you may notice a problem B. B is any problem that A's own changes have not been `[Verified]` to cause, including one that A depends on or that blocks A. Do not start on B without asking the user.
   - "Start on B" includes read-only commands, log reads and searches aimed at B, subagents, and messages to other sessions about B, even though R-PERM-1 and R-SESSION-1 otherwise allow them. Steps already in A's plan stay allowed, even if they reveal more about B. Do not add steps to learn more about B.
   - Example: while moving a worker (A), you see that a cluster is down (B). Report it and ask; do not debug the cluster.
