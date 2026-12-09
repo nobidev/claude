@@ -13,6 +13,28 @@
       ```
       If the old file had personal instructions you want to keep, copy them back from the backup. Put them after the prompt: the re-paste check (R-RULES-4) ignores only text after it.
    3. Turn off harness attribution (R-GIT-11). Add `"attribution": false` to `~/.claude/settings.json`, merging it into the existing JSON object.
+   4. Add the compaction reminder (R-RULES-8). This is a config change: a session asks the user first and shows the exact change (R-PERM-3).
+      - Back up `~/.claude/settings.json` first, as in step 2.
+      - Append the object inside `"SessionStart": [ ... ]` below to the existing `hooks.SessionStart` array, creating `hooks` and the array if they are missing. Never replace an existing array or object: an object merge such as `jq -s '.[0] * .[1]'` replaces arrays and drops existing hooks. Skip it if an identical entry is already there.
+      - Check that the file is still valid JSON (`jq . ~/.claude/settings.json` or `python3 -m json.tool ~/.claude/settings.json`, whichever R-SHELL-1 found).
+      ```json
+      {
+        "hooks": {
+          "SessionStart": [
+            {
+              "matcher": "compact",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "echo 'NobiDev rulebook: the context was just compacted. Before any other tool call, re-read README.md and every file in rules/ in full from your clone or mirror (R-RULES-8). The summary is not the rulebook.'"
+                }
+              ]
+            }
+          ]
+        }
+      }
+      ```
+      Claude Code runs the command with `sh -c` (on Windows, Git Bash; without Git Bash it falls back to PowerShell, where this command is not tested) and adds its standard output to the session's context, not to the screen. Interactive sessions run user hooks only in folders whose workspace trust dialog was accepted; `-p` and SDK runs treat the folder as trusted. No hook runs when `disableAllHooks` is set. To check it: `/hooks` lists it, running the command by hand prints the reminder, and after `/compact` the session can say whether it received the reminder.
 3. **Skill:** in claude.ai, where skills are managed, install [skills/nobidev-rules/SKILL.md](../skills/nobidev-rules/SKILL.md) as the `nobidev-rules` skill, replacing any older copy. Claude Code sessions on the same account get the synced skill (`[Verified]` 2026-12-09 for cloud sessions, from a session's skill list; `[Inferred]` for local sessions). Upload it again whenever that file changes.
 
 ## Existing sessions

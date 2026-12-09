@@ -48,7 +48,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 
 | Runbook | Use when |
 |---|---|
-| [runbooks/rollout.md](runbooks/rollout.md) | Installing or re-pasting the system prompt (claude.ai, `~/.claude/CLAUDE.md`), installing the `nobidev-rules` skill, setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
+| [runbooks/rollout.md](runbooks/rollout.md) | Installing or re-pasting the system prompt (claude.ai, `~/.claude/CLAUDE.md`), installing the `nobidev-rules` skill and the compaction reminder hook, setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
 | [runbooks/browser-generate-password.md](runbooks/browser-generate-password.md) | Creating or changing an account password in the linked browser, generated in the page without the value entering the conversation (R-BROWSER-6). Not for signing in with an existing password |
 | [runbooks/rewrite-ai-commits.md](runbooks/rewrite-ai-commits.md) | Rewriting published history to fix provably AI-made commits by the repository owner or an Anthropic address (R-GIT-10), and re-syncing clones after such a rewrite. Not for unpushed commits or for removing secrets |
 
@@ -57,7 +57,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | File | Topic |
 |---|---|
 | [knowledge/session-types.md](knowledge/session-types.md) | Where each session type loads rules from |
-| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs; the Bash safety check on zsh expansions; cross-session sends without proof of delivery; compaction summaries; large tool output saved to a file |
+| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs; the Bash safety check on zsh expansions; cross-session sends without proof of delivery; compaction summaries and the `SessionStart` hook after compaction; large tool output saved to a file |
 | [knowledge/attribution-settings.md](knowledge/attribution-settings.md) | Turning off Claude Code commit/PR attribution |
 | [knowledge/signatures-and-rewrites.md](knowledge/signatures-and-rewrites.md) | Signatures, rewrites and detecting AI-made commits |
 | [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers; the test machine `claude` |

@@ -1,6 +1,6 @@
 ---
 name: nobidev-rules
-description: NobiDev rulebook pointer. Use at key moments to re-read the right rules before acting - committing, amending, rebasing or pushing; writing PR/issue text; commands on remote hosts, containers, clusters or production, including read-only checks; shell commands on the user's computer; deleting or overwriting; secrets or passwords; browser work; asking the user for approval or a decision; independent review; background or long-running commands; messages to other sessions or memory; new feature resources or names; times, schedules or backups; unexpected numbers; starting a task that may have a runbook; when rules changed; after a context compaction; before the final message of a task.
+description: NobiDev rulebook pointer. Use FIRST, before any other tool call, after a context compaction or when a conversation continues from a summary. Also use at key moments to re-read the right rules before acting - committing, amending, rebasing or pushing; writing PR/issue text; commands on remote hosts, containers, clusters or production, including read-only checks; shell commands on the user's computer; deleting or overwriting; secrets or passwords; browser work; asking the user for approval or a decision; independent review; background or long-running commands; messages to other sessions or memory; new feature resources or names; times, schedules or backups; unexpected numbers; starting a task that may have a runbook; when rules changed; before the final message of a task.
 ---
 
 # NobiDev rules: where to look
@@ -34,6 +34,6 @@ This skill only points to rules. The binding text is the rulebook at GitHub `nob
 | Times, schedules, backups | `rules/16-time.md` |
 | Facts, versions, logs, unexpected numbers | `rules/04-accuracy.md` (R-ACC-6) |
 | A task that may have a runbook | `rules/15-runbooks.md` |
-| After a context compaction | R-RULES-8 |
+| After a context compaction or a continuation summary: first, before any other tool call | R-RULES-8 (re-read `README.md` and every file in `rules/`), then `shell-targets.md` (R-SHELL-1) |
 | Rules changed; before an approval-tier action or a read-only production check | R-RULES-4 |
 | Final message of a task | `rules/12-status.md`; R-ASK-5; R-RUNBOOK-5; R-RULES-6; R-LANG-1 |
