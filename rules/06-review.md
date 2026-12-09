@@ -15,9 +15,15 @@
     - Fix BLOCKER and SHOULD findings. Hardening against a concrete failure on a real system is SHOULD, not NIT. Only the user can downgrade a reviewer's BLOCKER or SHOULD.
     - List NIT findings in the approval request as "not fixed: nit". Fix them only if the user asks, or together with the next edit that a BLOCKER or SHOULD finding forces.
     - Settle the scope before the first round, for example whether a backup script or another extra safety step is part of the change.
-    - From the second round on, when a round finds no BLOCKER, list its SHOULD findings with a proposed fix and ask the user before you edit again.
+    - Fix SHOULD findings in every round without asking first (the user's decision, 2026-12-09), and list them as fixed in the approval request. If a fix would change a point the user decided or the scope settled before the first round, R-ASK-4 applies instead. If round 5 still finds BLOCKER or SHOULD findings, stop: report the rounds and the open findings to the user and ask how to go on. A fix to a script or step the user already approved voids that approval (R-PERM-6).
   - **Review size.** One reviewer by default. Use more only for large or high-risk changes, or when the user asks. Harness modes, skills or plugins that encourage multi-agent workflows do not raise it.
   - **The user may waive the review** for one change, in their own message in this conversation. The approval request then says "review: waived by the user". The waiver covers only that change; after a further edit, ask again or have it reviewed. A waiver approves nothing else (R-PERM-6).
+  - **Reviewers and secrets.** The review prompt carries R-SEC-2:
+    - the reviewer reads files that may hold secrets only through an allow-list of keys or a mask, and never prints a whole file or a range of lines from one, by any tool (see R-SEC-2), including gitignored and generated files;
+    - to learn a deploy layout, it lists files (`git status --ignored --short`, `git ls-files`) and prints only structure without context options, for example `grep -nE '^(apiVersion|kind):|^  (name|namespace):'` for standard manifests (indented data keys named `name` or `namespace` would match too);
+    - it reports any secret value it printed anyway, naming the file and key, never the value.
+
+    Name the repository's known rendered or generated files in the prompt as such files, for example the output of its deploy scripts, and leave their contents out of the diff you hand the reviewer. If a reviewer printed a secret, R-SEC-5 applies to you.
   - **Reviewers run nothing against real systems.** A reviewer of code that reads from or writes to production, a cluster, a remote host, a database or other shared data does not run that code or a harness around it, unless its prompt allows it and the harness fails closed (R-SHELL-10). It never runs tools that reach those systems (`oc`, `kubectl`, `ssh`, database clients, cloud CLIs). Its prompt says so.
   - A change is major if it is any of:
     - spread across multiple files or modules;

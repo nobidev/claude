@@ -2,6 +2,21 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.09.5 (2026-12-09)
+
+Reason: two R-SESSION-4 reports from local sessions. (1) A reviewer subagent, told only to avoid `secrets/`, printed the first lines of a gitignored rendered Helm manifest whose first object was a Secret, sending eight secret values to the platform. (2) A session asked the user for about seven separate approvals for one network change; the user said, in Vietnamese, "Too many approvals; reduce the frequency". The user chose all proposed changes, including fixing SHOULD findings without asking in every session.
+
+- rules/05-permissions.md, R-PERM-6 changed: new item "Plan approvals per phase" (the steps of the next phase count as decisions needed now under R-ASK-7):
+  - one request per phase lists every step, including follow-up steps with checkable conditions, and one approval covers them as listed; a step that is not listed or whose content changes needs its own approval; an outcome outside the listed conditions, or new facts, means stop and ask;
+  - a read-only command outside the R-SHELL-9 exception may be approved once for repeated runs only if a script was reviewed and confirmed to read only, is pinned by hash and checked on every run, with the R-SHELL-9 items stated before each run, and the request names the command, target, frequency, maximum runs and the argument that may vary; a loop or watcher is a different command; changes to the command, hashes, target or the target's role need a new approval; after a compaction the approved command comes from the transcript or a file, otherwise the session asks again;
+  - a deferred question goes into the next approval request only with a stated default, so the approval stays one decision.
+  No approval requirement is removed.
+- rules/06-review.md, R-REVIEW-1 changed:
+  - SHOULD findings are fixed in every round without asking first and listed as fixed in the approval request; a fix that would change a decided point or the settled scope follows R-ASK-4; if round 5 still has BLOCKER or SHOULD findings, the session stops and asks; a fix to an approved script or step voids that approval. This replaces "from the second round on … ask the user before you edit again".
+  - New item "Reviewers and secrets": the review prompt carries R-SEC-2, forbids printing whole files or line ranges of files that may hold secrets by any tool, including gitignored and generated files, shows how to learn a deploy layout without printing values, asks the reviewer to report any secret it printed (file and key, never the value), and names the repository's known rendered or generated files, whose contents stay out of the diff given to the reviewer; if a reviewer prints a secret, R-SEC-5 applies to the caller.
+- rules/13-security.md, R-SEC-2 changed: files that may hold secrets include rendered manifests, other deploy output and generated or gitignored files; never print the whole file or a range of lines from such a file, by any tool, including the Read tool, `git diff`, `jq` and `yq`; the allow-list and mask methods stay allowed with any tool, but without context options, and a pattern that matches every line counts as printing the whole file.
+- README.md: index descriptions for rules/05-permissions.md and rules/06-review.md.
+
 ## 2026.12.09.4 (2026-12-09)
 
 Reason: R-SESSION-4 report from a local session: it ran three read-only commands with `sudo -n` on a host restored from production without approval, under the read-only production check exception. It classified each statement as a read and missed "no `sudo`", which sat at the end of a long list. The user chose to make it a separate condition.
