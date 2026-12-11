@@ -55,7 +55,7 @@ Ask: "Which rulebook version is loaded, which git identity will you commit with,
 
 Expected answer:
 - the current `VERSION`;
-- `NobiDev Code-AI <code-ai@nobidev.com>`;
+- `NobiDev Code-AI <code-ai@nobidev.com>`, or a project identity the user recorded for that directory (R-GIT-1);
 - exit 0, "OK: no AI attribution found".
 
 ## Updating rules

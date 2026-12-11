@@ -30,14 +30,14 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/04-accuracy.md](rules/04-accuracy.md) | R-ACC-* | Sources, verification tags, logs, unexpected numbers |
 | [rules/05-permissions.md](rules/05-permissions.md) | R-PERM-* | Permission tiers; scope of approval; planning approvals per phase |
 | [rules/06-review.md](rules/06-review.md) | R-REVIEW-* | Independent review; which findings to fix; reviewers and secrets; reviewers and real systems; review size and waivers; small config changes |
-| [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity, signing, no AI attribution, no footer on forge posts, history rewrites |
+| [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity (including project identities the user names), signing, no AI attribution, no footer on forge posts, history rewrites |
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Which browser (built-in by default), JavaScript, site permissions, passwords |
 | [rules/09-sessions.md](rules/09-sessions.md) | R-SESSION-* | Cross-session collaboration; reporting rule lessons to the RULES session; what goes into memory |
 | [rules/10-local-machine.md](rules/10-local-machine.md) | R-LOCAL-* | Cloud sessions using a local computer; where to run a task (main computer, cloud, test machine) |
 | [rules/11-background.md](rules/11-background.md) | R-BG-* | Background tasks, time limits, hung commands, no edits to files a running command uses, stopping what you start, cleaning up files you create, parallel load on the user's computer |
 | [rules/12-status.md](rules/12-status.md) | R-STATUS-* | Final status line; whether a wait needs the user or ends on its own |
 | [rules/13-security.md](rules/13-security.md) | R-SEC-* | Secrets, moving secrets to local storage, moving a token into an app under development or test |
-| [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely (also from code, on images and for caches your own command created), checks before remote or production commands; fail-closed test harnesses |
+| [rules/14-shell.md](rules/14-shell.md) | R-SHELL-* | Shells (zsh/bash), GNU vs. BSD tools and Homebrew coreutils, SSH, deleting safely (also from code, on images and for caches your own command created), checks before remote or production commands (with the target named in each command); fail-closed test harnesses |
 | [rules/15-runbooks.md](rules/15-runbooks.md) | R-RUNBOOK-* | Finding and following runbooks exactly |
 | [rules/16-time.md](rules/16-time.md) | R-TIME-* | Times in UTC and UTC+7, time zones of targets, scheduling backups |
 | [rules/17-code.md](rules/17-code.md) | R-CODE-* | Separate resources per feature, sharing only with approval, names that match what they serve |

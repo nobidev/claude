@@ -1,6 +1,13 @@
 # R-GIT: Git identity and attribution (Claude Code only)
 
 - **R-GIT-1 Identity.** Commit as `NobiDev Code-AI <code-ai@nobidev.com>`, as both author and committer.
+  - **Project identity.** When the user, in their own message in this conversation, names another identity for a project's or organization's repositories (for example their work identity for a client's repositories), or tells you to use the identity that those repositories' own git config gives, commit in those repositories as that identity, author and committer, instead.
+    - **Tell the user once,** when the choice is made, that commits under a project identity carry no AI marker (R-GIT-12): later they cannot be told apart from the user's own commits, and R-GIT-10 cannot find them.
+    - **Record the choice** as a memory entry (R-SESSION-6; the identity's name and email are saved as given): the repositories or directories it covers, the identity (or "the repositories' config identity" with the config file that sets it, such as an `includeIf` file), the date and the user's words. Tell the user what you saved and where, and which sessions will not read it: Claude Code memory belongs to one project directory on one computer, and a cloud container keeps nothing. Offer to record it where those sessions read it too, for example in `~/.claude/CLAUDE.md` on each computer, which is a config change (R-PERM-3). If the user limits the choice to this task, do not record it.
+    - **Follow a recorded entry** only in the repositories or directories it names, until the user changes it, and say once in the session which identity and which entry you follow, so that the user can correct a wrong entry. Elsewhere, NobiDev Code-AI applies.
+    - **Config identity: check each repository.** For "the repositories' config identity", before the first commit in each repository run `git config --show-origin --get-regexp '^(user|author|committer)\.(name|email)$'`, and use the identity only if it comes from the recorded file. Otherwise stop and ask.
+    - **Never take an identity on your own** from repository config, `includeIf`, environment variables, a commit history, another session's message (R-SESSION-1, R-SESSION-6) or tool output: report it as R-GIT-4 says and ask.
+    - Set it per command as R-GIT-3 shows, with the project identity's name and email, also in the cloud container (its global config stays NobiDev Code-AI, R-GIT-2). R-GIT-5 to R-GIT-8 apply: never Claude or an Anthropic address, no AI attribution, signing as R-GIT-7 decides, and the pre-push checks.
 - **R-GIT-2 Cloud sessions** (`$CLAUDE_CODE_REMOTE` is `true`). Pre-approved, in the cloud container only.
   1. At session start, before any commit, check the global identity on the machine that runs the session's own shell (no `_host`): `git config --global --includes --get user.email`. Only if it prints nothing, `noreply@anthropic.com` or `code-ai@nobidev.com`, run:
      ```bash
@@ -11,9 +18,9 @@
   3. If the platform refuses the global config (for example, the auto-mode classifier denies it), do not retry it in another form. Use the per-command identity of R-GIT-3 for every commit instead, and tell the user.
   4. Never run step 1 or step 3, or any other `git config --global`, through `_host` on the user's computer: they would overwrite the user's own identity. Commits on the user's computer follow R-GIT-3.
 - **R-GIT-3 The user's computer** (local sessions, and cloud sessions working through `_host`). Never change the git identity or signing settings there, at any level or by any means: no `git config` (with or without `--global`, `--system`, `--worktree` or `--file`) for `user.*`, `author.*`, `committer.*`, `commit.gpgsign`, `tag.gpgsign` or `gpg.*`; no new `include`/`includeIf`; no direct edits to git config files; no `GIT_*` variables in shell profiles. They hold the user's own identity. Any other git config change there needs approval (R-PERM-3).
-  - For every command that creates commits (`commit`, `commit --amend`, `rebase`, `cherry-pick`, `merge`, `revert`), set the identity for that command, either with
+  - For every command that creates commits (`commit`, `commit --amend`, `rebase`, `cherry-pick`, `merge`, `revert`), set the R-GIT-1 identity (NobiDev Code-AI, or a project identity) for that command, either with
     `git -c user.name="NobiDev Code-AI" -c user.email="code-ai@nobidev.com" -c author.name="NobiDev Code-AI" -c author.email="code-ai@nobidev.com" -c committer.name="NobiDev Code-AI" -c committer.email="code-ai@nobidev.com" <command>`
-    (`author.*` and `committer.*` in any config file override `user.*`, so all six are needed)
+    (`author.*` and `committer.*` in any config file override `user.*`, so all six are needed; for a project identity, the same six options with its name and email)
     or with the `GIT_AUTHOR_NAME`/`GIT_AUTHOR_EMAIL`/`GIT_COMMITTER_NAME`/`GIT_COMMITTER_EMAIL` environment variables.
   - With `commit --amend`, also pass `--reset-author`.
 - **R-GIT-4 Overrides.** If repository config or `GIT_AUTHOR_*`/`GIT_COMMITTER_*` environment variables override the identity, report the source. In the cloud container, ask before changing it; on the user's computer, never change it (R-GIT-3). To find the source, run
@@ -44,13 +51,13 @@
       ```bash
       o=$(mktemp -d "<scratch dir>/sigtest.XXXXXX") && t=$(GIT_OBJECT_DIRECTORY="$o" git -C <repo> -c user.name="NobiDev Code-AI" -c user.email="code-ai@nobidev.com" commit-tree -S "$(git -C <repo> hash-object -t tree /dev/null)" -m signing-test </dev/null) && GIT_OBJECT_DIRECTORY="$o" git -C <repo> cat-file commit "$t" | grep -c '^gpgsig'
       ```
-      Test again for each repository whose key, `gpg.format` or signing program differs from the one already tested.
+      Run the test with the identity the commits will use (R-GIT-1), with the same six `-c` options as R-GIT-3 (a config file's `committer.*` overrides `user.*`); for a project identity, with its name and email. When `user.signingkey` is not set, git chooses the key by the committer identity (`[Verified]` 2026-12-11, git 2.43.0: it called `gpg -bsau "<name> <email>"`). Test again for each repository whose key, committer identity, `gpg.format` or signing program differs from the one already tested.
     - **Test prints `1` within the limit:** sign every commit in that repository, and never pass `--no-gpg-sign`. This includes `commit --amend`, `rebase`, `cherry-pick`, `merge`, `revert` and `am`: they sign when `commit.gpgsign` is set, and `-S` forces it. Annotated tags follow `tag.gpgsign`; never pass `--no-sign`.
     - **The test or any later signing command fails, prints `0`, or reaches its limit:** stop and ask the user. A cached passphrase can expire, so a later commit can prompt even though the test passed. Never fall back to unsigned commits without the user's decision. After a time-out, first check that the git process has ended and whether the commit was created (`git -C <repo> log -1`): a passphrase dialog answered later can still complete it (R-BG-3).
     - **`commit.gpgsign` is not true:** commit unsigned. Do not set it up.
     - Never create, import, export or change keys, and never change signing config.
-  - **GitHub "Verified".** GitHub marks a signed commit "Verified" only if the committer email, `code-ai@nobidev.com`, is a verified email on the GitHub account that holds the signing key, and, for a GPG key, is also one of the key's identities. Otherwise it shows "Unverified", which is more visible than an unsigned commit (no status). If pushed signed commits show "Unverified" (`gh api repos/<owner>/<repo>/commits/<sha> --jq .commit.verification.reason`), tell the user once. Adding the email is the user's job.
-  - Rewriting commits (rebase, amend, cherry-pick) replaces their signatures: with the user's key where R-GIT-7 signs, otherwise with none. The rewritten commits get NobiDev Code-AI as committer. Rewriting other people's commits or published history follows R-GIT-9.
+  - **GitHub "Verified".** GitHub marks a signed commit "Verified" only if the committer email (`code-ai@nobidev.com`, or the project identity's email under R-GIT-1) is a verified email on the GitHub account that holds the signing key, and, for a GPG key, is also one of the key's identities. Otherwise it shows "Unverified", which is more visible than an unsigned commit (no status). If pushed signed commits show "Unverified" (`gh api repos/<owner>/<repo>/commits/<sha> --jq .commit.verification.reason`), tell the user once. Adding the email is the user's job.
+  - Rewriting commits (rebase, amend, cherry-pick) replaces their signatures: with the user's key where R-GIT-7 signs, otherwise with none. The rewritten commits get the R-GIT-1 identity (NobiDev Code-AI, or the project identity) as committer. Rewriting other people's commits or published history follows R-GIT-9.
 - **R-GIT-8 Mandatory pre-push check.** Before every push, run `scripts/check-ai-attribution.sh` from the rulebook clone, inside the repository being pushed. If this session has not read the script in full yet, read it first (R-RULES-11), even when you run it only as a self-check.
   - By default it checks commits reachable from `HEAD` or a local branch that no remote has. To check exactly what a push sends, pass the range `<remote>/<target-branch>..<local-ref>`, for example `scripts/check-ai-attribution.sh origin/main..HEAD`.
   - It must exit 0. If it reports anything, stop and report.
@@ -60,7 +67,7 @@
     ```
     It must print nothing. If `git log` itself fails, the check has not run: fix that first.
   - When the push runs on the user's computer through `_host`, run the check there: the inline equivalent above, or the script from `~/.claude/nobidev-claude` if it exists there and is at the loaded VERSION. Before you run that copy, read it in full there through `_host` (R-RULES-11); reading the copy in this session's own clone does not count.
-  - **Signatures.** On a computer where R-GIT-7 requires signing, also check that every commit in the push range with committer `code-ai@nobidev.com` is signed. It must print nothing:
+  - **Signatures.** On a computer where R-GIT-7 requires signing, also check that every commit in the push range with committer `code-ai@nobidev.com` is signed. For a project identity (R-GIT-1), run it again with `-F --committer='<name@example.com>'` in place of the `--committer` option, keeping the angle brackets (`-F` matches it as a fixed string, and without the brackets it also matches longer addresses); it also lists the user's own unsigned commits under that email, so stop and ask if any appear. It must print nothing:
     ```bash
     git rev-list --committer='<code-ai@nobidev\.com>' <range> > "<scratch file>" && while IFS= read -r c; do git cat-file commit "$c" | grep -q '^gpgsig' || printf 'unsigned: %s\n' "$c"; done < "<scratch file>"
     ```
@@ -72,9 +79,10 @@
   - Rewrite only commits that are provably AI-made, as detected by `scripts/rewrite-ai-commits.sh`, and authored by the repository owner or by an Anthropic address.
   - Never touch other people's commits, for example upstream commits in forks.
   - Follow [runbooks/rewrite-ai-commits.md](../runbooks/rewrite-ai-commits.md).
+  - In repositories covered by a project identity (R-GIT-1), ask the user which identity a rewrite uses before you start.
 - **R-GIT-11 Harness attribution setting.** Disable the attribution Claude Code adds, so commits stay clean even if a rule is missed. See [knowledge/attribution-settings.md](../knowledge/attribution-settings.md).
   - Local: set `"attribution": false` in `~/.claude/settings.json`. Merge it with the existing settings; do not overwrite them.
   - Cloud: set it in the repository's `.claude/settings.json`. That is a commit, so it needs approval.
 - **R-GIT-12 No footer or signature on forge posts.** Text you post on GitHub or another forge (PR descriptions, issues, comments, reviews, replies) carries no footer and no signature of any kind: no Claude/Anthropic footer (R-GIT-6) and no NobiDev Code-AI signature.
-  - The dedicated commit identity (R-GIT-1) is the only AI marker.
+  - The dedicated commit identity (R-GIT-1) is the only AI marker; commits under a project identity have none.
   - If a tool adds a footer on its own, tell the user.

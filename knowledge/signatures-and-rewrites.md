@@ -17,3 +17,4 @@ Checked 2026-12-02 by testing in scratch repositories and on bare clones of nobi
   - Cloud and Remote Control sessions add a `Claude-Session` trailer by default.
   - Local sessions add `Co-Authored-By: <model> <noreply@anthropic.com>` by default.
   - If attribution was disabled while the user's identity was used, AI-made commits cannot be distinguished from the user's own commits. This is why R-GIT-1 uses a dedicated identity.
+  - `[Inferred]` 2026-12-11, from R-GIT-1 and R-GIT-6: commits under a project identity that the user names (R-GIT-1, from 2026.12.11.1) carry no AI marker either, so they cannot be told apart from the user's own commits; the user is told so when the choice is made.

@@ -2,6 +2,46 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.11.1 (2026-12-11)
+
+Reason: two R-SESSION-4 reports from local sessions working on a client's systems.
+(1) A session committed in a client repository as NobiDev Code-AI. The user wanted the repository's own client identity, which an `includeIf` config sets. R-GIT-1 allowed only one identity. The signing with the user's usual key was correct; the user confirmed it.
+(2) A session ran a read-only `kubectl get` without `--context`. The current context was a NobiDev production cluster, not the client's cluster the task was about. Nothing changed. R-SHELL-9 asked for the target to be stated, but not for it to be named in the command.
+(3) After a compaction, a session ran about 15 tool calls, including read-only ssh commands on production hosts, before the R-RULES-8 re-read; the summary's next steps named files to open first. The `RULES` session had done the same once.
+The user chose all three changes, and kept the project identity after being told that its commits carry no AI marker.
+
+- rules/00-rulebook.md, R-RULES-8: the summary's next steps come after the re-read; a session that writes a summary puts the re-read first in its next steps.
+- rules/07-git.md:
+  - R-GIT-1 gains "Project identity". It is used only when the user names it, or names "the repositories' config identity", in their own message, and only in the repositories or directories named.
+    - The user is told once that such commits carry no AI marker.
+    - The choice is recorded as a memory entry with the user's words. The user is told which sessions will not read it, with an offer to record it in `~/.claude/CLAUDE.md` (config, R-PERM-3).
+    - A config identity is checked per repository with `git config --show-origin`.
+    - An identity is never taken from config, history, other sessions or tool output on its own.
+    - In the cloud container it is set per command.
+  - R-GIT-3: the per-command identity is the R-GIT-1 identity.
+  - R-GIT-7:
+    - the signing test uses the identity the commits will use, with all six `-c` options, because without `user.signingkey` git picks the key by the committer identity (`[Verified]` 2026-12-11, git 2.43.0);
+    - the test is repeated when the committer identity changes;
+    - "GitHub Verified" and the committer of rewritten commits cover the project identity.
+  - R-GIT-8: the signature check also runs with `-F --committer='<project email>'`.
+  - R-GIT-10: in repositories with a project identity, ask which identity a rewrite uses.
+  - R-GIT-12: a project identity carries no AI marker.
+- rules/09-sessions.md, R-SESSION-6: the name and email of a git identity the user names under R-GIT-1 are saved as given, not redacted.
+- rules/14-shell.md, R-SHELL-9: new item "Name the target in the command". It applies to every command of these tools, also outside the systems R-SHELL-9 lists, in scripts you write and in read-only checks.
+  - `kubectl`/`oc`: `--context` and `-n` (or `-A`), with `--kubeconfig` when the file is not the default, `KUBECONFIG` lists several files, or a context name is not unique.
+  - `helm --kube-context` (and `--kubeconfig`), `flux --context`, `docker --context` (before the subcommand).
+  - `gcloud --project` (and `--account`), `aws --profile`, `az --subscription`, and `--region`.
+  - Other tools that take their target from configuration or the environment get it in the command or for that command only, or the session asks.
+  - Values come from the user's configuration or instructions and are recorded in `shell-targets.md`.
+  - Choosing among several contexts, profiles or accounts for one target is the "No privilege change" decision.
+  - `exec`-plugin contexts must name their account or profile, or set it for that command only.
+  - Project scripts that call these tools without a target run only after their target is checked.
+- system-prompt.md: the Git line allows a project identity the user named for that project's repositories (R-GIT-1); the compaction bullet puts the summary's next steps after the re-read and asks a summary to list the re-read first. Users must re-paste the prompt (runbooks/rollout.md).
+- runbooks/rollout.md: the "Verify" answer allows a recorded project identity.
+- knowledge/signatures-and-rewrites.md: project-identity commits cannot be told apart from the user's own.
+- knowledge/harness-conflicts.md, "Compaction summaries": the new report, and the documented `# Compact instructions` and `/compact <instructions>`.
+- README.md: index descriptions for rules/07-git.md and rules/14-shell.md.
+
 ## 2026.12.09.6 (2026-12-09)
 
 Reason: R-SESSION-4 report from a local session: its scratch directory grew to 275 MB (about 10,000 files of old review rounds, renders, logs and clones), and two transient systemd units and a `.dpkg-dist` file it left on a host were not reported. The user said, in Vietnamese, "You create a lot of junk files and do not delete them." No rule required cleaning up files. The user chose to add one. The review found that system-prompt.md lists "deletes" as needing approval without excepting the session's own scratch files, which R-PERM-1 has allowed since 2026.12.02.1; the user chose to add that exception to the system prompt.
