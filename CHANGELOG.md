@@ -2,6 +2,24 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.11.2 (2026-12-11)
+
+Reason: the user gave a new instruction (in Vietnamese): in a new repository, and preferably in any repository where only the AI works, work on `main`/`develop`. No rule chose the working branch; cloud sessions used the branch the harness names. The user chose: "AI-only" means every remote commit is NobiDev Code-AI's, except the user's root commit; `develop` when it exists, otherwise the default branch; a separate version after 2026.12.11.1.
+
+- rules/07-git.md: new R-GIT-13 "Working branch":
+  - the remote is the one the push goes to; with several remotes or none, the session asks;
+  - an AI-only repository is a remote with no branches, or one where every commit on all branches has NobiDev Code-AI as author and committer, except the user's root commit. A forge merge or squash makes a repository not AI-only, and so does a project identity (R-GIT-1);
+  - the check is a sequence of steps, each in its own call, without terminal prompts (`GIT_TERMINAL_PROMPT=0`): `git ls-remote --heads`, then a fetch of all branches (with unshallowing, without pruning) and a saved `git log` that must print `check-ran`, then a `grep -v` of the saved log, whose exit codes are explained;
+  - when a step fails or the check has not run, the repository does not count as AI-only; before a push, the session stops and asks;
+  - on an AI-only repository, commits go to `develop` if it exists, otherwise to the remote's default branch (from `git ls-remote --symref`), and to `main` on a remote with no branches, also when the cloud harness names another branch;
+  - other repositories use the branch the user names, then the harness branch, otherwise the session asks;
+  - the check is repeated in each task and before each push;
+  - the approval request names the branch, shows the check's output, and in the cloud says that the branch differs from the harness branch;
+  - a rejected push is reported, never retried in another form, rebased or forced;
+  - a branch switch on the user's computer needs approval (R-GIT-7).
+- knowledge/harness-conflicts.md, "Development branch": points to R-GIT-13; the header date is updated.
+- README.md: index description for rules/07-git.md.
+
 ## 2026.12.11.1 (2026-12-11)
 
 Reason: two R-SESSION-4 reports from local sessions working on a client's systems.
