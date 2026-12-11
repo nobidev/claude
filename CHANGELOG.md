@@ -2,6 +2,16 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.11.4 (2026-12-11)
+
+Reason: two R-SESSION-4 reports from local sessions (a session and its fork). (1) During read-only production checks, both sessions ran several reads in one tool call: a loop over hosts with `ssh`, and reads joined with `;`. (2) The fork acted on the summary's next steps after two compactions before the R-RULES-8 re-read; the compaction hook's reminder came only at a later turn. (3) The fork also ran `oc` reads without `--context` and did not compare the mirror's `VERSION` before them (R-SHELL-9, R-RULES-4); the rules already cover this, and the user chose no change. The user also asked (in Vietnamese) that a session ask once per session for permission to read and analyse, so that it can focus on the investigation instead of waiting for approval of each small item.
+
+- rules/05-permissions.md: new R-PERM-7 "Session read grant": once per session, one request names the targets, identities, kinds of reads and limits; once granted, reads of those kinds on those targets (including loops, read-only scripts and checkers, and MCP or connector reads) run without further approval until the session ends; every other condition of the R-SHELL-9 read-only checks still applies (loops and joined reads go in a script as R-SHELL-4 shows; no followers, port forwards or background jobs; no secret reads); scripts and the files they source are read and classified, and re-shown after each change; MCP and connector calls count as reads only when their documentation confirms it; never any write, secret, privilege change or target outside the grant; a target's role change ends the grant for it; the grant is recorded with the session ID in a scratch file, is taken after a compaction only from that file when the ID matches, and is never carried by memory, other sessions, forks or scheduled tasks. R-PERM-6 points to it from "Repeated read-only commands" and from the exact-commands bullet.
+- rules/14-shell.md, R-SHELL-9 "It is simple": comparing one value across several targets is one tool call per target (parallel calls allowed within R-BG-6); a loop or joined reads need approval, which a session read grant gives, and then go in a script (R-SHELL-4).
+- runbooks/rollout.md: the compaction hook's reminder also says to do the summary's next steps only after the re-read, even when the summary says the last message was already sent. Each computer's hook needs updating (step 4).
+- system-prompt.md: the session read grant (R-PERM-7). Re-paste required.
+- README.md: index description for rules/05-permissions.md.
+
 ## 2026.12.11.3 (2026-12-11)
 
 Reason: the user asked to fix the four review nits left open in 2026.12.11.2.

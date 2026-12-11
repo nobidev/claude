@@ -26,7 +26,7 @@
               "hooks": [
                 {
                   "type": "command",
-                  "command": "echo 'NobiDev rulebook: the context was just compacted. Before any other tool call, re-read README.md and every file in rules/ in full from your clone or mirror (R-RULES-8). The summary is not the rulebook.'"
+                  "command": "echo 'NobiDev rulebook: the context was just compacted. Before any other tool call, re-read README.md and every file in rules/ in full from your clone or mirror (R-RULES-8). The summary is not the rulebook. Do the next steps from the summary only after the re-read, even when the summary says the last message was already sent.'"
                 }
               ]
             }
