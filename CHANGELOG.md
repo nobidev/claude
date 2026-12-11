@@ -2,6 +2,16 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.11.3 (2026-12-11)
+
+Reason: the user asked to fix the four review nits left open in 2026.12.11.2.
+
+- rules/07-git.md, R-GIT-13:
+  - when the root commit's author counts as the user: an email the user named as theirs (in the conversation or a memory entry), or the GitHub `noreply` address of the user's own account, identified by a login the user named or by `gh api user` (login and ID); the repository's owner alone is not enough; otherwise the session asks;
+  - steps 1 and 2 also set `GIT_SSH_COMMAND='ssh -o BatchMode=yes'`, so that an SSH remote cannot wait for a passphrase or host-key prompt, unless the repository sets `core.sshCommand` or `GIT_SSH` is set;
+  - the intro names everything the steps change: remote-tracking refs, `FETCH_HEAD`, `.git/shallow` and the object store.
+- skills/nobidev-rules/SKILL.md: a moment for choosing the working branch (R-GIT-13), also in the description. Re-upload required: install it in claude.ai as the `nobidev-rules` skill, replacing the older copy (`runbooks/rollout.md`).
+
 ## 2026.12.11.2 (2026-12-11)
 
 Reason: the user gave a new instruction (in Vietnamese): in a new repository, and preferably in any repository where only the AI works, work on `main`/`develop`. No rule chose the working branch; cloud sessions used the branch the harness names. The user chose: "AI-only" means every remote commit is NobiDev Code-AI's, except the user's root commit; `develop` when it exists, otherwise the default branch; a separate version after 2026.12.11.1.

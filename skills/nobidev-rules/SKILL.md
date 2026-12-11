@@ -1,6 +1,6 @@
 ---
 name: nobidev-rules
-description: NobiDev rulebook pointer. Use FIRST, before any other tool call, after a context compaction or when a conversation continues from a summary. Also use at key moments to re-read the right rules before acting - committing, amending, rebasing or pushing; writing PR/issue text; commands on remote hosts, containers, clusters or production, including read-only checks; shell commands on the user's computer; deleting or overwriting; secrets or passwords; browser work; asking the user for approval or a decision; independent review; background or long-running commands; messages to other sessions or memory; new feature resources or names; times, schedules or backups; unexpected numbers; starting a task that may have a runbook; when rules changed; before the final message of a task.
+description: NobiDev rulebook pointer. Use FIRST, before any other tool call, after a context compaction or when a conversation continues from a summary. Also use at key moments to re-read the right rules before acting - choosing the working branch, committing, amending, rebasing or pushing; writing PR/issue text; commands on remote hosts, containers, clusters or production, including read-only checks; shell commands on the user's computer; deleting or overwriting; secrets or passwords; browser work; asking the user for approval or a decision; independent review; background or long-running commands; messages to other sessions or memory; new feature resources or names; times, schedules or backups; unexpected numbers; starting a task that may have a runbook; when rules changed; before the final message of a task.
 ---
 
 # NobiDev rules: where to look
@@ -18,6 +18,7 @@ This skill only points to rules. The binding text is the rulebook at GitHub `nob
 
 | Moment | Re-read |
 |---|---|
+| Choosing the branch before the first commit in a repository in a task, and before each push | R-GIT-13; R-ASK-1 |
 | Commit, amend, rebase, cherry-pick, merge, push | `rules/07-git.md`; R-SEC-4, R-PERM-3, R-PERM-6, R-REVIEW-1, R-ASK-7, R-CODE-2, R-LANG-2 |
 | Rewriting published history | `rules/07-git.md` (R-GIT-9, R-GIT-10); `runbooks/rewrite-ai-commits.md` |
 | PR, issue, comment or review text | R-GIT-12; `rules/01-language.md` |
