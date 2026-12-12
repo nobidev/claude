@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.12.6 (2026-12-12)
+
+Reason: three R-SESSION-4 reports on one day of sessions acting before the R-RULES-8 re-read after a compaction: one followed the summary's next steps, one resumed approved work under time pressure although the hook reminder was shown, and one answered a message from another session that arrived as the first turn. The rule already required the re-read first; the user chose to name these cases explicitly.
+
+- rules/00-rulebook.md, R-RULES-8: new item "Whatever comes first": the first turn after a compaction can be a user message, a message from another session, a notification or hook output; the re-read comes before acting on it or answering it, also with a reply-only tool call; time pressure does not defer it. The only exception is the user's explicit request to stop or cancel something the session started: it stops only that, by its recorded task or process id, then re-reads.
+
 ## 2026.12.12.5 (2026-12-12)
 
 Reason: an R-SESSION-4 report from a local session. A read-only safety-net script for a cluster change went through five review rounds; each fix of a SHOULD finding added a new edge case, and the simpler option without a script was offered only after round 5. The user remarked that sessions still review too many rounds, and chose to make sessions keep reviewed code simple and ask earlier.
