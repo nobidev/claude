@@ -23,7 +23,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 
 | File | IDs | Topic |
 |---|---|---|
-| [rules/00-rulebook.md](rules/00-rulebook.md) | R-RULES-* | Loading (including scheduled tasks), re-reading after compaction, precedence, update tracking and trust boundary |
+| [rules/00-rulebook.md](rules/00-rulebook.md) | R-RULES-* | Loading (including scheduled tasks), re-reading after compaction, precedence, update tracking (including outdated system prompts) and trust boundary |
 | [rules/01-language.md](rules/01-language.md) | R-LANG-* | Vietnamese for chat; professional English for artifacts |
 | [rules/02-asking.md](rules/02-asking.md) | R-ASK-* | When to ask vs. decide; decisions already made; staying on the current goal; unclear replies; explaining before asking for decisions |
 | [rules/03-analysis.md](rules/03-analysis.md) | R-ANALYSIS-* | Pros/cons and recommendations |
@@ -48,7 +48,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 
 | Runbook | Use when |
 |---|---|
-| [runbooks/rollout.md](runbooks/rollout.md) | Installing or re-pasting the system prompt (claude.ai, `~/.claude/CLAUDE.md`), installing the `nobidev-rules` skill and the compaction reminder hook, setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
+| [runbooks/rollout.md](runbooks/rollout.md) | Installing or updating the system prompt (claude.ai, `~/.claude/CLAUDE.md`), installing the `nobidev-rules` skill and the compaction reminder hook, setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
 | [runbooks/browser-generate-password.md](runbooks/browser-generate-password.md) | Creating or changing an account password in the linked browser, generated in the page without the value entering the conversation (R-BROWSER-6). Not for signing in with an existing password |
 | [runbooks/rewrite-ai-commits.md](runbooks/rewrite-ai-commits.md) | Rewriting published history to fix provably AI-made commits by the repository owner or an Anthropic address (R-GIT-10), and re-syncing clones after such a rewrite. Not for unpushed commits or for removing secrets |
 

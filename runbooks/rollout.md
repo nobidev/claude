@@ -7,11 +7,11 @@
       ```bash
       git clone https://github.com/nobidev/claude ~/.claude/nobidev-claude
       ```
-   2. Install the prompt. This backs up the existing file first:
+   2. Install the prompt. Preferred: run `~/.claude/nobidev-claude/scripts/install-system-prompt.sh --check`, read the diff it prints, then run `--apply <commit> <file-sum>` with the two values it prints. It backs up the existing file, keeps text you added after the prompt, and changes nothing if the file does not start with a known version of the prompt (exit 3). For a first install by hand, this also backs up the existing file first:
       ```bash
       [ -f ~/.claude/CLAUDE.md ] && cp ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak.$(date +%Y%m%d%H%M%S); sed -n '/^```text$/,/^```$/p' ~/.claude/nobidev-claude/system-prompt.md | sed '1d;$d' > ~/.claude/CLAUDE.md
       ```
-      If the old file had personal instructions you want to keep, copy them back from the backup. Put them after the prompt: the re-paste check (R-RULES-4) ignores only text after it.
+      If the old file had personal instructions you want to keep, copy them back from the backup. Put them after the prompt: the prompt check and the script (R-RULES-4, "Outdated system prompt") keep only text after it.
    3. Turn off harness attribution (R-GIT-11). Add `"attribution": false` to `~/.claude/settings.json`, merging it into the existing JSON object.
    4. Add the compaction reminder (R-RULES-8). This is a config change: a session asks the user first and shows the exact change (R-PERM-3).
       - Back up `~/.claude/settings.json` first, as in step 2.
@@ -60,4 +60,4 @@ Expected answer:
 
 ## Updating rules
 Follow [CLAUDE.md](../CLAUDE.md). Sessions pick up changes through R-RULES-4.
-Re-paste the prompt only when `system-prompt.md` changes, and re-upload the skill only when `skills/nobidev-rules/SKILL.md` changes. Sessions check the installed copy before they ask for a re-paste (R-RULES-4, "Re-paste requests").
+Re-paste the prompt only when `system-prompt.md` changes, and re-upload the skill only when `skills/nobidev-rules/SKILL.md` changes. Sessions never ask the user for a re-paste: a local session with a prompt from 2026.12.12.2 or later updates its own computer's `~/.claude/CLAUDE.md` with `scripts/install-system-prompt.sh`, and every other session reports an outdated copy to the `RULES` session, which reminds the user once per version (R-RULES-4, "Outdated system prompt").
