@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.12.3 (2026-12-12)
+
+Reason: three local sessions on the same computer reported that `scripts/install-system-prompt.sh --check` exits 2 because the local mirror is a shallow clone. The R-RULES-2 update (fetch and detached checkout) does not unshallow it, so every local session there was blocked from the prompt check. The user chose to let sessions unshallow the mirror themselves.
+
+- rules/00-rulebook.md, R-RULES-2 (local): never clone or fetch the mirror with `--depth`; a shallow mirror is unshallowed once with `git fetch --unshallow`, as part of updating the rulebook (R-PERM-4).
+- rules/00-rulebook.md, R-RULES-4 ("Outdated system prompt", exit status): on exit 2 for a shallow mirror, unshallow it as R-RULES-2 says, update it with the R-RULES-2 command, and run `--check` once more.
+- runbooks/rollout.md: the mirror is cloned in full, and an existing shallow mirror is unshallowed and updated.
+
 ## 2026.12.12.2 (2026-12-12)
 
 Reason: the user said that many sessions ask them to re-paste the system prompt, and that sessions should report it to the `RULES` session, which should handle it instead of waiting for the user. A cloud `RULES` session cannot update the user's computers: `list_computer_folders` showed no folder that cloud sessions can use (`[Verified]` 2026-12-12), and a cloud session can attach only one computer. The user agreed that local sessions update their own computer with a reviewed script, and that the `RULES` session collects the reports and reminds the user once per version for claude.ai. The user also chose no rule change for a third report of read-only production reads joined with `;` (R-SHELL-9 already covers it); a session read grant (R-PERM-7) lets sessions join reads in a script once the new prompt is installed.

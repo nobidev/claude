@@ -3,9 +3,13 @@
 ## One-time setup
 1. **Chat and cloud sessions:** paste the code block from [system-prompt.md](../system-prompt.md) into claude.ai: Settings, then Profile, then User Preferences ("Instructions for Claude").
 2. **Local sessions:** on each computer (bash/zsh; on Windows use Git Bash or WSL):
-   1. Clone the read-only mirror. Cloning needs your GitHub credentials (`gh auth login` or SSH):
+   1. Clone the read-only mirror, in full (never with `--depth`: the prompt script needs its history). Cloning needs your GitHub credentials (`gh auth login` or SSH).:
       ```bash
       git clone https://github.com/nobidev/claude ~/.claude/nobidev-claude
+      ```
+      If the mirror already exists and `git -C ~/.claude/nobidev-claude rev-parse --is-shallow-repository` prints `true`, do not clone again; unshallow it and update it instead:
+      ```bash
+      git -C ~/.claude/nobidev-claude fetch -q --unshallow origin && git -C ~/.claude/nobidev-claude fetch -q origin main && git -C ~/.claude/nobidev-claude checkout -q --detach FETCH_HEAD
       ```
    2. Install the prompt. Preferred: run `~/.claude/nobidev-claude/scripts/install-system-prompt.sh --check`, read the diff it prints, then run `--apply <commit> <file-sum>` with the two values it prints. It backs up the existing file, keeps text you added after the prompt, and changes nothing if the file does not start with a known version of the prompt (exit 3). For a first install by hand, this also backs up the existing file first:
       ```bash
