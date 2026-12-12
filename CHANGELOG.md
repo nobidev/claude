@@ -2,6 +2,18 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.12.1 (2026-12-12)
+
+Reason: an R-SESSION-4 report from a local session. While it diagnosed a login problem in a web app, it read the page's console messages; the app logged every `localStorage` write with its value, so a user's OAuth access token entered the transcript. No password field was on the page, so R-BROWSER-8 did not apply, and no rule warned that console, network or storage reads can return tokens. The user chose to allow such reads only in a filtered form.
+
+- rules/08-browser.md, R-BROWSER-3: new bullet "Logs and storage can hold tokens":
+  - console messages only through the tool's own `pattern` filter, set to fixed message text seen in the app's source or documentation; no console reads when the tool has no filter; no capturing console output with JavaScript; alternatives for diagnosing authentication errors;
+  - network requests only with a URL filter on known non-login paths, as URLs, methods and status codes; login, callback and signed URLs, including the tab's own URL during a login flow, count as holding a token (an OAuth `code` too); during a login flow, the user performs the sign-in and redirect steps and the session makes no call that returns the tab's URL, page text or a screenshot until the app has left those URLs;
+  - storage, cookie and app-state values never read; JavaScript that touches them follows R-SEC-7 step 1 and returns only a status, a length or a boolean;
+  - an app that logs or shows authentication values is treated, on its whole origin for the rest of the session, like a page with a filled password field (R-BROWSER-8), with no screen reads while a value is visible;
+  - a user's request for a token value is handled as for passwords;
+  - a printed token falls under R-SEC-5 even if it looks expired; revoking or rotating it needs approval.
+
 ## 2026.12.11.4 (2026-12-11)
 
 Reason: two R-SESSION-4 reports from local sessions (a session and its fork). (1) During read-only production checks, both sessions ran several reads in one tool call: a loop over hosts with `ssh`, and reads joined with `;`. (2) The fork acted on the summary's next steps after two compactions before the R-RULES-8 re-read; the compaction hook's reminder came only at a later turn. (3) The fork also ran `oc` reads without `--context` and did not compare the mirror's `VERSION` before them (R-SHELL-9, R-RULES-4); the rules already cover this, and the user chose no change. The user also asked (in Vietnamese) that a session ask once per session for permission to read and analyse, so that it can focus on the investigation instead of waiting for approval of each small item.
