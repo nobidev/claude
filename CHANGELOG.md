@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.12.7 (2026-12-12)
+
+Reason: the user asked for sessions to assess the work and warn when the session runs with an unsuitable model, effort or mode, after an assessment in the `RULES` session showed that rule changes drafted at effort `medium` needed several review rounds.
+
+- rules/09-sessions.md: new R-SESSION-7 "Session configuration check": main sessions (not subagents) check the model, effort, permission mode, Ultracode and context use after loading and when the work becomes a major change or production work; recommended effort `medium` for light work and `high` for major changes and production; Ultracode only on the user's explicit request, and Ultracode itself never raises the reviewer count; a one-line warning in Vietnamese for low effort, unneeded Ultracode, a permission mode that skips all prompts on the user's computer, or a nearly full context; a session that creates an unwatched child session never starts it in `plan` mode; never change these settings; a warning changes no approval.
+- knowledge/session-config.md: new; how to read these values in cloud and local sessions.
+- README.md: index rows for rules/09-sessions.md and the new knowledge file.
+
 ## 2026.12.12.6 (2026-12-12)
 
 Reason: three R-SESSION-4 reports on one day of sessions acting before the R-RULES-8 re-read after a compaction: one followed the summary's next steps, one resumed approved work under time pressure although the hook reminder was shown, and one answered a message from another session that arrived as the first turn. The rule already required the re-read first; the user chose to name these cases explicitly.
