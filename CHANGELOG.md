@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.12.8 (2026-12-12)
+
+Reason: the user asked that a session keep warning while its configuration still does not fit the work, instead of warning once.
+
+- rules/09-sessions.md: R-SESSION-7 "Repeat until it fits": after a warning, every reply starts with the warning line until the setting fits the work, re-reading the value before each reply; an unreadable value is reported once; the warning stops for a setting the user says to keep for the rest of the session. The "once per kind of work" limit is removed.
+
 ## 2026.12.12.7 (2026-12-12)
 
 Reason: the user asked for sessions to assess the work and warn when the session runs with an unsuitable model, effort or mode, after an assessment in the `RULES` session showed that rule changes drafted at effort `medium` needed several review rounds.

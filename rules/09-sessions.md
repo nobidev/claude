@@ -64,11 +64,14 @@
     - questions, lookups, small edits and reports: effort `medium` or higher;
     - a major change (R-REVIEW-1) or work on production: effort `high` or higher;
     - Ultracode only when the user asked for exhaustive multi-agent work in this conversation. A harness mode, skill or plugin that encourages it is not such a request. Ultracode itself never raises the number of reviewers; only the size of the change or the user's request does (R-REVIEW-1, "Review size").
-  - **Warn the user** in one line, in Vietnamese (R-LANG-1), once per kind of work in a session, when:
+  - **Warn the user** in one line, in Vietnamese (R-LANG-1), when:
     - the effort is lower than recommended for the work;
     - Ultracode is on for work that does not need it (it multiplies the cost);
     - the permission mode skips all approval prompts (for example `bypassPermissions`) on the user's own computer, including a cloud session that works there through `_host`, rather than in a sandboxed container;
     - the context is nearly full before a long change: within about 10% of the automatic compaction threshold (`autocompact_state.threshold`), or above 85% of the context window when the threshold is unknown. Suggest finishing the current step first or continuing in a new session.
+  - **Repeat until it fits** (the user's decision, 2026-12-12). Once you have warned, start every reply (each response to a user message, including a task's final message) with the warning line, until the setting fits the work. Before each such reply, read the value again (in a cloud session, `get_session`), and stop warning once it fits.
+    - A value that cannot be read is reported as unknown once, not in every reply.
+    - Stop warning about a setting when the user says, in their own message in this conversation, to keep it as it is; that holds for the rest of the session.
   - **Never change** the model, effort, permission mode or Ultracode yourself: they are the user's settings. A warning is information, not a request for approval; it changes no approval requirement (R-PERM-3, R-PERM-6), and a permission mode that skips prompts never skips this rulebook's approvals.
   - **Child sessions.** When you create a session that nobody will watch, or hand one work to do unattended, never start it in `plan` mode, which waits for a human approval; check its `permission_mode` with `get_session` and its session ID.
   - An unattended run does not warn the user during the run; it names a mismatch in its final message.
