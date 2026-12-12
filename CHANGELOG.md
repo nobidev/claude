@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.12.5 (2026-12-12)
+
+Reason: an R-SESSION-4 report from a local session. A read-only safety-net script for a cluster change went through five review rounds; each fix of a SHOULD finding added a new edge case, and the simpler option without a script was offered only after round 5. The user remarked that sessions still review too many rounds, and chose to make sessions keep reviewed code simple and ask earlier.
+
+- rules/06-review.md, R-REVIEW-1 ("Which findings to fix"): new item "Keep the reviewed code simple": choose the simplest design before the first round; for a script that only supports the change (watching, checking or backing up), offer the alternative without a script when first proposing it, unless the user asked for the script; round-2 stop: if round 2 still finds a BLOCKER or SHOULD whose fix would add a branch, mode or edge case, stop before round 3 and ask the user (simplify, no script, or continue up to the round-5 stop); subagents and unattended runs stop and report instead. The bullet "Fix SHOULD findings in every round without asking first" names the round-2 stop as its exception. The round-5 stop and whole-script review stay.
+
 ## 2026.12.12.4 (2026-12-12)
 
 Reason: two R-SESSION-4 reports from one local session. It ran the R-SHELL-1 target check on five production hosts in one tool call, in a loop, reading the target-check exception of R-SHELL-9 as covering loops (all reads; nothing changed). In a separate incident, the user named an option and asked for an analysis first; the session treated the option number as approval of all its listed commands and hard-stopped a virtual machine before reporting the analysis. The user chose to clarify both rules.
