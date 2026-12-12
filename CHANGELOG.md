@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.12.4 (2026-12-12)
+
+Reason: two R-SESSION-4 reports from one local session. It ran the R-SHELL-1 target check on five production hosts in one tool call, in a loop, reading the target-check exception of R-SHELL-9 as covering loops (all reads; nothing changed). In a separate incident, the user named an option and asked for an analysis first; the session treated the option number as approval of all its listed commands and hard-stopped a virtual machine before reporting the analysis. The user chose to clarify both rules.
+
+- rules/02-asking.md, R-ASK-6 ("Changed or conditional replies"): a reply that names an option and adds a request (for example to analyse) counts as changed; the session does only the added request and the steps the reply names, and only those that are read-only or stated with their exact command and scope, then reports; every other approval-tier, destructive or hard-to-reverse step of the option waits for a new explicit yes, wherever it comes in the option.
+- rules/14-shell.md, R-SHELL-9 ("It is simple"): the R-SHELL-1 target check covers one target per tool call; it may join its own commands, and a loop over targets is not covered (it needs approval, as for other reads).
+
 ## 2026.12.12.3 (2026-12-12)
 
 Reason: three local sessions on the same computer reported that `scripts/install-system-prompt.sh --check` exits 2 because the local mirror is a shallow clone. The R-RULES-2 update (fetch and detached checkout) does not unshallow it, so every local session there was blocked from the prompt check. The user chose to let sessions unshallow the mirror themselves.
