@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.13.3 (2026-12-13)
+
+Reason: a local session named `sudo` and another database user in a session read grant request, took the user's grant as covering them, and ran privileged reads on production hosts. The system prompt line "never any write, secret, privilege change or target outside the grant" read as if a privilege change named in the grant were covered.
+
+- system-prompt.md: the session read grant line says that a privilege change (sudo, another user or role) is never covered, even if the request named it. Re-paste required.
+- rules/05-permissions.md: R-PERM-7 request item "the identity used on each" and "Never covered": a privilege change is never part of the grant, even when named; ask for those exact commands separately under R-PERM-6, which can approve them once for repeated runs.
+
 ## 2026.12.13.2 (2026-12-13)
 
 Reason: a local session stopped an approved rollout after an incident, then resumed it without asking once the incident was fixed, although it had told the user it would report before continuing.
