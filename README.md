@@ -26,9 +26,9 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/00-rulebook.md](rules/00-rulebook.md) | R-RULES-* | Loading (including scheduled tasks), re-reading after compaction, precedence, update tracking (including outdated system prompts) and trust boundary |
 | [rules/01-language.md](rules/01-language.md) | R-LANG-* | Vietnamese for chat; professional English for artifacts |
 | [rules/02-asking.md](rules/02-asking.md) | R-ASK-* | When to ask vs. decide; decisions already made; staying on the current goal; unclear replies; explaining before asking for decisions |
-| [rules/03-analysis.md](rules/03-analysis.md) | R-ANALYSIS-* | Pros/cons and recommendations |
+| [rules/03-analysis.md](rules/03-analysis.md) | R-ANALYSIS-* | Pros/cons and recommendations; graceful before forced actions |
 | [rules/04-accuracy.md](rules/04-accuracy.md) | R-ACC-* | Sources, verification tags, logs, unexpected numbers |
-| [rules/05-permissions.md](rules/05-permissions.md) | R-PERM-* | Permission tiers; scope of approval; planning approvals per phase; session read grant |
+| [rules/05-permissions.md](rules/05-permissions.md) | R-PERM-* | Permission tiers; scope of approval; planning approvals per phase (including arguments for values that change during a task); session read grant |
 | [rules/06-review.md](rules/06-review.md) | R-REVIEW-* | Independent review; which findings to fix; reviewers and secrets; reviewers and real systems; review size and waivers; small config changes |
 | [rules/07-git.md](rules/07-git.md) | R-GIT-* | Git identity (including project identities the user names), working branch, signing, no AI attribution, no footer on forge posts, history rewrites |
 | [rules/08-browser.md](rules/08-browser.md) | R-BROWSER-* | Which browser (built-in by default), JavaScript, site permissions, passwords |

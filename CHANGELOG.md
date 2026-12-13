@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.13.1 (2026-12-13)
+
+Reason: two reports from a local session. It recommended a hard reset of a production VM instead of a graceful reboot, which the user called forbidden. It also asked for approval four times for one task, because a script hard-coded which nodes could be down and each change in the cluster forced a code edit.
+
+- rules/03-analysis.md: new R-ANALYSIS-3 "Graceful before forced": never recommend the forced form of an action first; the graceful form carries no automatic forced fallback, or names the one the tool always has; propose the forced form only after the graceful form failed or passed its time limit in this task, as its own approval request; an earlier hang is no reason to skip the graceful form; a request to reboot, stop or delete means the graceful form; git force-pushes stay under R-GIT-9.
+- rules/05-permissions.md: R-PERM-6 "Values that change during the task": such values are script arguments, and the script holds the exact allowed values that the approval request lists; one approval covers runs with those values at the steps the request lists, which may span the whole task; read-only scripts keep the run limits of "Repeated read-only commands"; say which rule requires a new approval.
+- rules/06-review.md: R-REVIEW-1 "Keep the reviewed code simple" points to that item; the reviewer checks that values outside the list are rejected.
+- README.md: index topics for R-ANALYSIS and R-PERM.
+
 ## 2026.12.12.8 (2026-12-12)
 
 Reason: the user asked that a session keep warning while its configuration still does not fit the work, instead of warning once.
