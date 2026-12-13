@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.13.2 (2026-12-13)
+
+Reason: a local session stopped an approved rollout after an incident, then resumed it without asking once the incident was fixed, although it had told the user it would report before continuing.
+
+- rules/05-permissions.md: R-PERM-6 "Stopped plans": after you stop an approved plan to ask the user, the remaining steps' approval is suspended until the user says to continue; the user's choice to investigate the cause is not that; a stated intention to report or ask before a step binds.
+
 ## 2026.12.13.1 (2026-12-13)
 
 Reason: two reports from a local session. It recommended a hard reset of a production VM instead of a graceful reboot, which the user called forbidden. It also asked for approval four times for one task, because a script hard-coded which nodes could be down and each change in the cluster forced a code edit.
