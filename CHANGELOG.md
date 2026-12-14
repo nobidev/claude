@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.14.5 (2026-12-14)
+
+Reason: after a session suggested a new session under R-SESSION-8, the user had to ask it explicitly to create that session, because the rule said only the user starts it. The user chose to let a session create it once they agree.
+
+- rules/09-sessions.md: R-SESSION-8 "Creating it": for work that can run in a cloud session, the suggestion may offer that the session creates the new session with `create_session` (naming repository, pushed branch, environment and title) or that the user pastes the prompt; the session creates it only when the user's own message, after those are named, picks that way or says yes (also when the user asked for it first); the prompt is sent exactly as shown; no model, effort or permission mode is set unless the user named them; the session reports the new session's title, ID, permission mode, model and effort, and a plan-mode wait; failure notices from the new session are reported in one line and do not count under R-STATUS-1; never a new `RULES` session; archiving and renaming stay with the user.
+- rules/10-local-machine.md: R-LOCAL-3 "Hand-over" allows that exception for a cloud session, also for its own proposal.
+- README.md: the R-SESSION-* index row names creating the new session.
+
 ## 2026.12.14.4 (2026-12-14)
 
 Reason: a session refused to run the in-page password generator while creating a new sub-user account, citing platform safety rules that, as it reported, leave the password of a new account to the user (the platform text was not verified); platform safety rules rank above this rulebook. The rule and runbook told sessions to generate it, so the user was surprised by the refusal.
