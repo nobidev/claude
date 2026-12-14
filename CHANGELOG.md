@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.14.4 (2026-12-14)
+
+Reason: a session refused to run the in-page password generator while creating a new sub-user account, citing platform safety rules that, as it reported, leave the password of a new account to the user (the platform text was not verified); platform safety rules rank above this rulebook. The rule and runbook told sessions to generate it, so the user was surprised by the refusal.
+
+- rules/08-browser.md: R-BROWSER-6 "New accounts": for a sign-up or a new user, sub-user or service account, the user sets the password (the browser's suggested password or their password manager's generator) and enters it; the fill script is used only for password changes, and never to work around a platform refusal.
+- runbooks/browser-generate-password.md: the approval points and prerequisites name creating any new account; "When to use" and step 3 send new accounts to the user-set path, then to step 6; a refused fill script (step 4) and a site without a show-password control go to that path too; for a new account, the user clicks the submit button in step 7, so that nothing bypasses the platform's prompt.
+- README.md: the runbook index row says when the password is generated in the page and when the user sets it.
+
 ## 2026.12.14.3 (2026-12-14)
 
 Reason: the user asked that child and temporary sessions end a finished task with a status that suggests the session can be closed, so that finished sessions are easy to clean up. They chose to mark such sessions with a fixed line in the prompt that starts them, and to leave the system prompt unchanged. They also chose not to carry the line through context compaction, because a summary that quotes it would mark the main sessions that wrote it; a single-task session that loses the line after a compaction only loses the hint.

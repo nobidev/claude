@@ -2,17 +2,17 @@
 
 Implements R-BROWSER-6, R-BROWSER-7, R-BROWSER-8, R-BROWSER-4 and R-SEC-1.
 
-Approval points: the prerequisites (setting the password, and for a sign-up, creating the account, an external write under R-PERM-3) and step 7 (submitting).
+Approval points: the prerequisites (setting the password and, for a new account, creating it, which is an external write under R-PERM-3) and step 7 (submitting).
 
 ## When to use
-- The user asks you to create or change the password of an account in the linked browser (Claude in Chrome or the built-in browser).
+- The user asks you to create or change the password of an account in the linked browser (Claude in Chrome or the built-in browser). For a new account (a sign-up, or a new user, sub-user or service account), the user sets the password (R-BROWSER-6): the fill script in step 4 is never used.
 
 ## When not to use
 - Signing in with an existing password: use R-BROWSER-7.
 - Passwords outside a browser form, such as API keys, database users or server accounts.
 
 ## Prerequisites and inputs
-- The user's approval to set or change the password of `<account>` on `<site>`, and to submit the form.
+- The user's approval to set or change the password of `<account>` on `<site>`, to create the account if it is new, and to submit the form.
 - Site access for `<site>` (R-BROWSER-5).
 - The user has a password manager: the browser's own, or another one.
 - No GIF recording runs during this runbook.
@@ -63,7 +63,9 @@ If there is no confirmation field, remove `, '<confirm-field>'` from `FIELDS`. N
 3. **Prefer the browser's own generator.** Ask the user to click into the new-password field. If the browser offers a suggested strong password, the user picks it; the browser fills the fields and saves the password.
    - Do not take screenshots while the user does this.
    - Verify: the user confirms that the fields are filled and that the password is saved in their password manager. Then continue at step 6.
-   - If the browser offers nothing, continue at step 4.
+   - If the browser offers nothing:
+     - for a password change, continue at step 4;
+     - for a new account, or when step 4 is refused, ask the user to generate the password with their password manager, save it there and enter it in the fields themselves. Do not take screenshots while they do this. Verify: the user confirms that the fields are filled and the password is saved. Then continue at step 6.
 4. **Fill the new password.** Run this script with the JavaScript tool, with the placeholders replaced:
    ```js
    (() => {
@@ -109,6 +111,7 @@ If there is no confirmation field, remove `, '<confirm-field>'` from `FIELDS`. N
    })();
    ```
    Verify: the result has `filled` equal to `expected` and no `error`. On any `error`, stop (R-RUNBOOK-3) and report the result as returned; it never contains the password. Running the script again replaces the value.
+   If the platform refuses to run this script (a refusal, not a returned `error`), do not retry, rewrite or split it: continue with the password-manager path in step 3.
 5. **Have the user save it.** Ask the user to reveal the new-password field with the site's show-password control, copy the value into their password manager, hide the field again and clear the clipboard.
    - Do not take screenshots or read the page until the user confirms that the password is saved and the field is hidden.
    - Do not submit without that confirmation.
@@ -131,13 +134,14 @@ If there is no confirmation field, remove `, '<confirm-field>'` from `FIELDS`. N
      }
    })();
    ```
-   Verify: the result is `clicked: true`, and `get_page_text` shows success. If the site rejects the password, start again at step 1, because the page may have changed, and include step 2.
+   For a new account, do not use this script: ask the user to click the submit button themselves, so that no script or tool of yours bypasses the platform's own prompt for creating an account (R-BROWSER-5).
+   Verify: the result is `clicked: true` (for a new account, the user confirms the click), and `get_page_text` shows success. If the site rejects the password, start again at step 1, because the page may have changed, and include step 2.
 8. **Confirm and report.** Ask the user to confirm that the password manager holds the new password. Report the result (R-RUNBOOK-5).
 
 ## When a step fails
 - **The fields or the submit button cannot be identified uniquely** (no `id` or `name` and no usable index, an empty result, or fields inside an `iframe` or a shadow DOM): stop and report. Never fall back to `read_page` or `find`.
 - **The fill script returns an error:** stop and report (R-RUNBOOK-3). Do not use a broader selector such as `input[type=password]`, because it can include the current-password field.
-- **The site has no show-password control** (step 5): run the clear script and stop. Offer the user their password manager's own generator instead.
+- **The site has no show-password control** (step 5): run the clear script; once `cleared` equals `expected`, continue with the password-manager path in step 3.
 - **The site's maximum length is below 12:** stop and ask the user; such a password is weak.
 - **The site does not register the value** (for example a submit button stays disabled): stop and report. Do not type the value instead; you do not know it.
 - **Before giving up after a fill,** clear the fields so that nothing unknown can be submitted. Use the same placeholders as in step 4:

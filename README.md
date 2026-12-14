@@ -50,7 +50,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | Runbook | Use when |
 |---|---|
 | [runbooks/rollout.md](runbooks/rollout.md) | Installing or updating the system prompt (claude.ai, `~/.claude/CLAUDE.md`), installing the `nobidev-rules` skill and the compaction reminder hook, setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
-| [runbooks/browser-generate-password.md](runbooks/browser-generate-password.md) | Creating or changing an account password in the linked browser, generated in the page without the value entering the conversation (R-BROWSER-6). Not for signing in with an existing password |
+| [runbooks/browser-generate-password.md](runbooks/browser-generate-password.md) | Creating or changing an account password in the linked browser without the value entering the conversation (R-BROWSER-6): generated in the page for a change, set by the user for a new account or when the platform refuses the fill. Not for signing in with an existing password |
 | [runbooks/rewrite-ai-commits.md](runbooks/rewrite-ai-commits.md) | Rewriting published history to fix provably AI-made commits by the repository owner or an Anthropic address (R-GIT-10), and re-syncing clones after such a rewrite. Not for unpushed commits or for removing secrets |
 
 ## Knowledge
