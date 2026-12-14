@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.14.3 (2026-12-14)
+
+Reason: the user asked that child and temporary sessions end a finished task with a status that suggests the session can be closed, so that finished sessions are easy to clean up. They chose to mark such sessions with a fixed line in the prompt that starts them, and to leave the system prompt unchanged. They also chose not to carry the line through context compaction, because a summary that quotes it would mark the main sessions that wrote it; a single-task session that loses the line after a compaction only loses the hint.
+
+- rules/12-status.md: R-STATUS-1 "Single-task sessions": a session whose first message contains, as a line by itself, `This session is for one task (R-STATUS-1).` uses `✅ Hoàn thành nhiệm vụ` in place of `✅ Hoàn thành`, over the system prompt's list, unless something set up in the session still delivers into it (for example a bound scheduled task or `send_later`, a pull request subscription, a `watch_url` hook or an awaited reply from another session); the line goes only into hand-over prompts (except for a new `RULES` session) and the prompts of sessions created with `create_session`, never into a scheduled task's prompt; it grants and approves nothing.
+- rules/10-local-machine.md: R-LOCAL-3 "Hand-over" includes the single-task line.
+- rules/09-sessions.md: R-SESSION-7 "Child sessions" and the R-SESSION-8 hand-over prompt include the single-task line, except for the `RULES` session.
+- README.md: the R-STATUS-* index row names single-task sessions.
+
 ## 2026.12.14.2 (2026-12-14)
 
 Reason: the user reaches the weekly usage limit of their plan before the week ends. Every turn re-reads the whole context, and the largest costs were long-running sessions and one reviewer subagent resumed across many rule changes, which re-read all its earlier rounds in every new review.

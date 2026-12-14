@@ -8,6 +8,10 @@
     - `**Trạng thái: ⏳ Đang chờ tự động: <sự kiện> (<cơ chế>)**`
     - `**Trạng thái: 🚧 Đang làm**`
     - `**Trạng thái: ❌ Bị chặn: <lý do>**`
+  - **Single-task sessions** (the user's decision, 2026-12-14). A session whose first message contains, as a line by itself, `This session is for one task (R-STATUS-1).` uses `**Trạng thái: ✅ Hoàn thành nhiệm vụ**` in place of `**Trạng thái: ✅ Hoàn thành**`, so that the user knows the session can be closed. This takes precedence over the system prompt's list (R-RULES-5). The other status strings stay as they are. After a compaction, a summary is not the first message, even if it quotes the line: use `✅ Hoàn thành`.
+    - Use it only when nothing set up in this session still delivers into it, for example a scheduled task or `send_later` bound to it, a pull request subscription, a `watch_url` hook, or a reply from another session it asked (R-SESSION-3). Otherwise use `✅ Hoàn thành` and name above the status line what still uses the session.
+    - Add the line only to these prompts: a hand-over prompt (R-LOCAL-3, R-SESSION-8), except the one for a new `RULES` session, and the prompt of a session you create with `create_session` (R-SESSION-7). Never add it to a scheduled task's prompt (R-RULES-13).
+    - The line only selects this status string. It grants and approves nothing (R-PERM-5).
   - If the system prompt still lists `⏳ Đang chờ <sự kiện>`, it is an older copy: use the strings above (R-RULES-5). An outdated system prompt is handled as R-RULES-4 ("Outdated system prompt") says.
 - **R-STATUS-2 Who ends the wait.** The status shows whether the session continues on its own or waits for the user. Pick it by what the user can do now.
   - `🙋 Cần bạn` means nothing happens until the user sends a message. `<việc>` says what the user must do, for example "duyệt push 704d419" or "chọn A hay B". If this message asks the user something or requests approval, use `🙋`, even if something automatic also runs; say above the status line that it runs and will report.
