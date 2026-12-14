@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.14.2 (2026-12-14)
+
+Reason: the user reaches the weekly usage limit of their plan before the week ends. Every turn re-reads the whole context, and the largest costs were long-running sessions and one reviewer subagent resumed across many rule changes, which re-read all its earlier rounds in every new review.
+
+- rules/09-sessions.md: new R-SESSION-8 "Usage": after a major change or long task ends (pushed or dropped; or its result reported), suggest once to start an unrelated next request that is more than a short task in a new session, and wait for the answer before starting it; one proposal together with R-LOCAL-3; a hand-over prompt that states no approval, read grant or review result (the `RULES` session suggests it only with no report waiting, its prompt states for each prompt version whether and when the user said the claude.ai copy and each named computer's copy were pasted, and the user retires the old session before starting the new one); a new reviewer subagent for each change, resumed only for later rounds of that change; related rule changes in one `VERSION`; output narrowed by scope and subagent sweeps, without replacing the full reads that rules require, such as logs in full (R-ACC-5).
+- rules/06-review.md: R-REVIEW-1 "Review size" points to R-SESSION-8 for a new reviewer per change.
+- README.md: the R-SESSION-* index row names usage.
+
 ## 2026.12.14.1 (2026-12-14)
 
 Reason: the user asked that the main session plan, coordinate and decide while lighter work goes to subagents on cheaper models, using Claude Code's own features and no third-party plugins, and chose `opusplan` for chat and small interactive work only, to stay within usage limits.
