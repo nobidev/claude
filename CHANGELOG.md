@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.14.6 (2026-12-14)
+
+Reason: three sessions on the same day ran read-only checks on production as a loop over targets in one tool call, without approval or a session read grant. The rule was clear, but its "It is simple" condition sat deep inside R-SHELL-9, so the user chose to state it where sessions look first. No rule's meaning changes.
+
+- rules/14-shell.md: R-SHELL-9 opens with "One target per tool call on production": a loop over targets, or several reads joined in one call, needs approval or a session read grant and then goes in a script (R-SHELL-4); the R-SHELL-1 target check may join its own commands, on one target per call. R-SHELL-1 "When to check" points to it.
+- README.md: the R-SHELL-* index row names one target per tool call on production.
+
 ## 2026.12.14.5 (2026-12-14)
 
 Reason: after a session suggested a new session under R-SESSION-8, the user had to ask it explicitly to create that session, because the rule said only the user starts it. The user chose to let a session create it once they agree.

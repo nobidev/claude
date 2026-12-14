@@ -27,6 +27,8 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
     - after an error listed in R-SHELL-6.
 
     Commands that delete, move or overwrite also check their tools in the same command (R-SHELL-8).
+
+    On production, check one target per tool call: a loop over targets in one call needs approval or a session read grant, and then goes in a script (R-SHELL-9, "It is simple"; R-PERM-7; R-SHELL-4).
   - The Claude Code tool is named "Bash", but it runs the user's shell. On a Mac that is usually zsh.
   - It also applies the user's aliases, functions and shell options from `~/.zshrc` or `~/.bashrc`. Use `command <tool>` when an alias could change a tool's behaviour.
 - **R-SHELL-2 Write commands for the target system.**
@@ -156,7 +158,7 @@ Background and sources: [knowledge/shell-differences.md](../knowledge/shell-diff
     - Python: `PYTHONDONTWRITEBYTECODE=1` or `python3 -B`, or `PYTHONPYCACHEPREFIX='<scratch directory>/pycache'` to write bytecode outside the repository;
     - syntax checks: `python3 -B -c 'import sys; compile(open(sys.argv[1], "rb").read(), sys.argv[1], "exec")' <file>`, or `PYTHONPYCACHEPREFIX='<scratch directory>/pycache' python3 -m py_compile <file>`. `python3 -m py_compile` writes `__pycache__` even with `PYTHONDONTWRITEBYTECODE=1` or `-B`;
     - pytest: `-p no:cacheprovider`, plus `PYTHONDONTWRITEBYTECODE=1` (its assertion rewriting writes bytecode); mypy: `--cache-dir='<scratch directory>/mypy'`; ruff: `--no-cache`.
-- **R-SHELL-9 Before a command on a remote host, a container, a cluster (`kubectl`, `oc`), a database or production.** Before you run it, state in your message:
+- **R-SHELL-9 Before a command on a remote host, a container, a cluster (`kubectl`, `oc`), a database or production.** **One target per tool call on production** (the user's decision, 2026-12-14): a loop over targets, or several reads joined in one call (in any of the ways "It is simple" below lists), is not a read-only production check: it needs approval or a session read grant (R-PERM-7), and then goes in a script (R-SHELL-4). The R-SHELL-1 target check may join its own commands, on one target per call. Before you run a command, state in your message:
   - **the target or targets** (R-SHELL-1), and for PostgreSQL whether each is the primary or a standby;
     - **Name the target in the command.** For a tool that picks its target from a current or default setting, name the target in every command, also in scripts you write and in read-only checks. This naming requirement (not the other items of this rule) applies to every command of these tools, also outside the systems this rule lists:
       - `kubectl` and `oc`: `--context=<context>`, and `-n <namespace>` (or `-A`) for namespaced resources; `--kubeconfig=<absolute file>` when the file is not `~/.kube/config`, when `KUBECONFIG` lists several files, or when the context name is not unique across them. `helm --kube-context=<context>` with `-n`, and `--kubeconfig` in the same cases; `flux --context=<context>`;
