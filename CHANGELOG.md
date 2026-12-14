@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.14.1 (2026-12-14)
+
+Reason: the user asked that the main session plan, coordinate and decide while lighter work goes to subagents on cheaper models, using Claude Code's own features and no third-party plugins, and chose `opusplan` for chat and small interactive work only, to stay within usage limits.
+
+- rules/18-agents.md: new file, R-AGENT-* prefix. New R-AGENT-1 "Model per subagent": choose the model per Agent tool call (`haiku` for broad read-only work, with the built-in `Explore` agent only for local files and code; `sonnet` for edits that carry out a settled plan; the main session's model for reviews and judgement, or `opus` when it runs on `opusplan` or Sonnet); reviews are always delegated; the main session still reads the rulebook, runbooks, scripts and the raw evidence behind decisions itself; approvals stay with the main session; what a subagent prompt contains, and a subagent given a read grant or production check first reads the system prompt's code block and the rules it uses, because subagents do not receive the user's system prompt; no third-party orchestration plugins; never set `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`.
+- knowledge/subagent-models.md: new; where agent definitions load from, model precedence, inheritance, `opusplan`.
+- rules/09-sessions.md: R-SESSION-7 "Recommended" adds the model: `opusplan` only for chat and small interactive work, Opus or a stronger model for the whole of a major change or production work. No warning is added for the model.
+- README.md: index rows for the new rule file and knowledge file.
+
 ## 2026.12.13.3 (2026-12-13)
 
 Reason: a local session named `sudo` and another database user in a session read grant request, took the user's grant as covering them, and ran privileged reads on production hosts. The system prompt line "never any write, secret, privilege change or target outside the grant" read as if a privilege change named in the grant were covered.

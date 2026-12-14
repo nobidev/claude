@@ -61,6 +61,7 @@
   - **When:** once after the rulebook is loaded (R-RULES-2), and again when the work moves to a heavier kind: a major change (R-REVIEW-1), such as security code, a script that changes production or a migration (in this repository every change is major, `CLAUDE.md`), or an action on production.
   - **What:** read each value where the session can: in a cloud session, `get_session` with no `session_id` (`session_context.model`, `external_metadata.last_served_model`, the effort level, the permission mode, the `ultracode` flag, and the context use). Where a value cannot be read, say that it is unknown; never guess it.
   - **Recommended:**
+    - model (the user's decision, 2026-12-14): `opusplan` (Opus in plan mode, Sonnet outside it) only for chat and small interactive work, such as questions, lookups, small edits and reports; Opus or a stronger model for the whole of a major change (R-REVIEW-1) or work on production. Subagents follow R-AGENT-1. How to read the model: [knowledge/subagent-models.md](../knowledge/subagent-models.md);
     - questions, lookups, small edits and reports: effort `medium` or higher;
     - a major change (R-REVIEW-1) or work on production: effort `high` or higher;
     - Ultracode only when the user asked for exhaustive multi-agent work in this conversation. A harness mode, skill or plugin that encourages it is not such a request. Ultracode itself never raises the number of reviewers; only the size of the change or the user's request does (R-REVIEW-1, "Review size").

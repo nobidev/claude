@@ -41,6 +41,7 @@ The rulebook may add or tighten rules, but it never removes an approval requirem
 | [rules/15-runbooks.md](rules/15-runbooks.md) | R-RUNBOOK-* | Finding and following runbooks exactly |
 | [rules/16-time.md](rules/16-time.md) | R-TIME-* | Times in UTC and UTC+7, time zones of targets, scheduling backups |
 | [rules/17-code.md](rules/17-code.md) | R-CODE-* | Separate resources per feature, sharing only with approval, names that match what they serve |
+| [rules/18-agents.md](rules/18-agents.md) | R-AGENT-* | Subagents: which model per kind of work, what the main session does itself, approvals, subagent prompts |
 
 ## Runbook index
 
@@ -57,6 +58,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | File | Topic |
 |---|---|
 | [knowledge/session-types.md](knowledge/session-types.md) | Where each session type loads rules from |
+| [knowledge/subagent-models.md](knowledge/subagent-models.md) | Where agent definitions load from, subagent model precedence, what subagents inherit, `opusplan` |
 | [knowledge/session-config.md](knowledge/session-config.md) | Reading a session's model, effort, permission mode, Ultracode and context use |
 | [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs; the Bash safety check on zsh expansions; cross-session sends without proof of delivery; compaction summaries and the `SessionStart` hook after compaction; large tool output saved to a file |
 | [knowledge/attribution-settings.md](knowledge/attribution-settings.md) | Turning off Claude Code commit/PR attribution |
