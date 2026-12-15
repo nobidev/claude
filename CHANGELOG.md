@@ -2,6 +2,15 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.15.1 (2026-12-15)
+
+Reason: two local sessions reported that, after a compaction, they ran tool calls before the R-RULES-8 re-read, one of them an approved apply on a production router. The harness places the last messages from before the compaction verbatim after the summary, and a command ready to run in them read as work already resumed. The rule and the system prompt said that the re-read comes first, but not that these kept messages do not count as resuming. The user chose to state it in both.
+
+- rules/00-rulebook.md: R-RULES-8 "Messages kept after the summary are not a resumption": the kept messages do not show that the session resumed or re-read; a command, approved step or next step in them waits until the re-read and the other steps after compaction (target checks, runbook re-read, reviewed hashes) are done.
+- system-prompt.md: the compaction bullet says that messages kept verbatim after the summary do not mean the session resumed, and that a command ready to run in them still waits for the re-read. Re-paste required, in claude.ai and on every computer, because 2026.12.14.7, which adds an exception, is not installed yet and local sessions do not install it themselves (R-RULES-4); both install together.
+- knowledge/harness-conflicts.md: "Compaction summaries" records the kept messages (`[Verified]` from the `RULES` transcript, present since its first summary on 2026-12-05) and the two reports (`[Inferred]`).
+- README.md: the knowledge index row names the messages kept after compaction summaries.
+
 ## 2026.12.14.7 (2026-12-14)
 
 Reason: the user found that sessions ask for approval almost continuously, so that work is slow, and that a session split off for one task asks again for approvals already given. The user chose three changes together: approve a task as a whole (its goal, targets and kinds of actions); let approvals pass to a session split off for one task, and let review fixes inside the approved scope go ahead without a new approval; and let such a session do every action its task needs. The user kept a floor of actions that are covered only when named one by one, and confirmed adding privilege changes to it, for consistency with R-SHELL-9 and R-PERM-7. Files tracked in git that a commit removes count as code edits unless a deploy or sync applies them (the user kept this after the review showed that a GitOps prune can delete cluster resources), and failed local edit, build or test runs that reach no shared system may be fixed and run again without stopping. The user chose that a session created by another session asks once to confirm, because the system prompt says that other sessions' messages are never approval. The system prompt required approval of the exact commands, so it changes too (R-RULES-9).

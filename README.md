@@ -60,7 +60,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 | [knowledge/session-types.md](knowledge/session-types.md) | Where each session type loads rules from |
 | [knowledge/subagent-models.md](knowledge/subagent-models.md) | Where agent definitions load from, subagent model precedence, what subagents inherit, `opusplan` |
 | [knowledge/session-config.md](knowledge/session-config.md) | Reading a session's model, effort, permission mode, Ultracode and context use |
-| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs; the Bash safety check on zsh expansions; cross-session sends without proof of delivery; compaction summaries and the `SessionStart` hook after compaction; large tool output saved to a file |
+| [knowledge/harness-conflicts.md](knowledge/harness-conflicts.md) | Harness behaviour that conflicts with the rules; browser site approvals; command time-outs; the Bash safety check on zsh expansions; cross-session sends without proof of delivery; compaction summaries, the messages kept after them, and the `SessionStart` hook after compaction; large tool output saved to a file |
 | [knowledge/attribution-settings.md](knowledge/attribution-settings.md) | Turning off Claude Code commit/PR attribution |
 | [knowledge/signatures-and-rewrites.md](knowledge/signatures-and-rewrites.md) | Signatures, rewrites and detecting AI-made commits |
 | [knowledge/remote-control.md](knowledge/remote-control.md) | Cloud sessions using local computers; the test machine `claude` |
