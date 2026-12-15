@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.15.2 (2026-12-15)
+
+Reason: after 2026.12.15.1, a local session again ran tool calls before the R-RULES-8 re-read; this time the user's approval of listed steps arrived as the first message after the summary, and the session ran them at once. The user chose to make the compaction reminder hook name these cases.
+
+- runbooks/rollout.md: step 4 (compaction reminder): the hook's text adds that messages kept verbatim after the summary, a command ready to run in them, and an approval that arrives right after the summary all wait for the re-read and the R-SHELL-1 target checks; a computer that has an earlier version of the entry replaces its command instead of adding a second entry. Each computer's `~/.claude/settings.json` changes only when the user approves it there (R-PERM-3).
+
 ## 2026.12.15.1 (2026-12-15)
 
 Reason: two local sessions reported that, after a compaction, they ran tool calls before the R-RULES-8 re-read, one of them an approved apply on a production router. The harness places the last messages from before the compaction verbatim after the summary, and a command ready to run in them read as work already resumed. The rule and the system prompt said that the re-read comes first, but not that these kept messages do not count as resuming. The user chose to state it in both.

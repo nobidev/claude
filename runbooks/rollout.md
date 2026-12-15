@@ -19,7 +19,7 @@
    3. Turn off harness attribution (R-GIT-11). Add `"attribution": false` to `~/.claude/settings.json`, merging it into the existing JSON object.
    4. Add the compaction reminder (R-RULES-8). This is a config change: a session asks the user first and shows the exact change (R-PERM-3).
       - Back up `~/.claude/settings.json` first, as in step 2.
-      - Append the object inside `"SessionStart": [ ... ]` below to the existing `hooks.SessionStart` array, creating `hooks` and the array if they are missing. Never replace an existing array or object: an object merge such as `jq -s '.[0] * .[1]'` replaces arrays and drops existing hooks. Skip it if an identical entry is already there.
+      - Append the object inside `"SessionStart": [ ... ]` below to the existing `hooks.SessionStart` array, creating `hooks` and the array if they are missing. Never replace an existing array or object: an object merge such as `jq -s '.[0] * .[1]'` replaces arrays and drops existing hooks. Skip it if an identical entry is already there. If an earlier version of this entry is there (its command starts with `echo 'NobiDev rulebook: the context was just compacted.`), replace that entry's command with the one below instead of adding a second entry.
       - Check that the file is still valid JSON (`jq . ~/.claude/settings.json` or `python3 -m json.tool ~/.claude/settings.json`, whichever R-SHELL-1 found).
       ```json
       {
@@ -30,7 +30,7 @@
               "hooks": [
                 {
                   "type": "command",
-                  "command": "echo 'NobiDev rulebook: the context was just compacted. Before any other tool call, re-read README.md and every file in rules/ in full from your clone or mirror (R-RULES-8). The summary is not the rulebook. Do the next steps from the summary only after the re-read, even when the summary says the last message was already sent.'"
+                  "command": "echo 'NobiDev rulebook: the context was just compacted. Before any other tool call, re-read README.md and every file in rules/ in full from your clone or mirror (R-RULES-8). The summary is not the rulebook. Do the next steps from the summary only after the re-read, even when the summary says the last message was already sent. Messages kept verbatim after the summary, a command ready to run in them, and an approval that arrives right after the summary all wait for the re-read and the R-SHELL-1 target checks.'"
                 }
               ]
             }
