@@ -1,7 +1,7 @@
 # Maintaining this rulebook
 
 - This repository is the rulebook for all NobiDev Claude sessions.
-  - Every change counts as major (R-REVIEW-1): it gets an independent review before the commit approval request.
+  - Every change counts as major (R-REVIEW-1): it gets an independent review before the commit approval request, or before the commit when the user told you to commit or push (R-PERM-6).
   - Every commit and push needs the user's explicit approval (R-PERM-3).
 - Every change to `rules/`, `system-prompt.md`, `scripts/`, `runbooks/`, `knowledge/` or `skills/`:
   1. Bump `VERSION` (`YYYY.MM.DD.N`; N restarts at 1 each day).
