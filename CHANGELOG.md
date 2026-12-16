@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.16.2 (2026-12-16)
+
+Reason: sessions reported six times that they ran production commands outside the R-SHELL-9 conditions: reads joined with `;` or `&&` in one call, a read through a `proxyjump` host, and a re-run of an approved read with a changed filter. The rules were clear; the sessions did not check the command itself before sending it. The user chose to add a reminder to the skill at that moment.
+
+- skills/nobidev-rules/SKILL.md: a new row, "Right before sending each command on production, also each read-only check", that points to R-SHELL-9 ("One target per tool call on production", "It is simple", "It is light and bounded") and R-PERM-6 to R-PERM-8, and names what to look at in the command as written: how many targets it reaches, joined statements (also inside `sh -c` or the string sent to `ssh`, `docker exec` or `kubectl exec`), a `proxyjump` or `proxycommand` host, and any difference from a command an approval showed; the rules and their exceptions decide what follows. Re-upload the skill (`runbooks/rollout.md`).
+
 ## 2026.12.16.1 (2026-12-16)
 
 Reason: one session printed secret values twice while it followed R-SEC-2 as written. A `git diff` of a manifest, filtered by a mask that replaced only long unquoted values, printed a password in its quoted and base64 forms; a search for a host name in a shell test script, and a `git diff` filtered by a pattern, printed whole lines that carried a `curl -u` credential. The mask was applied to only some values, shell scripts were not named, and the rule did not say how to diff or search such files. The user chose to state that a mask covers every value, how to diff and search these files, and that searches of scripts for anything but their code print no matching lines. After the review showed that putting scripts in the list would forbid reading them for edits, reviews and the staged-diff check, the user chose to cover scripts only for such searches.
