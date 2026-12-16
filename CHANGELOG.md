@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.16.5 (2026-12-16)
+
+Reason: a session reported that a reviewed and approved script failed on production because a CLI in the installed version expected fully qualified names, while the author and the reviewer had both assumed the relative names of an older version. According to the report, the script stopped after its first step, and two internal services were unreachable for about 11 minutes. The rule asked the reviewer to check options and exit status, but not argument formats or the installed version.
+
+- rules/06-review.md: R-REVIEW-1: the reviewer also checks argument formats (relative or fully qualified names, a trailing dot, units, quoting), in the documentation or source of the implementation and version that the records show, never from memory, and lists what it could not check there, which the approval request carries. New "Record the installed version": before writing code that relies on a tool or service on the target other than the GNU, BSD or BusyBox tools that R-SHELL-1 classifies (for example a CLI inside a pod, or `python3`), the author finds its version with an allowed read-only check, preferably a package query, and records it; if it cannot be found, the author asks the user; if it stays unknown, the code uses only formats that mean the same in every version that may be installed, or checks the version before its first change and stops on any other version than the one the reviewer checked, and the review and approval requests say so.
+
 ## 2026.12.16.4 (2026-12-16)
 
 Reason: the review of 2026.12.16.3 left three open points, which the user chose to fix: the recorded commit hashes had no place that survives a compaction, step 1 named no command for new remote commits, and upstream commits that a fork's rebase brings in can carry AI attribution. The review of this version found that the pre-push check can miss such commits, and that the stop came only after the rebase, so the check now runs before it.
