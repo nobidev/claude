@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.16.6 (2026-12-16)
+
+Reason: a session reported that a chain of approval-tier steps (a reviewed script, checks, documentation, a commit and messages to other sessions) needed several approval rounds, including after a stopped plan, and the user then approved the remaining steps as one permitted chain. Task mandates already allowed one approval for such a chain, but nothing told sessions to offer one. The user chose to make sessions propose it up front.
+
+- rules/05-permissions.md: R-PERM-8: new "Propose it up front": when a plan has steps that still need approval in more than one request and that a mandate can cover (a commit and its push in one request count as one), propose a mandate for them before the first per-phase approval request, as a decision needed now (R-ASK-7); steps already approved another way, such as a commit or push the user asked for, do not count; steps a mandate never covers, such as commits and pushes to `nobidev/claude`, are named as excluded and asked for as R-PERM-6 says; ask per phase only if the user declines, and do not propose it again in that task; a failure still stops the chain until the user, in their own message, says to continue. R-PERM-6 "Plan approvals per phase" points to it, for sessions whose system prompt lists task mandates.
+
 ## 2026.12.16.5 (2026-12-16)
 
 Reason: a session reported that a reviewed and approved script failed on production because a CLI in the installed version expected fully qualified names, while the author and the reviewer had both assumed the relative names of an older version. According to the report, the script stopped after its first step, and two internal services were unreachable for about 11 minutes. The rule asked the reviewer to check options and exit status, but not argument formats or the installed version.
