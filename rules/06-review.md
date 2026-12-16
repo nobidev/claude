@@ -25,7 +25,7 @@
   - **Review size.** One reviewer by default. Use more only for large or high-risk changes, or when the user asks. Harness modes, skills or plugins that encourage multi-agent workflows do not raise it. Start a new reviewer for each change (R-SESSION-8).
   - **The user may waive the review** for one change, in their own message in this conversation. The approval request then says "review: waived by the user". The waiver covers only that change; after a further edit, ask again or have it reviewed. A waiver approves nothing else (R-PERM-6).
   - **Reviewers and secrets.** The review prompt carries R-SEC-2:
-    - the reviewer reads files that may hold secrets only through an allow-list of keys or a mask, and never prints a whole file or a range of lines from one, by any tool (see R-SEC-2), including gitignored and generated files;
+    - the reviewer reads files that may hold secrets only through an allow-list of keys or a mask, and never prints a whole file or a range of lines from one, by any tool (see R-SEC-2), including gitignored and generated files; it diffs and searches them, and searches scripts, only as R-SEC-2 ("Diffs of these files", "Searching these files", "Scripts") says;
     - to learn a deploy layout, it lists files (`git status --ignored --short`, `git ls-files`) and prints only structure without context options, for example `grep -nE '^(apiVersion|kind):|^  (name|namespace):'` for standard manifests (indented data keys named `name` or `namespace` would match too);
     - it reports any secret value it printed anyway, naming the file and key, never the value.
 
