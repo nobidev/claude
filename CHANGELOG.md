@@ -2,6 +2,16 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.16.7 (2026-12-16)
+
+Reason: a session reported that it twice ran a shell `for` loop over zones inside one pod on production as a read-only check, without approval or a read grant, because the rule named only loops over hosts and it read "one target" as one pod. The rule already allowed only one simple command or pipeline per call; the user chose to state loops over objects on one target explicitly.
+
+- rules/14-shell.md:
+  - R-SHELL-9: "One target per tool call on production" names loops over objects on one target. "It is simple" defines a loop as a shell loop (`for`, `while`, `until`) or a command that runs another command for the items it reads or finds (such as `xargs`, `find -exec`, GNU `parallel` or `awk` with `system()`), over hosts or over objects on one target such as zones, tables, files or pods; under the exception, one tool call per object; one command that takes several objects as arguments is one command; a loop in one call, over targets or objects, needs approval or a session read grant and then goes in a script. The R-SHELL-1 target check may run its own loop over tool names.
+  - R-SHELL-4: a loop over objects on one production target is written as a script.
+- rules/05-permissions.md: R-PERM-7: the grant's kinds of reads, its relaxation of "It is simple" and the "When to ask" examples name loops over objects on one target, so that a grant covers them as it covered loops over targets.
+- skills/nobidev-rules/SKILL.md: the production-command row also names loops (`for`, `while`, `until`, `xargs`, `find -exec`), including loops over objects on one target. Re-upload the skill (`runbooks/rollout.md`).
+
 ## 2026.12.16.6 (2026-12-16)
 
 Reason: a session reported that a chain of approval-tier steps (a reviewed script, checks, documentation, a commit and messages to other sessions) needed several approval rounds, including after a stopped plan, and the user then approved the remaining steps as one permitted chain. Task mandates already allowed one approval for such a chain, but nothing told sessions to offer one. The user chose to make sessions propose it up front.
