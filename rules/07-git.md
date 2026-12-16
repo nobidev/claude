@@ -61,6 +61,7 @@
 - **R-GIT-8 Mandatory pre-push check.** Before every push, run `scripts/check-ai-attribution.sh` from the rulebook clone, inside the repository being pushed. If this session has not read the script in full yet, read it first (R-RULES-11), even when you run it only as a self-check.
   - By default it checks commits reachable from `HEAD` or a local branch that no remote has. To check exactly what a push sends, pass the range `<remote>/<target-branch>..<local-ref>`, for example `scripts/check-ai-attribution.sh origin/main..HEAD`.
   - It must exit 0. If it reports anything, stop and report.
+  - In a fork, R-PERM-6 ("Rebasing before the push", step 2) runs this script on the upstream commits before rebasing onto them, for example to catch co-author trailers that the upstream project uses. A check after that rebase can miss them: the default form leaves out commits that a remote-tracking ref holds, such as `upstream/<name>`.
   - If the script is not available, run the equivalent check:
     ```bash
     git log --format='%h %an <%ae> | %cn <%ce>%n%B' HEAD --branches --not --remotes | grep -inE '@([a-z0-9-]+\.)*anthropic\.com>|^[0-9a-f]+ Claude <| \| Claude <|^[[:space:]]*(co-authored-by:.*(claude|anthropic)|claude-session:)|generated (with|by) \[?claude code|claude\.ai/code/session_'

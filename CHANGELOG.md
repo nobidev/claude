@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.16.4 (2026-12-16)
+
+Reason: the review of 2026.12.16.3 left three open points, which the user chose to fix: the recorded commit hashes had no place that survives a compaction, step 1 named no command for new remote commits, and upstream commits that a fork's rebase brings in can carry AI attribution. The review of this version found that the pre-push check can miss such commits, and that the stop came only after the rebase, so the check now runs before it.
+
+- rules/05-permissions.md: R-PERM-6 "Rebasing before the push": the full hashes of the task's commits, and the new hashes after each rebase, are recorded in `commit-approval.md`; after a compaction they are taken only from that file, and a commit whose hash is missing fails the replay check. Steps 1 and 2 test for new commits with `git rev-list --count HEAD..<ref>`. Step 2 runs `scripts/check-ai-attribution.sh HEAD..upstream/<name>` (without the script, the R-GIT-8 inline equivalent with the same range) after the replay check and before the rebase; if it reports anything, the session does not rebase, stops, reports and offers to push without the upstream step. A failed replay check names the condition that failed; for missing hashes, it says that the session cannot tell whether the task made those commits, because other sessions commit under the same identity.
+- rules/07-git.md: R-GIT-8: in a fork, R-PERM-6 step 2 checks the upstream commits before the rebase, because the default form of the check leaves out commits on remote-tracking refs and can miss them after the rebase.
+- rules/00-rulebook.md: R-RULES-8 "Other steps after compaction": the recorded hashes of the task's commits are also taken only from `commit-approval.md`.
+
 ## 2026.12.16.3 (2026-12-16)
 
 Reason: the user asked that, when the remote branch has new commits, a session rebases before it pushes instead of merging, also in a repository forked from an upstream whose branches differ from the local ones. The user chose to apply this to every session and to the system prompt. In a fork, the session also rebases onto the upstream branch of the same name, or onto the upstream default branch when upstream has no such branch (for example a fork's `develop` onto upstream `main` or `master`). When the rebase would rewrite commits that a remote already has, the session stops and asks, showing the force-with-lease command.
