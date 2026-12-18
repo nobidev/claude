@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.18.2 (2026-12-18)
+
+Reason: the review of 2026.12.18.1 found that a pipeline whose stages read production more than once (for example two `kubectl exec` reads joined by `|`) could pass as "one simple command or pipeline", while the new sentence on substitution could also be read to forbid it. The user chose to state the strict reading.
+
+- rules/14-shell.md: R-SHELL-9 "It is simple": a pipeline with more than one read from the target counts as several reads, also inside `sh -c` or the command string sent to `ssh`, `docker exec` or `kubectl exec`; one simple command or pipeline inside `sh -c` is still one command, but its reads count. A read is a command that reads the target's files, processes, API or other state; a command that connects to the target, such as `ssh`, `docker exec`, `kubectl` or `oc`, counts as a read together with the command it runs there; a filter that only processes another command's output (`grep`, `wc -l`, `head`, `sort`) is not a read of its own, so one read piped into filters is one read.
+- skills/nobidev-rules/SKILL.md: the production-command row also counts each pipeline stage that reads the target. Re-upload the skill (`runbooks/rollout.md`).
+
 ## 2026.12.18.1 (2026-12-18)
 
 Reason: a session reported that it ran two production reads in one tool call, each inside a command substitution in a `printf` line. Joining them with `;` was already not allowed, but the rule did not say that reads run through command substitution count as several reads, so `printf '%s %s\n' "$(<read 1>)" "$(<read 2>)"` read as one simple command. The user chose to close this gap.
