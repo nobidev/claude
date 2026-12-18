@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.18.4 (2026-12-18)
+
+Reason: a session reported that it had proposed copying a cluster pull secret into two more namespaces with a piped command; the user rejected the copy, asked for mirrors that reference the source instead, and asked for a general rule: a secret or key used in several places is referenced from one source, so that a rotation reaches every consumer and the components that need it restart on their own.
+
+- rules/13-security.md: new R-SEC-8 "One source per secret": it governs how a credential that is already shared reaches each consumer, while sharing one between features stays a design decision (R-CODE-1, R-CODE-2); consumers reference one source through a reference mechanism (the project's own first), never a copy by command or in a manifest; mirrors and references reach only the consumers that need the secret, unless the user decides otherwise; a new mechanism is a design decision and its installation, like creating references, mirrors, copies or restart annotations on deployed resources, a change under R-PERM-3; a copy only as a stated gap with the user's agreement, made without reading the value and never into a tracked file; consumers that read the secret only at start restart or reload automatically through a controller that watches the referenced secret (a consumer that reloads a mounted secret itself, not through `subPath`, needs no restart), and the approval request names those restarts and any restart that applying the change causes; a declined automatic restart is recorded as a gap; no values printed while setting it up.
+- README.md: the rule index names one source per secret for R-SEC.
+
 ## 2026.12.18.3 (2026-12-18)
 
 Reason: a session reported that, after a compaction in a forked session, it made two external writes under a task mandate from the parent conversation before the re-read, and that the compaction hook's reminder reached its context only after those writes. Earlier reports had shown the same late arrival. The user chose to state that a late reminder, like a missing one, changes nothing.
