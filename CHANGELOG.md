@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.18.5 (2026-12-18)
+
+Reason: a session reported that it offered a push option whose method it already knew could not run (an in-place rebase that needed a stash), so when the user chose that option it had to restate a different method and ask again; the user objected to the second approval request. The user chose to require options to be written so that choosing one can be its approval.
+
+- rules/02-asking.md: R-ASK-3 "Options that need approval": an option with approval-tier steps states the method that will actually run, including any extra approval-tier step it needs, with everything an approval request for those steps must carry, and leaves out, or plainly marks, a method known not to run under the rules; naming such an option without changing it needs no second yes under R-ASK-6 for its steps as stated, while an option that lacks any of this is only a choice; changed or conditional replies, new facts, steps not stated or changed (for example after a review fix) and the R-PERM-6 stop-and-ask cases still apply. R-ASK-6 "After the user names an option" points to it.
+- README.md: the rule index names options that need approval for R-ASK.
+
 ## 2026.12.18.4 (2026-12-18)
 
 Reason: a session reported that it had proposed copying a cluster pull secret into two more namespaces with a piped command; the user rejected the copy, asked for mirrors that reference the source instead, and asked for a general rule: a secret or key used in several places is referenced from one source, so that a rotation reaches every consumer and the components that need it restart on their own.
