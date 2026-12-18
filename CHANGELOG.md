@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.18.3 (2026-12-18)
+
+Reason: a session reported that, after a compaction in a forked session, it made two external writes under a task mandate from the parent conversation before the re-read, and that the compaction hook's reminder reached its context only after those writes. Earlier reports had shown the same late arrival. The user chose to state that a late reminder, like a missing one, changes nothing.
+
+- rules/00-rulebook.md: R-RULES-8 "Reminder hook": its absence and its late arrival change nothing; its text can appear only after the first tool calls that follow a compaction, so do not wait for it or take its absence as a sign that no compaction happened.
+- knowledge/harness-conflicts.md: compaction summaries: an `[Inferred]` entry for the 2026-12-18 report (a forked session, external writes under the parent's mandate, the reminder after the writes).
+
 ## 2026.12.18.2 (2026-12-18)
 
 Reason: the review of 2026.12.18.1 found that a pipeline whose stages read production more than once (for example two `kubectl exec` reads joined by `|`) could pass as "one simple command or pipeline", while the new sentence on substitution could also be read to forbid it. The user chose to state the strict reading.
