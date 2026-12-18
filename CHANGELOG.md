@@ -2,6 +2,12 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.18.7 (2026-12-18)
+
+Reason: a session reported that it listed objects on production with `-o custom-columns`, naming only non-secret fields, which the closed list of allowed output formats did not include; it re-ran the read with `-o jsonpath`. The user chose to allow `custom-columns` on the same terms as `jsonpath`, since both print only the fields the command names.
+
+- rules/14-shell.md: R-SHELL-9 "It reads no secrets": `kubectl get` and `oc get` may also use `-o custom-columns` with named non-secret fields written in the command. Tightened at the same time: the output-format limit now names `oc get` too, so `oc get -o yaml` or `-o json` is not a read-only check either; `-o jsonpath-file`, `-o custom-columns-file`, `--template` and `--raw` are not allowed; fields named in `jsonpath` or `custom-columns` give plain values (also across `.items[*]`), never a whole map or subtree (such as `.data`, `.metadata.annotations`, `.spec`, `env`), a wildcard over a map, `env` values, the `last-applied-configuration` annotation or recursive descent; `oc describe` is excluded like `kubectl describe`.
+
 ## 2026.12.18.6 (2026-12-18)
 
 Reason: a session reported that the user approved a task mandate and said the task should run without asking, while the mandate listed conditions to stop at; the session then resolved those conditions with defaults it chose itself after the approval. The user chose to let a mandate decide its stop points in advance.
