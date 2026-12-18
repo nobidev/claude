@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.18.6 (2026-12-18)
+
+Reason: a session reported that the user approved a task mandate and said the task should run without asking, while the mandate listed conditions to stop at; the session then resolved those conditions with defaults it chose itself after the approval. The user chose to let a mandate decide its stop points in advance.
+
+- rules/05-permissions.md: R-PERM-8 "Decided stop points": when the user wants a mandate to run without questions, its block may list foreseeable results, each with an unambiguous check and an action within the mandate; once approved, a listed result replaces only the stop for a result the plan did not expect, and its action runs without asking; every other stop of R-PERM-8 still applies (failures and partial applies except local edit, build or test runs, R-ASK-4, R-ACC-6, R-ASK-5, R-BG-3, R-RUNBOOK-3, R-SEC-5, anything outside the mandate), so the block lists none of them and the proposal says they always stop; no such action is chosen after the approval; review rounds still apply to listed actions.
+- README.md: the rule index names stop points decided in advance for R-PERM.
+
 ## 2026.12.18.5 (2026-12-18)
 
 Reason: a session reported that it offered a push option whose method it already knew could not run (an in-place rebase that needed a stash), so when the user chose that option it had to restate a different method and ask again; the user objected to the second approval request. The user chose to require options to be written so that choosing one can be its approval.
