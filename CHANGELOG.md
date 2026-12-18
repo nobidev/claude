@@ -2,6 +2,13 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.18.1 (2026-12-18)
+
+Reason: a session reported that it ran two production reads in one tool call, each inside a command substitution in a `printf` line. Joining them with `;` was already not allowed, but the rule did not say that reads run through command substitution count as several reads, so `printf '%s %s\n' "$(<read 1>)" "$(<read 2>)"` read as one simple command. The user chose to close this gap.
+
+- rules/14-shell.md: R-SHELL-9 "It is simple": command substitution (`$( )`, backticks) and process substitution (`<( )`, `>( )`) count the same way as joined statements: a command line that runs more than one read from the target, counting the outer command and the commands run through them, counts as several reads.
+- skills/nobidev-rules/SKILL.md: the production-command row also names more than one read from the target in one command line, counting those run through `$( )`, backticks, `<( )` or `>( )`. Re-upload the skill (`runbooks/rollout.md`).
+
 ## 2026.12.16.7 (2026-12-16)
 
 Reason: a session reported that it twice ran a shell `for` loop over zones inside one pod on production as a read-only check, without approval or a read grant, because the rule named only loops over hosts and it read "one target" as one pod. The rule already allowed only one simple command or pipeline per call; the user chose to state loops over objects on one target explicitly.
