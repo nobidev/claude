@@ -2,6 +2,14 @@
 
 Newest first. When `VERSION` changes, sessions read the entries newer than the version they loaded (R-RULES-4).
 
+## 2026.12.19.1 (2026-12-19)
+
+Reason: the user asked to watch the shell commands that Claude Code runs on their Mac in a terminal window, with their output and their result, opened automatically in iTerm2. Claude Code has no setting that runs its Bash tool in iTerm2 or tmux, so the user chose a hook that logs each command and shows the log in a tmux session attached to an iTerm2 window.
+
+- scripts/command-watch-hook.sh (new): a Claude Code hook for the Bash tool (`PreToolUse`, `PostToolUse`, `PostToolUseFailure`) that appends the command, its output, or its error text with the exit code to `~/.claude/command-watch/commands.log` (mode 600, rotated at 5 MB, control characters removed), marks interrupted and background commands, keeps the tmux session `claude-watch` on its own socket in that directory, started with a clean environment, following the log, and opens an iTerm2 window attached to it when none is attached (at most every 3 minutes after a failed attach; off while a `no-window` file exists). It does nothing in cloud sessions, writes only under `~/.claude/command-watch`, uses no network and always exits 0; for that reason it uses `set -u` without `set -e` or `pipefail`, as its header states (an exception to R-SHELL-4's `set -euo pipefail`).
+- runbooks/command-watch.md (new): installing a pinned copy of the script, testing it and adding the three hook entries to `~/.claude/settings.json` with checks that the rest of the file is unchanged (each an approval-tier step), verification, pausing, closing, updating and removing the watch, failure handling, and how R-BG-5 applies: the session that starts the watch names it and its stop command, and other sessions do not stop it.
+- README.md: the runbook index lists the new runbook.
+
 ## 2026.12.18.7 (2026-12-18)
 
 Reason: a session reported that it listed objects on production with `-o custom-columns`, naming only non-secret fields, which the closed list of allowed output formats did not include; it re-ran the read with `-o jsonpath`. The user chose to allow `custom-columns` on the same terms as `jsonpath`, since both print only the fields the command names.

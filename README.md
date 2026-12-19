@@ -51,6 +51,7 @@ Before a task, check this index and the project's own runbooks (R-RUNBOOK-1).
 |---|---|
 | [runbooks/rollout.md](runbooks/rollout.md) | Installing or updating the system prompt (claude.ai, `~/.claude/CLAUDE.md`), installing the `nobidev-rules` skill and the compaction reminder hook, setting up the local rulebook mirror and the attribution setting, applying the rulebook to existing sessions, verifying a new session |
 | [runbooks/browser-generate-password.md](runbooks/browser-generate-password.md) | Creating or changing an account password in the linked browser without the value entering the conversation (R-BROWSER-6): generated in the page for a change, set by the user for a new account or when the platform refuses the fill. Not for signing in with an existing password |
+| [runbooks/command-watch.md](runbooks/command-watch.md) | Installing, updating, pausing or removing the hook that shows Claude Code's shell commands, their output and their result in an iTerm2 window on the user's Mac. Not for cloud sessions |
 | [runbooks/rewrite-ai-commits.md](runbooks/rewrite-ai-commits.md) | Rewriting published history to fix provably AI-made commits by the repository owner or an Anthropic address (R-GIT-10), and re-syncing clones after such a rewrite. Not for unpushed commits or for removing secrets |
 
 ## Knowledge
